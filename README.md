@@ -2,7 +2,7 @@
 
 A prototype for the FlytBase assignment, built on **real drone footage**.
 
-**Live dashboard: <https://drone-security-agent-auair.streamlit.app>** (Streamlit Community Cloud). The alert recommendations and flight summaries were written by Gemini; the chatbot uses Gemini when the app has a key and daily quota left, and offline mode otherwise.
+**Live dashboard: <https://drone-security-agent-auair.streamlit.app>** (Streamlit Community Cloud). To try it with your own input, see the [Demo](#demo-frames--telemetry-in-analysis-out). The alert recommendations and flight summaries were written by Gemini; the chatbot uses Gemini when the app has a key and daily quota left, and offline mode otherwise.
 
 - An **edge** program on the drone only *senses*: what objects are in each frame (type,
   colour, box), plus the drone's GPS, height and heading.
@@ -26,18 +26,102 @@ objects on its own (**Stage B**). The two are then compared.
 
 ## Contents
 
-1. [How it works](#how-it-works)
-2. [The data](#the-data)
-3. [What the results show](#what-the-results-show)
-4. [Alerts and their rules](#alerts-and-their-rules)
-5. [Set up your laptop (once)](#set-up-your-laptop-once)
-6. [Redo everything, step by step](#redo-everything-step-by-step)
-7. [Use the AI (optional)](#use-the-ai-optional)
-8. [Put the dashboard online (once)](#put-the-dashboard-online-once)
-9. [How updates reach the live app](#how-updates-reach-the-live-app)
-10. [Known limits](#known-limits)
-11. [Where things are](#where-things-are)
-12. [Build history and version control](#build-history-and-version-control)
+1. [Demo: frames + telemetry in, analysis out](#demo-frames--telemetry-in-analysis-out)
+2. [How it works](#how-it-works)
+3. [The data](#the-data)
+4. [What the results show](#what-the-results-show)
+5. [Alerts and their rules](#alerts-and-their-rules)
+6. [Set up your laptop (once)](#set-up-your-laptop-once)
+7. [Redo everything, step by step](#redo-everything-step-by-step)
+8. [Use the AI (optional)](#use-the-ai-optional)
+9. [Put the dashboard online (once)](#put-the-dashboard-online-once)
+10. [How updates reach the live app](#how-updates-reach-the-live-app)
+11. [Known limits](#known-limits)
+12. [Where things are](#where-things-are)
+13. [Build history and version control](#build-history-and-version-control)
+
+---
+
+## Demo: frames + telemetry in, analysis out
+
+This shows the whole journey with **your own input**: a folder of frames plus a telemetry
+file goes into the laptop (the "edge"). The laptop runs YOLO and Gemini on it and pushes
+only the raw facts to GitHub. The hosted dashboard (the "cloud") then works out the object
+IDs, movement, events and alerts itself, and shows them.
+
+```
+LAPTOP (edge)                                GITHUB          STREAMLIT CLOUD (cloud)
+frames/ + telemetry.csv
+  -> YOLO (GPU) + colour -> raw facts
+  -> Gemini: one line per detection
+  -> automatic push of this run only  ------> repository --> the app picks the run up
+                                                              -> reasons on it (IDs, movement,
+                                                                 events, alerts)
+                                                              -> Data log + Chatbot show it
+```
+
+**It is a batch journey, not live streaming:** the run appears on the hosted dashboard
+**2–4 minutes after** the laptop pushes it, which is the time Streamlit Cloud takes to
+redeploy.
+
+First do the one-time [laptop setup](#set-up-your-laptop-once), including the dataset and the
+Gemini key. Then open the project folder in VS Code, choose **Terminal → New Terminal**, and
+switch on the environment:
+
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+**1. Make a test input from AU-AIR** (60 seconds of real flight; about 10 seconds to run):
+
+```powershell
+python scripts/export_test_input.py --session 20190829091111 --start 1900 --seconds 60 --out test_inputs/gate_demo
+```
+
+You should see `Done: 176 frames (60.0 s, 09:20:05 to 09:21:05), 12.7 MB`. The folder
+`test_inputs/gate_demo/` now has `frames/` (the images) and `telemetry.csv` (time, GPS,
+height, heading). There are **no boxes or labels** in it, so everything found later comes
+from YOLO. `--list` shows other good windows. For a busier scene, try the roundabout:
+`--session 20190905142119 --start 1700 --seconds 60 --out test_inputs/roundabout_demo`.
+
+**2. Run the edge on it and push the result** (about 1 minute):
+
+```powershell
+python scripts/run_folder.py --frames test_inputs/gate_demo/frames --telemetry test_inputs/gate_demo/telemetry.csv --name my_demo
+```
+
+Give each run a new `--name`; a name that is already used is refused. You will see five
+numbered steps, each ending in a ✔ line:
+1. **Input check:** frames, duration, altitude and heading, and the longest gap in the footage.
+2. **Edge sensing:** a progress bar while YOLO runs on the GPU (about 30 frames/s), then the count of detections by type.
+3. **Gemini:** up to 8 keyframes, then a line such as `13 described with 8 Gemini call(s)` and one example description.
+4. **Run package:** `data/uploads/my_demo/` and its size (under 1 MB).
+5. **Push:** `pushed as <commit>`.
+
+A **Result** box ends the run, with the dashboard link.
+
+**3. See it on the hosted dashboard:** wait 2–4 minutes, then open
+<https://drone-security-agent-auair.streamlit.app>.
+1. In the sidebar choose **Runs → Uploaded runs**, then pick `my_demo`. If it is not listed yet, wait a minute and press **Check for new runs**.
+2. The **Data log** says "Reasoned by this dashboard (the cloud side) in 0.1 s from N edge rows". **Run details** shows your input files, the frame count, the GPU and Gemini's calls. The event log and **Object descriptions (Gemini)** show Gemini's lines next to the objects.
+3. On the **Chatbot** page, ask "What did Gemini say about the objects?" or "Any alerts? Why?".
+
+**If something goes wrong**
+- **Input error:** the first step stops with a plain-English reason (e.g. "altitude_m … looks like millimetres") before anything runs. Fix the file and run again.
+- **Gemini quota:** the free tier is about 20 calls a day per model. If it runs out, the run is still pushed with "pending" descriptions. Retry Gemini later, which also pushes again:
+  ```powershell
+  python scripts/run_folder.py --describe-only my_demo
+  ```
+- **Push problem:** for example no internet, or another change waiting in git. The run stays on disk and the message says what to do. When fixed:
+  ```powershell
+  python scripts/run_folder.py --push-only my_demo
+  ```
+- **No push at all:** add `--no-push` to keep a run on the laptop only, or `--no-describe` to skip Gemini.
+
+**What YOLO finds:** YOLO is pre-trained on street-level photos. Looking straight down it
+finds mostly cars and few people. On the first demo input it found 42 detections (41 cars,
+1 person). That "person" was really a white car cut off at the edge, and Gemini, shown the
+box, described it as a white car.
 
 ---
 
@@ -219,7 +303,7 @@ The finished results are already in the repository, so **you only need this to
 reproduce them** or to try other settings. With the environment switched on
 (`(.venv)` in the prompt):
 
-**1. Check that everything works** (184 automatic tests, under a minute). They use the
+**1. Check that everything works** (229 automatic tests, about a minute). They use the
 2 MB sample in `tests/fixtures/auair_mini/`, never the full dataset (a test fails if it
 tries to open it), no GPU and no AI.
 
@@ -379,6 +463,9 @@ These are honest limits of the data and the method. Each is explained with numbe
 - **YOLO is the general pre-trained model, not fine-tuned** for drone views (the spec
   says not to fine-tune unless asked). It has no "van" class and sometimes reports
   billboards as trucks.
+- **Uploaded runs are batch, not live.** A run pushed from the laptop appears on the hosted
+  dashboard 2–4 minutes later, after Streamlit Cloud redeploys. Gemini describes only what YOLO
+  found, on at most 8 keyframes per run, to stay inside the free quota.
 - **Replay, not live.** The recorded flight is processed as a whole. Movement uses a
   2-second smoothing window, so on a live drone each event would be known about 1 second
   after its timestamp.
@@ -401,17 +488,22 @@ src/cloud/                   cloud: camera maths and calibration, GPS conversion
                              movement and events (motion.py), alert rules (rules.py), coverage,
                              storage (db.py), run pipeline, frame lookup, A vs B comparison
 src/agent/                   Gemini wrapper, chatbot agent and its tools, alert investigator,
-                             one-line summary
+                             one-line summary, descriptions of detections (describe.py)
+src/tools/                   console output for the demo, the safe automatic git push
 src/app/streamlit_app.py     the dashboard (Data log + Chatbot)
+scripts/export_test_input.py makes a demo input (frames + telemetry.csv) from AU-AIR
+scripts/run_folder.py        the edge on a folder: YOLO + Gemini, then pushes the run (Demo section)
 scripts/run_auair.py         runs Stage A / Stage B / the comparison / --refresh-ai
 scripts/calibrate_pitch.py   measures the camera angle from parked cars
 scripts/plot_tracks.py       object-path plots
 data/runs/<flight>/          results (committed): calibration and track plots, comparison.md/.json,
                              and A_annotated/ and B_yolo/ with each run's database and thumbnails
+data/uploads/<run>/          uploaded runs (raw edge facts, thumbnails, Gemini descriptions; committed)
 data/ai_cache/               saved Gemini answers (committed, so the online app reuses them)
+test_inputs/                 demo inputs made by export_test_input.py (your computer only)
 data/auair/                  the dataset zips (your computer only, never uploaded)
 models/                      the downloaded YOLO model (your computer only, never uploaded)
-tests/                       184 automatic tests, and the 2 MB AU-AIR sample in tests/fixtures/
+tests/                       229 automatic tests, and the 2 MB AU-AIR sample in tests/fixtures/
 assets/                      the original (v1, simulated) design diagrams, for reference
 docs/BUILD_LOG.md            what was built in each phase, every deviation, AI usage
 BUILD_SPEC_V2.md             the build specification
@@ -435,6 +527,7 @@ The project was built in phases (BUILD_SPEC_V2), each tested, committed and push
 | 6 | Tests checked against the spec | `d625a5a` |
 | 7 | Dashboard (two pages) and agents | `a224b33` |
 | 8 | This README and the final build log | `7b85515` |
+| V3 1–6 | Frames + telemetry in, analysis out: telemetry check, folder source, `run_folder.py`, Gemini descriptions, automatic push, the dashboard reasoning on uploaded runs | `9756f4c` … see BUILD_LOG |
 
 The earlier version, which ran on a *simulated* night at a property, is preserved in git
 history at commit `bcc1cd3` ("chore: snapshot before switching to AU-AIR real data").

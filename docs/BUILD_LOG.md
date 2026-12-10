@@ -1285,3 +1285,34 @@ Phase 4 was committed and pushed as `4ab2a6a`. The real `gate_demo` run was push
 - The cloud path imports and runs with cv2, torch, ultralytics and matplotlib blocked.
 
 All tests pass.
+
+## V3 Phase 6: README demo section, closing the V3 build (11 December 2026)
+
+Phase 5 was committed and pushed as `43d47af`.
+
+**Hosted check after Phase 5.** After Streamlit Cloud redeployed, the live app (<https://drone-security-agent-auair.streamlit.app>) showed **Runs → Uploaded runs → gate_demo**, reasoned **on Streamlit Cloud** in 0.1 s from 42 edge rows. The result was 2 objects, 4 events and 3 alerts, the same as locally, with all sections and thumbnails and no errors. So the full journey works: frames + telemetry → laptop (YOLO, Gemini) → automatic push → GitHub → Streamlit Cloud reasoning → dashboard.
+
+**README:**
+- New section **"Demo: frames + telemetry in, analysis out"**, first in the contents, with the journey diagram and the honest "batch, not live (2–4 minutes)" note.
+- It is written for VS Code: activate the environment, then the three commands (export the test input, run the folder, open the dashboard link), with what you should see at each step, and how to retry Gemini (`--describe-only`) or the push (`--push-only`).
+- A busier optional window (the roundabout) and the YOLO-vs-Gemini example from the real run.
+- The known limits, the file map and the build history were updated, and the test count is now 229.
+
+### V3 decisions made without asking (all recorded in the phases above)
+
+1. **Camera pitch:** when `camera_pitch_deg` is missing, it is taken from the AU-AIR session in the file names, else the settings default. The source is shown in the console and the manifest.
+2. **Flight start point:** an uploaded run's start point is its own first telemetry row, not the AU-AIR session's.
+3. **Edge alarms:** `edge_alarms.jsonl` (the edge's offline backup alarms) is part of the run package, so EDGE_BACKUP alerts work for uploaded runs.
+4. **Overwriting:** an existing run name is refused rather than overwritten (pushed runs are history).
+5. **Gemini proof:** the numbered keyframes and crops are saved in the package. They prove what Gemini saw and let `--describe-only` work without the frames.
+6. **Push order and guards:** commit the run path, then pull --rebase, then push. The push stops if other files are staged or other local commits are waiting.
+7. **Event log:** the description is appended to each object's APPEARED line, since the event log is a list rather than a table.
+8. **Camera size:** the camera image size comes from the run, so frames that are not 1920 × 1080 are placed correctly.
+
+### Tests
+
+There are **229 tests, all passing** (V2 ended at 184): 45 new or updated in V3, across 9 test files. None needs the GPU, real Gemini calls or the 2.3 GB dataset. The git test uses a temporary bare repository.
+
+### AI usage
+
+All V3 code, tests, runs, pushes and documents were written by Claude Code. It also checked the demo run in the browser, locally and on the hosted app.
