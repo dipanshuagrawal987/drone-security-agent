@@ -106,6 +106,19 @@ coverage:
   merge_max_turn_deg: 5       # ... and turns less than this ...
   merge_max_climb_m: 2        # ... and climbs/descends less than this
 
+upload:                       # BUILD_SPEC_V3: scripts/run_folder.py (frames + telemetry in)
+  app_url: https://drone-security-agent-auair.streamlit.app
+  thumbs_cap: 120             # frames with YOLO boxes drawn, spread across the run
+  thumb_width_px: 320
+  max_package_mb: 10          # the whole data/uploads/<name>/ folder
+  max_file_mb: 5              # any single file in it
+
+describe:                     # Gemini's short description of detections, on the laptop, once per run
+  max_calls: 8                # keyframes sent (one Gemini call each; free tier ~20 calls/day/model)
+  keyframe_width_px: 768
+  max_detections_per_keyframe: 12
+  crop_px: 160
+
 runs:                         # scripts/run_auair.py output (data/runs/<session>/<stage>/)
   thumb_width_px: 320         # thumbnail JPEGs with boxes and object IDs drawn
   thumb_quality: 70

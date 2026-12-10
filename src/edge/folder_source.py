@@ -20,7 +20,7 @@ import numpy as np
 
 from src.config import get_auair_sessions, get_settings
 from src.edge.auair_source import AuairFrame
-from src.edge.telemetry_csv import TelemetryInput
+from src.edge.telemetry_csv import TelemetryInput, drone_speeds
 from src.models import Telemetry
 
 
@@ -79,15 +79,7 @@ class FolderSource:
 
     def speeds(self) -> list[float]:
         """Horizontal drone speed (m/s) at each frame, from the neighbouring GPS positions."""
-        from src.cloud.georef import gps_to_local
-        o = {"lat": self.records[0].lat, "lon": self.records[0].lon}
-        pts = [gps_to_local(r.lat, r.lon, o) for r in self.records]
-        out = []
-        for i in range(len(self.records)):
-            a, b = max(0, i - 1), min(len(self.records) - 1, i + 1)
-            dt = (self.records[b].time - self.records[a].time).total_seconds()
-            out.append(0.0 if dt <= 0 else ((pts[b][0] - pts[a][0]) ** 2 + (pts[b][1] - pts[a][1]) ** 2) ** 0.5 / dt)
-        return out
+        return drone_speeds(self.records)
 
     def iter_frames(self, max_frames: int | None = None) -> Iterator[AuairFrame]:
         w, h = self.image_size()

@@ -68,6 +68,8 @@ class TelemetryInput:
             "heading_deg": (round(min(x.heading_deg for x in r)), round(max(x.heading_deg for x in r))),
             "start": r[0].time.isoformat(), "end": r[-1].time.isoformat(),
             "interpolated_rows": sum(x.interpolated for x in r),
+            "longest_gap_s": round(max(((b.time - a.time).total_seconds() for a, b in zip(r, r[1:])),
+                                       default=0.0), 1),
         }
 
 
@@ -234,3 +236,19 @@ def write_telemetry(path: Path, records: list[TelemetryRecord], include_pitch: b
             if include_pitch:
                 row.append("" if r.camera_pitch_deg is None else repr(r.camera_pitch_deg))
             w.writerow(row)
+
+
+def drone_speeds(records: list[TelemetryRecord]) -> list[float]:
+    """Horizontal drone speed (m/s) at each record, from the neighbouring GPS positions.
+    Used to tell hovering from flying (edge and cloud use the same function)."""
+    if not records:
+        return []
+    lat0 = math.radians(records[0].lat)
+    pts = [((r.lon - records[0].lon) * 111_320.0 * math.cos(lat0), (r.lat - records[0].lat) * 110_540.0)
+           for r in records]
+    out = []
+    for i in range(len(records)):
+        a, b = max(0, i - 1), min(len(records) - 1, i + 1)
+        dt = (records[b].time - records[a].time).total_seconds()
+        out.append(0.0 if dt <= 0 else math.hypot(pts[b][0] - pts[a][0], pts[b][1] - pts[a][1]) / dt)
+    return out

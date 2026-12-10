@@ -1171,3 +1171,28 @@ All tests pass.
 ### AI usage
 
 All V3 code and tests were written by Claude Code.
+
+## V3 Phase 2: run_folder.py, the edge run and the run package (11 December 2026)
+
+Phase 1 was committed and pushed as `9756f4c`.
+
+| File | What it does |
+|---|---|
+| `scripts/run_folder.py` | Five filmed-style steps: validate, edge sensing, Gemini (Phase 3), write the package, push (Phase 4). Each step has a header, a progress bar during sensing and a ✔/⚠/✘ result line, and the run ends in a "Result" box. Options: `--name`, `--max-frames`, `--no-describe`, `--no-push`, `--describe-only`, `--push-only`. An existing run name is refused rather than overwritten. |
+| `src/edge/folder_run.py` | The testable core: `validate` (prints the summary, including the longest frame gap) and `sense`. `sense` runs the existing `run_edge` with the Stage B `YoloDetector`, the backup rule and `FolderSource`, then writes the package files. It also has `write_manifest`, `check_size` and the naming. The detector is warmed up once before timing, so the speed shown is the steady GPU speed. |
+| `src/edge/upload_package.py` | Writes `edge_rows.csv.gz` with raw facts only, no object IDs, at full precision; the normalised `telemetry.csv` with the camera pitch actually used filled in; and thumbnails with the YOLO boxes labelled only with type and confidence (at most 120, 320 px, with `thumbs/index.json`). |
+| `src/cloud/uploads.py` | The cloud-side reader: no OpenCV, so it runs on Streamlit Cloud. `list_runs` (newest first), `load_run` (edge rows joined with telemetry, plus alarms and descriptions), and `manifest_hash` (the cache key). |
+| `src/tools/console.py` | Title, steps, progress bar, result box; UTF-8 on Windows terminals. |
+| `config/settings.yaml` | New sections: `upload:` (app link, thumbnail cap and width, 10 MB package and 5 MB file limits) and `describe:` (Phase 3). |
+
+**Decision:** the package also includes `edge_alarms.jsonl`, the alarms raised by the edge's offline backup rule. They are raw edge facts, and without them the cloud could not show EDGE_BACKUP alerts for uploaded runs.
+
+**On the demo input:** 176 frames gave 42 detections (41 cars, 1 person) at **30 frames/s on the RTX 3050**. That includes reading the full-size JPEGs and the colour. The package was 0.4 MB with 31 thumbnails. YOLO finds few people looking straight down, as measured in V2 Phase 5.
+
+**Tests:** 6 new tests in `test_run_folder.py`, using a stand-in detector built from the fixture's labels:
+- the package's files and manifest, and the size check
+- edge rows have no `object_id` column
+- the cloud reader gives back exactly the rows and telemetry the edge produced
+- run listing and hash, the thumbnail index, and the naming
+
+All tests pass.
