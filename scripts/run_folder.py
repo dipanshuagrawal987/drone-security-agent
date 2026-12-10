@@ -33,14 +33,10 @@ from src.tools import console as C  # noqa: E402
 STEPS = 5
 
 
-def describe_step(package: Path, settings: dict, skip: bool) -> dict:
-    """Step 3. Gemini descriptions (built in V3 Phase 3)."""
-    try:
-        from src.agent.describe import describe_run
-    except ImportError:
-        C.warn("Gemini descriptions are not available in this version yet.")
-        return {"status": "not available"}
-    return describe_run(package, settings, skip=skip, show=True)
+def describe_step(package: Path, settings: dict, skip: bool, frames_dir: Path | None = None) -> dict:
+    """Step 3. Gemini: one short line per detection on a few keyframes (src/agent/describe.py)."""
+    from src.agent.describe import describe_run
+    return describe_run(package, settings, frames_dir=frames_dir, skip=skip, show=True)
 
 
 def push_step(name: str, settings: dict, skip: bool) -> str | None:
@@ -115,7 +111,8 @@ def main() -> None:
     sensed = sense(args.frames, telemetry, pkg, s, max_frames=args.max_frames)
 
     C.step(3, STEPS, "Gemini: a short description of the detected objects")
-    describe_info = describe_step(pkg, s, skip=args.no_describe) if sensed["rows"] else {"status": "no detections"}
+    describe_info = (describe_step(pkg, s, skip=args.no_describe, frames_dir=args.frames) if sensed["rows"]
+                     else {"status": "no detections"})
 
     C.step(4, STEPS, "Write the run package")
     manifest = write_manifest(pkg, name, args.frames, args.telemetry, telemetry, sensed, describe_info)

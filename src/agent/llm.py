@@ -9,7 +9,8 @@ Design goals (cost U2, reliability):
     nothing, and precomputed answers ship with the demo.
   * A simple token bucket keeps us under the free-tier rate limit; HTTP 429
     is retried with exponential backoff, then we give up and fall back.
-  * Text only - no images are ever sent.
+  * Text, plus JPEG images only where a caller passes them explicitly (the
+    run_folder.py descriptions send a few keyframes; the chatbot sends text only).
 """
 from __future__ import annotations
 
@@ -93,7 +94,10 @@ class LLM:
 
     # -- cache ----------------------------------------------------------------------
     def _key(self, system: str, messages: list[dict], tools: list[dict] | None) -> str:
-        blob = json.dumps({"model": self.models[0], "system": system, "messages": messages,
+        # Images enter the key as their hash, not their bytes.
+        msgs = [{**m, "images": [hashlib.sha256(b).hexdigest() for b in m["images"]]} if m.get("images") else m
+                for m in messages]
+        blob = json.dumps({"model": self.models[0], "system": system, "messages": msgs,
                            "tools": tools or []}, sort_keys=True, default=str)
         return hashlib.sha256(blob.encode("utf-8")).hexdigest()[:32]
 
@@ -145,7 +149,9 @@ class LLM:
                 continue
             flush()
             if m["role"] == "user":
-                contents.append(types.Content(role="user", parts=[types.Part.from_text(text=m["text"])]))
+                parts = [types.Part.from_bytes(data=img, mime_type="image/jpeg") for img in m.get("images", [])]
+                parts.append(types.Part.from_text(text=m["text"]))
+                contents.append(types.Content(role="user", parts=parts))
             elif m["role"] == "model":
                 if m.get("raw"):
                     contents.append(types.Content.model_validate(m["raw"]))

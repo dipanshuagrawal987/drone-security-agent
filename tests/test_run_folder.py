@@ -5,44 +5,19 @@ from pathlib import Path
 
 import pytest
 
+from conftest import LabelsAsDetector, make_folder_input
+
 from src.cloud.uploads import list_runs, load_run, manifest_hash
-from src.edge.auair_source import AuairDataset
 from src.edge.folder_run import check_size, clean_name, default_name, sense, validate, write_manifest
-from src.edge.telemetry_csv import TelemetryRecord, write_telemetry
-from src.models import Box, Detection
 
 FIX = Path(__file__).parent / "fixtures" / "auair_mini"
 SESSION = "20190829091111"
 
 
-class LabelsAsDetector:
-    """Stand-in 'YOLO': the fixture's labelled boxes for each image (looked up by name)."""
-    name, needs_image, weights, device_note = "yolo-standin", True, "standin.pt", "test"
-
-    def __init__(self):
-        ds = AuairDataset(annotations=FIX / "annotations.json", images=FIX / "images")
-        from src.edge.class_mapping import map_auair
-        self.lookup = {f.image_name: [(map_auair(g.category), g.box) for g in f.gt_boxes]
-                       for f in ds.iter_frames(SESSION)}
-
-    def detect(self, frame, image=None):
-        assert image is not None and frame.gt_boxes is None
-        return [Detection(type=t, confidence=0.8, box=b) for t, b in self.lookup[frame.image_name] if t]
-
-
 @pytest.fixture(scope="module")
 def made(tmp_path_factory, settings):
     tmp = tmp_path_factory.mktemp("folder_run")
-    ds = AuairDataset(annotations=FIX / "annotations.json", images=FIX / "images")
-    frames_dir = tmp / "demo" / "frames"
-    frames_dir.mkdir(parents=True)
-    recs = []
-    for f in ds.iter_frames(SESSION, with_annotations=False):
-        (frames_dir / f.image_name).write_bytes(ds.read_image_bytes(f.image_name))
-        t = f.telemetry
-        recs.append(TelemetryRecord(f.image_name, f.time, t.lat, t.lon, t.altitude_m, t.heading_deg))
-    csv = tmp / "demo" / "telemetry.csv"
-    write_telemetry(csv, recs, include_pitch=False)
+    frames_dir, csv = make_folder_input(tmp / "demo")
     pkg = tmp / "uploads" / "demo_run"
     tel = validate(frames_dir, csv, show=False)
     sensed = sense(frames_dir, tel, pkg, settings, detector=LabelsAsDetector(), show=False)

@@ -110,7 +110,8 @@ def read_edge_rows(path: Path, telemetry: list[TelemetryRow]) -> list[UploadRow]
 
 def load_run(folder: Path, settings: dict) -> UploadedRun:
     folder = Path(folder)
-    manifest = json.loads((folder / "manifest.json").read_text(encoding="utf-8"))
+    mp = folder / "manifest.json"                 # written last on the laptop, so it may not exist yet
+    manifest = json.loads(mp.read_text(encoding="utf-8")) if mp.exists() else {}
     records = read_telemetry_records(folder / "telemetry.csv")
     tel = telemetry_rows(records, float(settings["auair"]["hovering_max_speed_mps"]))
     rows = read_edge_rows(folder / "edge_rows.csv.gz", tel)
@@ -124,3 +125,14 @@ def load_run(folder: Path, settings: dict) -> UploadedRun:
         desc = json.loads(dp.read_text(encoding="utf-8")).get("descriptions", [])
     return UploadedRun(name=folder.name, folder=folder, manifest=manifest, rows=rows, telemetry=tel,
                        alarms=alarms, descriptions=desc)
+
+
+def descriptions_by_object(descriptions: list[dict], row_object: dict[str, str]) -> dict[str, list[dict]]:
+    """Map Gemini's descriptions (keyed by edge row_id) onto the cloud's object IDs.
+    Rows the cloud did not place on the ground (no object ID) are left out."""
+    out: dict[str, list[dict]] = {}
+    for d in sorted(descriptions, key=lambda d: d.get("time", "")):
+        oid = row_object.get(d["row_id"])
+        if oid:
+            out.setdefault(oid, []).append({**d, "object_id": oid})
+    return out

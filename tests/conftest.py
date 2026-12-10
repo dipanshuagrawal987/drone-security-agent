@@ -67,6 +67,44 @@ class HalfSizeLabels:
         return out
 
 
+class LabelsAsDetector:
+    """Stand-in 'YOLO' for tests: the fixture's labelled boxes for each image, found by
+    image name, so it works on frames read WITHOUT annotations (folder runs, Stage B)."""
+    name, needs_image, weights, device_note = "yolo-standin", True, "standin.pt", "test"
+
+    def __init__(self):
+        from src.edge.auair_source import AuairDataset
+        from src.edge.class_mapping import map_auair
+        ds = AuairDataset(annotations=FIX / "annotations.json", images=FIX / "images")
+        self.lookup = {f.image_name: [(map_auair(g.category), g.box) for g in f.gt_boxes]
+                       for f in ds.iter_frames(SESSION)}
+
+    def detect(self, frame, image=None):
+        # Labels are in the original 1920 px frame; like a real detector, report boxes in the
+        # pixels of the image actually read (the fixture stores 640 px copies).
+        from src.models import Box, Detection
+        assert image is not None and frame.gt_boxes is None
+        s = image.shape[1] / 1920.0
+        return [Detection(type=t, confidence=0.8, box=Box(x=b.x * s, y=b.y * s, w=b.w * s, h=b.h * s))
+                for t, b in self.lookup[frame.image_name] if t]
+
+
+def make_folder_input(tmp: Path, n: int | None = None) -> tuple[Path, Path]:
+    """frames/ + telemetry.csv from the fixture, like scripts/export_test_input.py makes."""
+    from src.edge.auair_source import AuairDataset
+    from src.edge.telemetry_csv import TelemetryRecord, write_telemetry
+    ds = AuairDataset(annotations=FIX / "annotations.json", images=FIX / "images")
+    frames_dir = tmp / "frames"
+    frames_dir.mkdir(parents=True)
+    recs = []
+    for f in ds.iter_frames(SESSION, end_index=n, with_annotations=False):
+        (frames_dir / f.image_name).write_bytes(ds.read_image_bytes(f.image_name))
+        t = f.telemetry
+        recs.append(TelemetryRecord(f.image_name, f.time, t.lat, t.lon, t.altitude_m, t.heading_deg))
+    write_telemetry(tmp / "telemetry.csv", recs, include_pitch=False)
+    return frames_dir, tmp / "telemetry.csv"
+
+
 @pytest.fixture(scope="session")
 def fixture_runs(settings, tmp_path_factory) -> Path:
     """A complete runs folder from the fixture, like data/runs/ but tiny: Stage A, a fake

@@ -1196,3 +1196,29 @@ Phase 1 was committed and pushed as `9756f4c`.
 - run listing and hash, the thumbnail index, and the naming
 
 All tests pass.
+
+## V3 Phase 3: Gemini descriptions on the laptop (11 December 2026)
+
+Phase 2 was committed and pushed as `bf8df3b`.
+
+| File | What it does |
+|---|---|
+| `src/agent/describe.py` | **Keyframes:** frames where a type's count rises compared with the previous second, one per time bin across the run, at most `describe.max_calls` (8).<br>**Per keyframe:** the frame at 768 px with up to 12 detections numbered, plus the list "1: car (detector confidence 0.81)"; one Gemini call; JSON `{"items":[{"n","text"}]}`, one factual line per number, with no identities, plates or faces.<br>**`descriptions.json`:** `{row_id, frame_no, time, text, model}`, keyed by the edge row_id.<br>**Saved in the package:** the numbered keyframes in `keyframes/` and a 160 px crop per described detection in `crops/`. They prove what Gemini saw, and `--describe-only` can retry from the package alone, without the original frames.<br>**No key, quota out, or an unreadable answer:** those detections stay `"pending"` and the run is still pushed; `--describe-only` fills only what is pending. The manifest's `gemini` block is kept in step. |
+| `src/agent/llm.py` | Accepts JPEG images in a user message (`images: [bytes]`). In the cache key each image is replaced by its SHA-256, so a repeated keyframe is free. The chatbot still sends text only. |
+| `src/cloud/uploads.py` | `descriptions_by_object()` maps the row_id-keyed descriptions onto the cloud's object IDs (used in Phase 5). The manifest is optional when reading, because it is written last on the laptop. |
+| `scripts/run_folder.py` | Step 3 passes the frames folder to `describe_run`. |
+
+**Real run on the demo input** (`gate_demo`, not pushed yet): 8 keyframes, **13 detections described in 8 calls** by `gemini-3.5-flash-lite`. The main Flash models' daily quota had not reset yet; the fallback list handled it. Examples: "A white car parked in a parking lot.", "A silver car parked on the side of the road."
+- **Gemini corrected YOLO.** At frame 76, YOLO labelled a white car cut off at the frame edge as "person". Gemini, shown the numbered box, described it as a white car.
+- **Limit:** the real person in that frame was missed by YOLO, so Gemini never saw it. Gemini only describes what YOLO found.
+
+**Tests:** 7 new tests in `test_descriptions.py`, with a fake model:
+- counting new detections against the previous second
+- keyframes capped and spread across the run
+- descriptions, keyframes and crops written
+- pending when the model fails, then a retry from the package alone
+- no key gives all pending
+- an unreadable answer stays pending
+- row_id → object mapping
+
+The stand-in detector (moved to `conftest.py`) now reports boxes in the pixels of the image actually read, like a real detector. All tests pass.
