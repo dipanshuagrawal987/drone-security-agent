@@ -4,20 +4,6 @@
 # unless the name says otherwise (e.g. *_min = minutes).
 # ---------------------------------------------------------------------------
 
-scenario:
-  name: night_demo
-  date: "2026-12-10"          # the evening the night starts on
-  start: "18:00:00"
-  end: "02:00:00"             # next morning (the scenario crosses midnight on purpose)
-  seed: 42                    # fixed seed -> identical output every run
-  sim_fps: 1                  # simulated frames per second
-  outage:                     # edge loses internet in this window (uploads queue up)
-    start: "21:30:00"
-    end: "21:45:00"
-  recharge:                   # planned absence: drone returns to the dock to recharge
-    after: "00:55:00"         # leave for the dock after the hover that is running at this time
-    until: "01:45:00"         # take off again at this time
-
 camera:                       # AU-AIR: Parrot Bebop 2, 1920x1080 frames
   width: 1920
   height: 1080
@@ -50,63 +36,74 @@ edge:
                               # on the primary session this raised confident colours from 6% to 33%)
     max_crop_px: 64           # crops are shrunk to at most this size first (speed; colour is unchanged)
 
-drone:
-  altitude_m: 40
-  pitch_deg: 60               # camera pitch, degrees below the horizon
-  speed_mps: 5
-  hover_min_s: 60
-  hover_max_s: 120
-  heartbeat_s: 10             # telemetry heartbeat interval while docked
-
-detector:                     # simulated YOLO-nano behaviour
-  miss_rate: 0.05
-  pixel_noise_px: 3
-  wrong_colour_rate: 0.03
-  night_colour_penalty: 0.25  # colour confidence drops at night
-  min_confidence: 0.5         # edge ignores detections below this
-
 colour:
   confidence_threshold: 0.6   # below this the edge reports "unknown" instead of guessing
 
-night_window:
-  start: "23:00"
-  end: "05:00"
+# A "demo after-hours window" (AU-AIR was filmed in daytime; times are real and
+# never shifted). Activity inside it is treated as if it were outside opening
+# hours, to show the time-based rules. It covers part of the primary session.
+after_hours:
+  start: "09:15"
+  end: "09:20"
+  label: "demo after-hours window"
 
 grouping:
-  link_window_s: 30           # a track can continue if last seen within this time
-  max_speed_mps: {person: 3, car: 20, truck: 20, van: 20, bike: 20, bus: 20}
-  distance_slack_m: 5         # extra metres allowed on top of speed * dt
-  same_time_window_s: 5       # "seen elsewhere right now" means within this many seconds
+  # Re-checked on AU-AIR (5 frames per second, real speeds): see BUILD_LOG, V2 Phase 2.
+  link_window_s: 3            # a track continues only if last seen within this time (was 30 s in the simulation)
+  max_speed_mps: {person: 3, car: 20, truck: 20, van: 20, bike: 12, bus: 20}
+  max_accel_mps2: 3           # how fast speed can change (a brisk car start); limits how far a track can "jump"
+  velocity_baseline_s: 1      # a track's speed is measured over about this long (single frames are too noisy)
+  distance_slack_m: 2         # extra metres allowed for position noise (box and height errors) ...
+  distance_slack_frac: 0.06   # ... plus this share of the distance to the start point (far = less precise)
+  reuse_min_gap_s: 10         # an ID is re-used for a far-away look-alike only after this long out of view
+  same_time_window_s: 1       # "visible right now" means seen within this many seconds
   parked_max_speed_mps: 4     # a parked vehicle can only pull away slowly (stops ID jumps)
   parked_still_s: 120         # stationary this long -> the track counts as parked
   parked_still_radius_m: 3
   track_confirm_n: 3          # a brand-new track needs this many sightings before it is logged
-  pending_timeout_s: 5        # an unconfirmed track is dropped if not seen again within this
-  colour_fix_radius_m: 4      # a one-frame colour flip this close to a live track is corrected
+  pending_timeout_s: 2        # an unconfirmed track is dropped if not seen again within this
+  colour_fix_radius_m: 4      # a colour flip this close to a live track is corrected
   colour_fix_window_s: 3
+  max_object_range_m: 150     # objects farther than this from the drone are not placed (too uncertain)
+  edge_margin_px: 8           # a box whose bottom touches the frame's bottom edge is cut off: its bottom
+                              # is not where it meets the road, so it is not placed
+  max_ground_width_m: {person: 5, bike: 5, car: 12, van: 14, truck: 30, bus: 30}
+                              # a box wider than this on the ground cannot be one such object (a bad
+                              # label box around several cars was seen in AU-AIR); it is not placed
 
-events:
-  zone_confirm_n: 3           # hysteresis: consecutive sightings needed to accept a new zone
-  max_obs_gap_s: 10           # bigger gap between sightings -> the change was not observed
-  parked_min_s: 120
-  parked_radius_m: 3
-  loiter_radius_m: 5
-  loiter_min_s: {person: 120, vehicle: 300}
-  stay_max_gap_s: 3600        # a stay can span drone absences up to this long
-  first_seen_lookback_s: 300  # used to decide if an object first seen inside "came in unseen"
+# Movement relative to the flight start point (BUILD_SPEC_V2 4.4). No zones.
+motion:
+  smooth_window_s: 2          # positions are smoothed with a moving median over this window (removes jitter)
+  speed_window_s: 2           # speed and direction are measured over this span of smoothed positions
+  moving_min_speed_mps: 0.7   # slower than this -> no direction is reported
+  stop_radius_m: 2            # "stopped" = stays within this distance ...
+  stop_radius_frac: 0.06      # ... plus this share of its distance to the start point (far = less precise) ...
+  stop_min_s: 10              # ... for at least this long
+  trend_min_m: 5              # APPROACHING / MOVING_AWAY: distance to the start point changes by this much ...
+  trend_min_frac: 0.10        # ... plus this share of that distance ...
+  trend_min_s: 3              # ... over at least this long
+  # Why the "_frac" parts: positions come from the camera, and their error grows with
+  # distance (about 13 px of box noise is ~0.4 m at 10 m below a steep camera but several
+  # metres at 80 m with a shallow one, see BUILD_LOG V2 Phase 2). The distance to the start
+  # point stands in for the distance to the drone, which stays near its start point.
+  max_obs_gap_s: 10           # not seen for this long -> LEFT_VIEW, and the next sighting is a new APPEARED
+  loiter_min_s: 60            # a person stopped this long is loitering
 
 coverage:
-  min_zone_overlap_m2: 20     # footprint must overlap a zone by at least this much ...
-  min_zone_overlap_frac: 0.25 # ... or this fraction of the zone (whichever is smaller)
   max_row_gap_s: 15           # a telemetry row covers time until the next row, capped here
+  merge_max_move_m: 2         # consecutive frames share one footprint while the drone moves less than this ...
+  merge_max_turn_deg: 5       # ... and turns less than this ...
+  merge_max_climb_m: 2        # ... and climbs/descends less than this
 
 rules:
-  cooldown_s: 600             # same (rule, object) cannot fire again within this time
-  gate_gap_alert_min: 30
+  cooldown_s: 600             # the same (rule, object) cannot fire again within this time
+  vehicle_stop_alert_s: 120   # VEHICLE_STOPPED_LONG
+  protected_radius_m: 15      # CLOSE_APPROACH: within this distance of the flight start point
+  repeat_gap_s: 60            # REPEAT_APPEARANCE: seen again after being out of view this long
+  gap_alert_s: 20             # UNWATCHED_GAP: no frames for this long
   edge_alarm_cooldown_s: 600  # the edge sends at most one alarm per object kind per window
 
-display_names:                # optional friendly names, object_id -> name
-  truck-blue-1: "Blue Ford F150"
+display_names: {}             # optional friendly names, object_id -> name (e.g. car-white-1: "Delivery van")
 
 gemini:
   # Model IDs change often. Check https://ai.google.dev/gemini-api/docs/models
@@ -125,9 +122,3 @@ agent:
 
 investigator:
   severities: [high, critical]   # only these alerts are investigated (keeps AI cost low)
-
-text_mode:                    # "Try your own frames" / typed text input
-  frame_interval_s: 1         # seconds between consecutive "Frame N" lines with no new "Time" line
-  default_time: "12:00:00"
-  zone_confirm_n: 1           # typed landmarks are exact, so no flicker protection is needed
-  track_confirm_n: 1          # a single typed line is enough to log an object

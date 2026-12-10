@@ -7,7 +7,7 @@ alerts using plain, predictable rules. An **AI agent** (Google Gemini, free tier
 questions about the flight and reviews serious alerts.
 
 > **Status: being rebuilt on real drone data (BUILD_SPEC_V2).**
-> Phase 0 (clean-up) is done. The earlier version, which ran on a *simulated* night at a
+> Phases 0–2 are done. The earlier version, which ran on a *simulated* night at a
 > property, has been removed from the working files. It is still preserved in git
 > history at commit `bcc1cd3` ("chore: snapshot before switching to AU-AIR real data").
 > Most of the pipeline, the agents and the dashboard are being rewritten in Phases 1–7,
@@ -32,8 +32,8 @@ Surveillance", ICRA 2020. Licence: Creative Commons Attribution-NonCommercial-Sh
 |---|---|---|
 | 0 | Git/GitHub setup, snapshot, remove the simulation | done |
 | 1 | Read AU-AIR frames and telemetry; ground-truth "detector"; colour | done |
-| 2 | Camera-pitch calibration; movement relative to the flight start point; new events and alerts | next |
-| 3 | Stage A: full run using the dataset's labelled boxes | |
+| 2 | Camera-pitch calibration; movement relative to the flight start point; new events and alerts | done |
+| 3 | Stage A: full run using the dataset's labelled boxes | next |
 | 4 | Stage B: the same pipeline with YOLO-nano on the raw frames (on the laptop GPU) | |
 | 5 | Compare Stage B with Stage A | |
 | 6 | Tests rewritten against small AU-AIR samples | |
@@ -57,25 +57,43 @@ pip install -r requirements-local.txt
 (`requirements-local.txt` is for your laptop: it adds OpenCV to read the AU-AIR
 images. The online dashboard only needs the lighter `requirements.txt`.)
 
-Then run the tests that apply so far: reading AU-AIR, class mapping, the Stage A edge,
-colour, camera maths and GPS conversion. They use a 2 MB sample of 100 real frames in
-`tests/fixtures/auair_mini/`, never the 2.3 GB dataset:
+Run all the automatic tests. They use a 2 MB sample of 100 real frames in
+`tests/fixtures/auair_mini/`, never the 2.3 GB dataset, and make no AI calls:
 
 ```powershell
-pytest tests/test_auair_source.py tests/test_class_mapping.py tests/test_edge_stage_a.py tests/test_colour.py tests/test_camera.py tests/test_georef.py
+pytest
 ```
 
-(Plain `pytest` currently stops at `tests/test_formatting.py`: the log-line formatter still
-uses the removed zones and is rewritten in Phase 2.)
+With the AU-AIR zips in `data/auair/`, you can also redo the two Phase 2 steps:
+
+```powershell
+python scripts/calibrate_pitch.py
+```
+
+finds each session's camera angle from parked cars and its flight start point, and writes
+`config/auair_sessions.yaml` plus the evidence plot `data/runs/<session>/calibration.png`
+(about 30 seconds).
+
+```powershell
+python scripts/plot_tracks.py
+```
+
+runs the edge and cloud on both sessions with the dataset's labelled boxes and saves
+`data/runs/<session>/tracks.png`: every object's path relative to the flight start point,
+and its distance over time with its events (about 2 minutes).
 
 ## Where things are
 
 ```
 config/settings.yaml   thresholds and settings
+config/auair_sessions.yaml  per session: flight start point and calibrated camera angle
 src/edge/              edge: detector, colour, upload queue, backup alarm (being adapted)
-src/cloud/             cloud: camera maths, GPS conversion, object IDs, events, rules (being adapted)
+src/cloud/             cloud: camera maths and calibration, GPS conversion, object IDs, movement
+                       events (motion.py), alert rules (rules.py); storage being adapted
 src/agent/             Gemini wrapper, Q&A agent, alert investigator, summary (being adapted)
 src/app/               dashboard (being rewritten as two pages: Data log and Chatbot)
+scripts/               calibrate_pitch.py, plot_tracks.py, make_auair_fixture.py
+data/runs/<session>/   calibration and track plots (results of the runs, committed)
 tests/                 automatic tests
 assets/                architecture diagrams
 docs/BUILD_LOG.md      what was built in each phase, deviations, AI usage

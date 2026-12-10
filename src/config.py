@@ -1,18 +1,18 @@
 """Loads the project configuration.
 
 Two files drive everything:
-  * config/settings.yaml      - every threshold and tunable number
-  * config/property_map.json  - the zones (polygons in metres) and named landmarks
+  * config/settings.yaml       - every threshold and tunable number
+  * config/auair_sessions.yaml - per AU-AIR session: the flight start point
+                                 (reference point) and the calibrated camera
 
-They are read once and cached. Code that needs slightly different settings
-(for example the "Try your own frames" tab) asks for a copy with overrides,
-so the shared settings are never changed by accident.
+settings.yaml is read once and cached. Code that needs slightly different
+settings (for example a test) asks for a copy with overrides, so the shared
+settings are never changed by accident.
 """
 from __future__ import annotations
 
 import copy
-import json
-from datetime import date, datetime, time, timedelta
+from datetime import datetime, time
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
@@ -24,9 +24,8 @@ import yaml
 ROOT = Path(__file__).resolve().parent.parent
 CONFIG_DIR = ROOT / "config"
 DATA_DIR = ROOT / "data"
-SCENARIOS_DIR = DATA_DIR / "scenarios"
+RUNS_DIR = DATA_DIR / "runs"           # data/runs/<session>/<stage>/... (BUILD_SPEC_V2 4.5)
 CACHE_DIR = DATA_DIR / "cache"
-DEMO_DIR = DATA_DIR / "demo"
 
 
 @lru_cache(maxsize=1)
@@ -51,10 +50,27 @@ def get_settings(overrides: dict | None = None) -> dict:
     return _deep_merge(_load_settings_file(), overrides or {})
 
 
-@lru_cache(maxsize=1)
-def get_property_map() -> dict:
-    with open(CONFIG_DIR / "property_map.json", "r", encoding="utf-8") as fh:
-        return json.load(fh)
+SESSIONS_FILE = CONFIG_DIR / "auair_sessions.yaml"
+
+
+def get_auair_sessions(path: Path | None = None) -> dict:
+    """Per-session settings written by scripts/calibrate_pitch.py:
+    {session: {"reference_point": {...}, "pitch_deg": ..., "hfov_deg": ..., ...}}."""
+    p = Path(path) if path else SESSIONS_FILE
+    if not p.exists():
+        return {}
+    with open(p, "r", encoding="utf-8") as fh:
+        data = yaml.safe_load(fh) or {}
+    return data.get("sessions", {}) or {}
+
+
+def session_config(session: str, path: Path | None = None) -> dict:
+    """Settings for one AU-AIR session. Raises a clear error if it was never calibrated."""
+    sessions = get_auair_sessions(path)
+    if session not in sessions:
+        raise KeyError(f"session {session} is not in config/auair_sessions.yaml; "
+                       f"run: python scripts/calibrate_pitch.py --session {session}")
+    return sessions[session]
 
 
 # ---------------------------------------------------------------------------
@@ -69,21 +85,6 @@ def parse_hhmm(text: str) -> time:
     return time(parts[0], parts[1], parts[2])
 
 
-def scenario_bounds(settings: dict | None = None) -> tuple[datetime, datetime]:
-    """Start and end of the simulated night as full datetimes.
-
-    The end time is on the next day when it is earlier than the start time
-    (18:00 -> 02:00 crosses midnight).
-    """
-    s = settings or get_settings()
-    day = date.fromisoformat(s["scenario"]["date"])
-    start = datetime.combine(day, parse_hhmm(s["scenario"]["start"]))
-    end = datetime.combine(day, parse_hhmm(s["scenario"]["end"]))
-    if end <= start:
-        end += timedelta(days=1)
-    return start, end
-
-
 def time_in_window(t: datetime, start_hhmm: str, end_hhmm: str) -> bool:
     """True if the clock time of t lies in [start, end), handling midnight wrap."""
     s, e, c = parse_hhmm(start_hhmm), parse_hhmm(end_hhmm), t.time()
@@ -92,21 +93,17 @@ def time_in_window(t: datetime, start_hhmm: str, end_hhmm: str) -> bool:
     return c >= s or c < e
 
 
-def is_night(t: datetime, settings: dict | None = None) -> bool:
+def in_after_hours(t: datetime, settings: dict | None = None) -> bool:
+    """True if t falls in the configured "demo after-hours window"."""
     s = settings or get_settings()
-    return time_in_window(t, s["night_window"]["start"], s["night_window"]["end"])
+    return time_in_window(t, s["after_hours"]["start"], s["after_hours"]["end"])
 
 
-def anchor_time(hhmm: str, settings: dict | None = None) -> datetime:
-    """Turn a clock time like '00:55' into a full datetime inside the scenario.
-
-    Times earlier than the scenario start are taken to be after midnight.
-    """
-    start, _ = scenario_bounds(settings)
-    t = datetime.combine(start.date(), parse_hhmm(hhmm))
-    if t < start:
-        t += timedelta(days=1)
-    return t
+def after_hours_text(settings: dict | None = None) -> str:
+    """'demo after-hours window 09:15-09:20', for messages and reasons."""
+    s = settings or get_settings()
+    a = s["after_hours"]
+    return f"{a.get('label', 'demo after-hours window')} {a['start']}-{a['end']}"
 
 
 def as_dict(obj: Any) -> Any:

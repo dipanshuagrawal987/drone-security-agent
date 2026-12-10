@@ -1,0 +1,59 @@
+# Per-session settings for the AU-AIR real drone dataset.
+# Written by scripts/calibrate_pitch.py (BUILD_SPEC_V2 Sections 4.3 and 4.4); you may edit
+# by hand, the script keeps sessions it is not asked to recalibrate.
+#
+# reference_point: the GPS position of the session's first frame, called the
+#   "flight start point" everywhere. It stands in for where a docked drone would
+#   be based. All ground positions are in metres east (x) / north (y) of it.
+# pitch_deg: camera pitch below the horizon. AU-AIR does not record it, so it is
+#   calibrated from parked objects (see calibration.* and data/runs/<session>/calibration.png).
+# hfov_deg: horizontal field of view of the camera.
+sessions:
+  '20190829091111':
+    role: primary
+    reference_point:
+      lat: 56.206246781
+      lon: 10.187960011
+      label: flight start point
+      time: '2019-08-29T09:11:42'
+    pitch_deg: 80.0
+    hfov_deg: 80.0
+    calibration:
+      method: parked-object reprojection error (scripts/calibrate_pitch.py)
+      date: '2026-12-10'
+      parked_tracks_used: 4
+      median_error_px: 15.6
+      median_spread_m: 0.38
+      per_track_best_pitch_median: 75.0
+      pitches_tried: 10-90 in 5 deg steps
+      fovs_tried:
+      - 60
+      - 70
+      - 80
+      - 90
+      - 100
+      - 110
+  '20190905142119':
+    role: secondary
+    reference_point:
+      lat: 56.206273247
+      lon: 10.188413606
+      label: flight start point
+      time: '2019-09-05T14:22:21.800000'
+    pitch_deg: 25.0
+    hfov_deg: 80.0
+    calibration:
+      method: parked-object reprojection error (scripts/calibrate_pitch.py)
+      date: '2026-12-10'
+      parked_tracks_used: 54
+      median_error_px: 12.9
+      median_spread_m: 6.42
+      per_track_best_pitch_median: 30.0
+      pitches_tried: 10-90 in 5 deg steps
+      fovs_tried:
+      - 60
+      - 70
+      - 80
+      - 90
+      - 100
+      - 110

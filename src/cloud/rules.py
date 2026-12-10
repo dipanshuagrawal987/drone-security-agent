@@ -1,62 +1,60 @@
-"""Alert rules - deterministic Python, no AI involved.
+"""Alert rules: deterministic Python, no AI involved (BUILD_SPEC_V2 Section 4.4).
 
-(This module was written with Claude Code from the rule table in the build
-spec; see docs/BUILD_LOG.md, "AI usage".)
+There are no zones and no gate. Rules use the movement events from
+src/cloud/motion.py, the distance to the flight start point, and the frame
+times. All numbers come from settings.yaml (rules, motion, after_hours).
 
-Every rule is a small function of events, sightings and coverage. All
-numbers come from settings.yaml. Each alert carries:
-  * message - one line in the assignment's style ("Person loitering at main gate, 00:01.")
-  * reason  - the facts and numbers that made the rule fire
+rule_id               Fires when                                                     Severity
+PERSON_LOITER         a LOITER event (a person stopped >= loiter_min_s)              high inside the demo
+                                                                                     after-hours window, else medium
+VEHICLE_STOPPED_LONG  a vehicle STOPPED for >= vehicle_stop_alert_s                   medium
+CLOSE_APPROACH        an object comes within protected_radius_m of the flight         high (person),
+                      start point (a stand-in for the drone's dock)                  medium (vehicle)
+REPEAT_APPEARANCE     the same object ID APPEARS again after >= repeat_gap_s out of view   low
+AFTER_HOURS_ACTIVITY  an APPEARED event inside the demo after-hours window            medium
+UNWATCHED_GAP         no camera frames for >= gap_alert_s                             info
+EDGE_BACKUP           alarm raised offline by the edge's backup rule                  critical
 
-Rules
------
-NIGHT_ENTRY       IN event (observed or inferred) in the night window      high
-PERSON_LOITER     a person loitering in a watch zone                        high at night, else medium
-VEHICLE_LOITER    a vehicle idling at the main gate                         medium
-RESTRICTED_NIGHT  anything in the restricted zone at night                  critical
-REPEAT_ENTRY      2nd or later IN by the same object on the same day        low
-DOUBLE_IN         two INs with no OUT between while the gate was watched    medium
-GATE_UNWATCHED    main gate not covered for > N minutes at night            info
-EDGE_BACKUP       alarm raised by the edge's offline backup rule            critical
+Each alert has a one-line `message` in the brief's style and a `reason` with
+the numbers (distance, speed, duration, times). The same (rule, object)
+cannot fire again within cooldown_s, so one parked car cannot flood the list.
 
-The same (rule, object) cannot fire again within `cooldown_s` (no spam).
+Alerts are timed when the system could first know (e.g. a loiter alert at
+"stopped + 60 s", not at the start of the stop), and `run()` processes
+everything in that order so the cooldown behaves as it would live.
 """
 from __future__ import annotations
 
 from datetime import datetime, timedelta
+from typing import Iterable
 
 from src.cloud import formatting as F
-from src.cloud.coverage import CoverageIndex
-from src.cloud.zones import zone_label
-from src.config import is_night, parse_hhmm
+from src.cloud.motion import MotionResult
+from src.config import after_hours_text, in_after_hours
 from src.models import Alert, EdgeAlarm, Event, VEHICLE_TYPES
+
+DOCK_NOTE = "flight start point (stand-in for the drone's dock)"
 
 
 class RuleEngine:
-    def __init__(self, settings: dict, coverage: CoverageIndex):
+    def __init__(self, settings: dict):
+        r = settings["rules"]
         self.s = settings
-        self.coverage = coverage
-        self.cooldown = float(settings["rules"]["cooldown_s"])
-        self.gate_gap_s = float(settings["rules"]["gate_gap_alert_min"]) * 60.0
-        nw = settings["night_window"]
-        self.night_text = f"night window {nw['start']}-{nw['end']}"
+        self.cooldown = float(r["cooldown_s"])
+        self.stop_alert_s = float(r["vehicle_stop_alert_s"])
+        self.radius = float(r["protected_radius_m"])
+        self.repeat_gap = float(r["repeat_gap_s"])
+        self.gap_alert = float(r["gap_alert_s"])
+        self.loiter_min = float(settings["motion"]["loiter_min_s"])
         self._last_fired: dict[tuple[str, str], datetime] = {}
-        self._entries: dict[tuple[str, object], list[datetime]] = {}
-        self._last_io: dict[str, Event] = {}
-        self._last_gate_t: datetime | None = None
+        self._visits: dict[tuple[str, object], int] = {}
+        self._inside: dict[str, bool] = {}
+        self._last_frame: datetime | None = None
         self.suppressed = 0
 
     # -- helpers ---------------------------------------------------------------
-    def _night(self, t: datetime) -> bool:
-        return is_night(t, self.s)
-
     def _name(self, object_id: str | None) -> str:
         return F.display_name(object_id, self.s)
-
-    def _op_day(self, t: datetime):
-        """'Today' for a night patrol: the day starts at 06:00, so 23:50 and
-        00:10 belong to the same night."""
-        return (t - timedelta(hours=6)).date()
 
     def _fire(self, rule_id: str, key: str | None, t: datetime, object_id: str | None,
               severity: str, message: str, reason: str, source: str = "cloud") -> list[Alert]:
@@ -73,115 +71,132 @@ class RuleEngine:
     def on_event(self, ev: Event) -> list[Alert]:
         out: list[Alert] = []
         name = self._name(ev.object_id)
-        typ = ev.object_id.split("-")[0]
+        typ = F.object_type_of(ev.object_id)
+        d = ev.details or {}
+        dist = d.get("distance_m")
 
-        if ev.type == "IN":
-            # NIGHT_ENTRY
-            night = self._night(ev.time) or (ev.inferred and ev.window_start is not None
-                                              and self._night(ev.window_start))
-            if night:
-                if ev.inferred:
-                    msg = F.msg_night_entry_inferred(name, ev.window_start, ev.window_end)
-                    gap_min = round((ev.window_end - ev.window_start).total_seconds() / 60)
-                    reason = (f"inferred IN: first seen inside ({zone_label(ev.zone)}) at "
-                              f"{ev.window_end:%H:%M:%S}; main gate not watched for {gap_min} min "
-                              f"({ev.window_start:%H:%M}-{ev.window_end:%H:%M}); {self.night_text}")
-                else:
-                    msg = F.msg_night_entry(name, ev.zone, ev.time)
-                    reason = (f"observed crossing from outside the property into {zone_label(ev.zone)} at "
-                              f"{ev.time:%H:%M:%S}; {self.night_text}")
-                out += self._fire("NIGHT_ENTRY", ev.object_id, ev.time, ev.object_id, "high",
-                                  msg, reason)
-
-            # REPEAT_ENTRY
-            day = self._op_day(ev.time)
-            times = self._entries.setdefault((ev.object_id, day), [])
-            times.append(ev.time)
-            if len(times) >= 2:
-                prev = ", ".join(f"{t:%H:%M}" for t in times)
-                out += self._fire("REPEAT_ENTRY", ev.object_id, ev.time, ev.object_id, "low",
-                                  F.msg_repeat_entry(name, len(times), ev.time),
-                                  f"{len(times)} IN events for {ev.object_id} on {day}: {prev}")
-
-            # DOUBLE_IN
-            prev_io = self._last_io.get(ev.object_id)
-            if prev_io is not None and prev_io.type == "IN":
-                if self.coverage.was_covered("main_gate", prev_io.time, ev.time):
-                    out += self._fire(
-                        "DOUBLE_IN", ev.object_id, ev.time, ev.object_id, "medium",
-                        F.msg_double_in(name, ev.time),
-                        f"IN at {prev_io.time:%H:%M:%S} and again at {ev.time:%H:%M:%S} with no OUT, "
-                        f"while the main gate was watched the whole time -> likely two look-alike vehicles")
-            self._last_io[ev.object_id] = ev
-
-        elif ev.type == "OUT":
-            self._last_io[ev.object_id] = ev
-
-        elif ev.type == "LOITER":
+        if ev.type == "LOITER" and typ == "person":
             t = ev.detected_at or ev.time
-            mins = round((ev.duration_s or 0) / 60)
-            radius = self.s["events"]["loiter_radius_m"]
-            base_reason = (f"stationary {mins} min within {radius} m at {zone_label(ev.zone)} "
-                           f"({ev.time:%H:%M}-{t:%H:%M})")
-            if typ == "person":
-                night = self._night(t)
-                out += self._fire("PERSON_LOITER", ev.object_id, t, ev.object_id,
-                                  "high" if night else "medium", F.msg_person_loiter(ev.zone, t),
-                                  base_reason + (f", {self.night_text}" if night else ", daytime"))
-            elif typ in VEHICLE_TYPES and ev.zone == "main_gate":
-                out += self._fire("VEHICLE_LOITER", ev.object_id, t, ev.object_id, "medium",
-                                  F.msg_vehicle_loiter(name, ev.zone, mins, t), base_reason)
+            late = in_after_hours(t, self.s)
+            seconds = ev.duration_s if ev.duration_s is not None else self.loiter_min
+            reason = (f"stood still (within {self.s['motion']['stop_radius_m']} m) from {ev.time:%H:%M:%S}"
+                      f" for {F.duration_text(seconds)} (loiter limit {F.duration_text(self.loiter_min)}),"
+                      f" {dist} m from the flight start point")
+            reason += f"; inside the {after_hours_text(self.s)}" if late else "; outside the demo after-hours window"
+            if ev.inferred:
+                reason += "; part of the stop was not watched"
+            out += self._fire("PERSON_LOITER", ev.object_id, t, ev.object_id, "high" if late else "medium",
+                              F.msg_person_loiter(name, ev.time, seconds, dist or 0), reason)
+
+        elif ev.type == "STOPPED" and typ in VEHICLE_TYPES and (ev.duration_s or 0) >= self.stop_alert_s:
+            t = ev.time + timedelta(seconds=self.stop_alert_s)
+            reason = (f"stopped (moved less than {self.s['motion']['stop_radius_m']} m) from {ev.time:%H:%M:%S}"
+                      f" for {F.duration_text(ev.duration_s)} (limit {F.duration_text(self.stop_alert_s)}),"
+                      f" {dist} m from the flight start point; ended: {d.get('ended', 'unknown')}")
+            if ev.inferred:
+                reason += "; part of the stop was not watched"
+            out += self._fire("VEHICLE_STOPPED_LONG", ev.object_id, t, ev.object_id, "medium",
+                              F.msg_vehicle_stopped(name, ev.time, ev.duration_s, dist or 0), reason)
+
+        elif ev.type == "APPEARED":
+            day = ev.time.date()
+            gap = d.get("out_of_view_s")
+            key = (ev.object_id, day)
+            if gap is None or gap >= self.repeat_gap:
+                self._visits[key] = self._visits.get(key, 0) + 1
+                n = self._visits[key]
+                if n >= 2:
+                    out += self._fire("REPEAT_APPEARANCE", ev.object_id, ev.time, ev.object_id, "low",
+                                      F.msg_repeat_appearance(name, n, ev.time),
+                                      f"appeared at {ev.time:%H:%M:%S} after {F.duration_text(gap)} out of view"
+                                      f" (limit {F.duration_text(self.repeat_gap)}); visit number {n} on {day}")
+            if in_after_hours(ev.time, self.s):
+                out += self._fire("AFTER_HOURS_ACTIVITY", ev.object_id, ev.time, ev.object_id, "medium",
+                                  F.msg_after_hours(name, ev.time),
+                                  f"appeared at {ev.time:%H:%M:%S}, {dist} m from the flight start point;"
+                                  f" inside the {after_hours_text(self.s)} (real footage was filmed in daytime)")
         return out
 
-    # -- rule driven by sightings ---------------------------------------------------
-    def on_confirmed_zone(self, object_id: str, t: datetime, zone: str,
-                          pos: tuple[float, float]) -> list[Alert]:
-        if zone != "restricted" or not self._night(t):
+    # -- rule driven by positions ---------------------------------------------------
+    def on_position(self, object_id: str, t: datetime, distance_m: float,
+                    speed_kmh: float | None = None, direction: str | None = None) -> list[Alert]:
+        """CLOSE_APPROACH: fires when the object comes inside the protected radius."""
+        inside = distance_m <= self.radius
+        was = self._inside.get(object_id, False)
+        self._inside[object_id] = inside
+        if not inside or was:
             return []
-        return self._fire("RESTRICTED_NIGHT", object_id, t, object_id, "critical",
-                          F.msg_restricted(self._name(object_id), t),
-                          f"{object_id} confirmed inside restricted area at {t:%H:%M:%S} "
-                          f"(position {pos[0]:.1f}, {pos[1]:.1f} m); {self.night_text}")
+        typ = F.object_type_of(object_id)
+        how = ""
+        if speed_kmh is not None:
+            how = f", moving {direction + ' ' if direction else ''}at {speed_kmh:.0f} km/h"
+        return self._fire("CLOSE_APPROACH", object_id, t, object_id, "high" if typ == "person" else "medium",
+                          F.msg_close_approach(self._name(object_id), t, distance_m, self.radius),
+                          f"{distance_m:.1f} m from the {DOCK_NOTE} at {t:%H:%M:%S}"
+                          f" (protected radius {self.radius:.0f} m){how}")
 
-    # -- rule driven by coverage ----------------------------------------------------
-    def on_gate_watched(self, t: datetime) -> list[Alert]:
-        """Call for every telemetry row in which the main gate is in view."""
-        out = []
-        last = self._last_gate_t
+    def on_object_left(self, object_id: str) -> None:
+        """Called at LEFT_VIEW: the next sighting inside the radius counts as a new approach."""
+        self._inside[object_id] = False
+
+    # -- rule driven by frames ---------------------------------------------------------
+    def on_frame(self, t: datetime) -> list[Alert]:
+        """Call once per camera frame, in time order (UNWATCHED_GAP)."""
+        out: list[Alert] = []
+        last = self._last_frame
         if last is not None:
             gap = (t - last).total_seconds()
-            if gap > self.gate_gap_s and (self._night(last) or self._night(t)):
-                mins = round(gap / 60)
-                out = self._fire("GATE_UNWATCHED", "main_gate", t, None, "info",
-                                 F.msg_gate_unwatched(mins, last, t),
-                                 f"no camera footprint over the main gate from {last:%H:%M:%S} to "
-                                 f"{t:%H:%M:%S} ({mins} min > {self.gate_gap_s / 60:.0f} min limit); "
-                                 f"{self.night_text}")
-        self._last_gate_t = t
+            if gap >= self.gap_alert:
+                out = self._fire("UNWATCHED_GAP", f"gap@{last.isoformat()}", t, None, "info",
+                                 F.msg_unwatched_gap(gap, last, t),
+                                 f"no camera frames from {last:%H:%M:%S} to {t:%H:%M:%S}"
+                                 f" ({F.duration_text(gap)}, limit {F.duration_text(self.gap_alert)});"
+                                 f" anything that happened then was not seen")
+        self._last_frame = t
         return out
-
-    def finish(self, end_t: datetime | None) -> list[Alert]:
-        """At the end of the data: report a gate gap that is still open."""
-        if end_t is None or self._last_gate_t is None:
-            return []
-        gap = (end_t - self._last_gate_t).total_seconds()
-        if gap > self.gate_gap_s:
-            saved = self._last_gate_t
-            out = self.on_gate_watched(end_t)
-            self._last_gate_t = saved
-            return out
-        return []
 
     # -- edge alarms ----------------------------------------------------------------
     def on_edge_alarm(self, alarm: EdgeAlarm) -> list[Alert]:
         return self._fire("EDGE_BACKUP", f"edge:{alarm.object_type}-{alarm.colour}", alarm.time,
                           None, "critical", alarm.message,
-                          f"edge backup rule: {alarm.object_type} ({alarm.colour}) at "
-                          f"({alarm.x_m:.1f}, {alarm.y_m:.1f}) m in {zone_label(alarm.zone)} at "
-                          f"{alarm.time:%H:%M:%S}; raised locally on the dock, uploaded after "
-                          f"{alarm.queued_seconds:.0f} s", source="edge")
+                          f"edge backup rule: {alarm.object_type} ({alarm.colour}) {alarm.distance_m:.1f} m"
+                          f" from the {DOCK_NOTE} at {alarm.time:%H:%M:%S} (position {alarm.x_m:.1f},"
+                          f" {alarm.y_m:.1f} m); raised locally on the drone, uploaded after"
+                          f" {alarm.queued_seconds:.0f} s", source="edge")
 
-
-def night_window_text(settings: dict) -> str:
-    nw = settings["night_window"]
-    return f"{parse_hhmm(nw['start']):%H:%M}-{parse_hhmm(nw['end']):%H:%M}"
+    # -- everything, in the order it would happen live ------------------------------
+    def run(self, results: dict[str, MotionResult], frame_times: Iterable[datetime] = (),
+            edge_alarms: Iterable[EdgeAlarm] = ()) -> list[Alert]:
+        """Evaluate all rules over a whole run. Returns alerts sorted by time."""
+        items: list[tuple[datetime, int, object]] = []
+        for t in frame_times:
+            items.append((t, 0, ("frame", t)))
+        for oid, res in results.items():
+            for p in res.points:
+                items.append((p.t, 1, ("pos", oid, p)))
+            for ev in res.events:
+                if ev.type == "LEFT_VIEW":
+                    items.append((ev.time, 3, ("left", oid)))
+                else:
+                    when = ev.detected_at or ev.time
+                    if ev.type == "STOPPED" and (ev.duration_s or 0) >= self.stop_alert_s:
+                        when = ev.time + timedelta(seconds=self.stop_alert_s)
+                    items.append((when, 2, ("event", ev)))
+        for a in edge_alarms:
+            items.append((a.time, 2, ("edge", a)))
+        items.sort(key=lambda it: (it[0], it[1]))
+        out: list[Alert] = []
+        for _, _, item in items:
+            kind = item[0]
+            if kind == "frame":
+                out += self.on_frame(item[1])
+            elif kind == "pos":
+                p = item[2]
+                out += self.on_position(item[1], p.t, p.distance_m, p.speed_kmh, p.direction)
+            elif kind == "event":
+                out += self.on_event(item[1])
+            elif kind == "left":
+                self.on_object_left(item[1])
+            elif kind == "edge":
+                out += self.on_edge_alarm(item[1])
+        return sorted(out, key=lambda a: (a.t, a.rule_id))

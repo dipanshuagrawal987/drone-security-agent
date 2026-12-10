@@ -504,3 +504,158 @@ measures colour stability properly.
 
 All Phase 1 code, tests, the fixture script and this entry were written by Claude
 Code. The colour fixes (V1-3) came from Claude Code inspecting real crops.
+
+## V2 Phase 2: camera-pitch calibration, movement relative to the flight start point, new events and alerts (10 December 2026)
+
+Phase 1 was committed and pushed as `41712ef`. The user approved the edge backup rule
+("Yes, use it") and asked for Phase 2 with `20190905142119` as the secondary session.
+
+### What was built
+
+| File | What it does |
+|---|---|
+| `src/cloud/calibration.py` | Links the labelled boxes into short tracks in the picture, keeps the *parked* ones (seen 10 s or more, the drone changed height by 1 m or more or moved 3 m or more), and for each candidate camera pitch projects them onto the ground and back. The pitch that keeps parked objects in place best wins. |
+| `scripts/calibrate_pitch.py` | Runs that for both sessions and writes `config/auair_sessions.yaml` (flight start point, pitch, field of view), `data/runs/<session>/calibration.png` (3 panels: error per pitch, error per pitch and field of view, the parked tracks on the ground) and `calibration.json`. |
+| `src/cloud/motion.py` | Movement without zones: smoothing, speed, compass direction, distance to the start point, and the events APPEARED, LEFT_VIEW, APPROACHING, MOVING_AWAY, STOPPED, LOITER. |
+| `src/cloud/rules.py` | The V2 alert rules: PERSON_LOITER, VEHICLE_STOPPED_LONG, CLOSE_APPROACH, REPEAT_APPEARANCE, AFTER_HOURS_ACTIVITY, UNWATCHED_GAP, EDGE_BACKUP, with a 10-minute cooldown per rule and object. |
+| `src/cloud/formatting.py` | Rewritten: the brief-style log lines and alert messages, with no zones. Inferred lines end "(not observed directly)". |
+| `src/cloud/grouping.py` | Rewritten object IDs (see the deviations below). |
+| `src/cloud/chain.py` | Edge rows to sightings, events and alerts in one call (used by the plot script now and by the pipeline in Phase 3). |
+| `src/edge/backup_rule.py` | The approved offline alarm: a person within `protected_radius_m` (15 m) of the flight start point. It writes to a local file at once. |
+| `scripts/plot_tracks.py` | Runs edge and cloud on both sessions and saves `data/runs/<session>/tracks.png`. |
+| `src/models.py`, `src/config.py`, `config/settings.yaml` | Zones, landmarks, the simulated scenario and the night window were removed. Added: `motion:`, `after_hours:`, the new rule settings, and `get_auair_sessions()` / `session_config()`. |
+
+### Calibration results (BUILD_SPEC_V2 4.3)
+
+| Session | Pitch | Field of view | Parked tracks | Median error | Ground spread |
+|---|---|---|---|---|---|
+| 20190829091111 (primary) | **80°** | 80° | 4 | 15.6 px | 0.38 m |
+| 20190905142119 (secondary) | **25°** | 80° | 54 | 12.9 px | 6.42 m |
+
+- **Primary.** The camera looks almost straight down. The error curve is 75°: 17.2, 80°: 15.6,
+  85°: 16.0 and 90°: 16.7 px, which is shallow. Only 4 tracks qualify, because the drone
+  mostly hovers at constant height. Each track's own best pitch has a median of 75°.
+- **Secondary.** An oblique view of a roundabout. The minimum is sharp: 20°: 15.0, 25°: 12.9,
+  30°: 14.5 px.
+  - **Horizon cross-check:** at 25° pitch and an 80° field of view, the horizon should sit
+    about 7 px below the top of the picture, and the frames show it right at the top.
+  - Parked tracks from every part of the flight give 20–35°. Around 14:26–14:29 the camera
+    may be tilted a little steeper; one pitch is used for the whole session (see the
+    known limits below).
+- **Tests:** synthetic tracks made with a known pitch (25°, 40°, 60°, 80°) recover it within
+  5° (`tests/test_calibration.py`).
+
+### Results with the labelled boxes (Stage A preview, `scripts/plot_tracks.py`)
+
+| | Primary | Secondary |
+|---|---|---|
+| Edge rows | 6,300 | 17,528 |
+| Not placed: box cut off by the bottom edge | 208 | 279 |
+| Not placed: more than 150 m from the drone | 0 | 5,611 (32%) |
+| Not placed: far too wide on the ground for its type | 41 | 785 |
+| Sightings | 5,798 | 9,626 |
+| Objects (IDs) | 19 | 79 |
+| APPEARED / LEFT_VIEW | 66 / 66 | 440 / 440 |
+| APPROACHING / MOVING_AWAY | 12 / 19 | 247 / 250 |
+| STOPPED / LOITER | 44 / 2 | 23 / 0 |
+| Alerts | CLOSE_APPROACH 15, AFTER_HOURS_ACTIVITY 16, REPEAT_APPEARANCE 14, EDGE_BACKUP 6, UNWATCHED_GAP 3, PERSON_LOITER 1 | REPEAT_APPEARANCE 68 |
+| Edge alarms | 6 | 0 |
+
+**Spot checks.** Random events were cut out of the real frames and compared by eye.
+- **Primary:** 5 of 6 events were plausible:
+  - parked cars "stopped"
+  - a person walking past the lot
+  - a person standing
+  The sixth, "grey car coming towards the start point", came from one label box drawn
+  around several parked cars. This led to the ground-size check below.
+- **Secondary, first round:** 3 of 6 trend events were wrong (two ID jumps between
+  look-alike cars, one from a cut-off box). This led to the grouping changes below.
+- **Secondary, second round:** 5 of 6 were right in direction and type. One "van moving
+  away N at 22 km/h" may still be a jump between two vans in the same lot.
+
+`tracks.png`:
+- **Primary:** it looks right. Parked cars sit in the lot east of the start point,
+  traffic runs on the road to the north-west, and people are near the start point.
+- **Secondary:** the paths follow the roads and the roundabout, but positions far from the
+  drone (beyond about 80 m) jitter by several metres. With a 25° camera, one pixel there
+  covers well over a metre of ground.
+
+### Deviations (V2-2-x)
+
+1. **Pitch range 10–90° instead of 45–90°.** The secondary camera is clearly at about 25°:
+   the horizon is visible at the top of the frame, and 25° has the lowest error. The paper's
+   45–90° does not cover it.
+2. **Reprojection error in pixels instead of spread in metres.** The spread in metres is
+   smaller for steep pitches and narrow fields of view simply because everything shrinks,
+   so it always preferred 90° and a 70° field of view. The pixel error has no such bias.
+3. **Field of view kept at 80°.** Changing it moves the error by about 1 px, so it cannot
+   be measured from this data. It changes only if another value cuts the error by 15% or
+   more. An altitude-offset test (-6 to +8 m) also did not help (the error stayed at about
+   12.8 px).
+4. **Thresholds that grow with distance.** A stop counts if the object stays within
+   `max(2 m, 6% of its distance)`. A trend counts if the distance changes by
+   `max(5 m, 10% of its distance)`. Far positions are less precise, so fixed thresholds
+   produced false trends far away. The distance to the start point stands in for the
+   distance to the drone.
+5. **Grouping (object IDs), after the first spot checks:**
+   - linking window 3 s, down from 30 s
+   - "unknown" colour counts as no evidence; a track's colour is the majority vote of its
+     known colours
+   - an ID is re-used only after 10 s out of view, or when the move is physically possible
+   - "possible" uses the object's speed over about 1 s plus 3 m/s² of acceleration, capped
+     at the type's top speed, plus 2 m + 6% of the distance for position noise
+   - boxes are not placed when they are:
+     - more than 150 m from the drone
+     - cut off by the bottom edge (within 8 px)
+     - far too wide on the ground for their type (one label box around several cars was
+       seen); limits: person and bike 5 m, car 12 m, van 14 m, truck and bus 30 m
+6. **After-hours window 09:15–09:20** ("demo after-hours window"). The spec's example
+   09:30–10:00 falls outside both sessions, so the rule could never be shown.
+   - It covers part of the primary flight and none of the secondary.
+   - It is a setting (`after_hours:` in `settings.yaml`), and the dashboard will label it
+     clearly.
+7. **UNWATCHED_GAP** uses gaps between frames only, of 20 s or more. AU-AIR has no
+   "camera pointed elsewhere" signal.
+8. **Edge backup rule:** a person within 15 m of the flight start point, as approved by
+   the user.
+9. **Settings removed:** `scenario`, `drone`, the simulated `detector`, `night_window`,
+   `events`, `text_mode`, and the zone coverage keys. `display_names` is now empty.
+10. **`matplotlib`** was added to `requirements-local.txt` only, for the evidence plots.
+
+### Known limits found in this phase
+
+- AU-AIR labels are sometimes missing: a parked car and a person without a box were
+  seen. In Stage A those objects simply do not exist.
+- 32% of secondary rows are more than 150 m from the drone and are not placed. Positions
+  at 80–150 m are noisy (several metres), so far objects produce some false
+  APPROACHING/MOVING_AWAY pairs.
+- The secondary camera may change angle during the flight. A single pitch is used.
+- The primary calibration rests on only 4 parked tracks: the drone mostly hovers at one
+  height.
+- Not yet adapted, until Phases 3 and 7: `src/cloud/coverage.py`,
+  `src/cloud/frame_index.py`, `src/cloud/pipeline.py`, `src/cloud/db.py`, the agents, the
+  dashboard and `scripts/run_pipeline.py`. They still import the removed zones and do
+  not run.
+  - `src/cloud/events.py` (zone events) is replaced by `motion.py` and will be deleted
+    in Phase 3, with the user's OK.
+
+### Tests
+
+There are 125 tests and all pass. Plain `pytest` now runs the whole suite.
+
+New tests:
+- `test_motion.py`: 22
+- `test_rules.py`: 14
+- `test_calibration.py`: 8
+- `test_grouping.py`: 10, including two on the real 100-frame fixture
+- `test_backup_rule.py`: 3
+
+Changed tests:
+- `test_formatting.py` was rewritten (6).
+- In `test_georef.py`, one test of the removed landmark feature was replaced.
+
+### AI usage
+
+All Phase 2 code, tests, plots and this entry were written by Claude Code. The calibration
+method changes and the grouping fixes came from Claude Code checking results against the
+real frames (overview images, horizon check, random event spot checks).

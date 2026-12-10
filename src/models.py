@@ -12,7 +12,7 @@ from typing import Literal, Optional
 
 from pydantic import BaseModel, Field
 
-# Object types the (simulated) detector can output.
+# Object types the detector can output (AU-AIR / COCO classes are mapped onto these).
 OBJECT_TYPES = ("car", "truck", "van", "bike", "bus", "person")
 VEHICLE_TYPES = ("car", "truck", "van", "bike", "bus")
 SEVERITIES = ("info", "low", "medium", "high", "critical")
@@ -35,14 +35,12 @@ class Box(BaseModel):
 
 
 class Detection(BaseModel):
-    """One object found in one frame (simulated YOLO output or parsed text)."""
+    """One object found in one frame (ground-truth box in Stage A, YOLO in Stage B)."""
     type: str
     colour: str = "unknown"
     confidence: float = 1.0          # detector confidence
     colour_confidence: float = 1.0   # how sure the colour estimate is
     box: Optional[Box] = None        # camera mode
-    landmark: Optional[str] = None   # text mode: the landmark word typed by the user
-    landmark_position: Optional[tuple[float, float]] = None  # text mode: map position
 
 
 class Telemetry(BaseModel):
@@ -81,7 +79,6 @@ class UploadRow(BaseModel):
     heading_deg: float
     pitch_deg: float
     box: Optional[Box] = None
-    landmark_position: Optional[tuple[float, float]] = None
     queued_seconds: float = 0.0      # how long it waited on the edge (outage)
 
 
@@ -96,21 +93,19 @@ class TelemetryRow(BaseModel):
     pitch_deg: float
     state: str
     location_label: Optional[str] = None
-    # Text mode has no real camera pose, so the edge says which zone the
-    # drone was looking at directly ("Time 00:01, location: gate").
-    covered_zones_hint: Optional[list[str]] = None
     queued_seconds: float = 0.0
 
 
 class EdgeAlarm(BaseModel):
-    """Local alarm raised by the edge backup rule (works offline)."""
+    """Local alarm raised by the edge backup rule (works offline): a person
+    within the protected radius of the flight start point."""
     time: datetime
     frame_no: int
     object_type: str
     colour: str
     x_m: float
     y_m: float
-    zone: str
+    distance_m: float                # from the flight start point
     message: str
     queued_seconds: float = 0.0
 
@@ -136,24 +131,35 @@ class Sighting(BaseModel):
 
 
 class CoverageInterval(BaseModel):
+    """A stretch of time with the camera looking at roughly the same patch of ground."""
     start_t: datetime
     end_t: datetime
-    zones_covered: list[str]
-    state: str
+    footprint_wkt: str = ""          # ground patch seen, polygon in metres from the start point
+    centre_x_m: float = 0.0
+    centre_y_m: float = 0.0
+    state: str = "hovering"
+
+
+EVENT_TYPES = ("APPEARED", "LEFT_VIEW", "APPROACHING", "MOVING_AWAY", "STOPPED", "LOITER")
 
 
 class Event(BaseModel):
-    """A derived event (computed from sightings, never stored)."""
+    """A derived movement event (computed from sightings, never stored).
+
+    There are no zones: movement is described relative to the flight start
+    point (BUILD_SPEC_V2 4.4). `details` carries the numbers behind the event,
+    e.g. {"distance_m": 18.2, "speed_kmh": 28, "direction": "NE"}.
+    """
     object_id: str
-    type: Literal["IN", "OUT", "PARKED", "LOITER"]
-    zone: str
-    time: datetime                     # observed time, or end of window if inferred.
-                                       # For PARKED / LOITER: when the stay started.
+    type: Literal["APPEARED", "LEFT_VIEW", "APPROACHING", "MOVING_AWAY", "STOPPED", "LOITER"]
+    time: datetime                     # when it happened (observed), or end of the window if inferred.
+                                       # STOPPED / LOITER: when the stop started.
     window_start: Optional[datetime] = None
     window_end: Optional[datetime] = None
-    inferred: bool = False             # True if it happened while unobserved
-    duration_s: Optional[int] = None   # PARKED / LOITER: how long the stay lasted
+    inferred: bool = False             # True if it happened while the object was not seen
+    duration_s: Optional[int] = None   # STOPPED / LOITER: how long (None = still going at data end)
     detected_at: Optional[datetime] = None  # when the system could first know it
+    details: dict = Field(default_factory=dict)
 
 
 class Alert(BaseModel):
@@ -171,19 +177,17 @@ class Alert(BaseModel):
 class FrameRecord(BaseModel):
     frame_no: int
     time: datetime
-    drone_zone: Optional[str] = None
     drone_state: Optional[str] = None
-    objects: list[dict] = Field(default_factory=list)   # [{"object_id":..., "zone":...}]
+    objects: list[dict] = Field(default_factory=list)   # [{"object_id":..., "distance_m":...}]
     description: str = ""
 
 
 class LogEntry(BaseModel):
-    """One human-readable log line (spotted / IN / OUT / PARKED / LOITER)."""
+    """One human-readable log line (an event in the brief's style)."""
     time: datetime
     object_id: str
     object_type: str
     colour: str
-    kind: str          # SPOTTED, IN, OUT, PARKED, LOITER
-    zone: str
+    kind: str          # an EVENT_TYPES value
     inferred: bool = False
     text: str

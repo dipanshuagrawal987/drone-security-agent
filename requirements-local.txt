@@ -6,4 +6,5 @@
 #
 -r requirements.txt
 opencv-python-headless>=4.8,<5   # decode AU-AIR JPEGs straight from the zip, crop boxes for colour
+matplotlib>=3.8,<4               # calibration and track plots (PNG files for the report)
 # Phase 4 (Stage B) adds the CUDA build of torch and ultralytics here.

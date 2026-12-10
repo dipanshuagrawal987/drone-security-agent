@@ -1,23 +1,41 @@
-"""All human-readable strings in one place, matching the assignment's format.
+"""All human-readable strings in one place, in the brief's style (BUILD_SPEC_V2 4.4).
 
-Brief examples:
-    Log:    "Blue truck spotted at garage, 12:00."
-    Alert:  "Person loitering at main gate, 00:01."
-    Query:  "show all truck events"  -> one line per event, in time order
+Examples:
+    "White car appeared, 09:14:05, 42 m from the start point."
+    "White car coming towards the start point, heading NE at 28 km/h, 09:14:10."
+    "Van stopped for 2 min 10 s, 09:18:00."
+    "Person loitering, 09:21 (3 min, 18 m from the start point)."
+
+There are no zones: places are described by their distance to the flight
+start point (where the drone took off; a stand-in for a dock).
 """
 from __future__ import annotations
 
 from datetime import datetime
 
-from src.cloud.zones import zone_label
 from src.config import get_settings
 from src.models import Event
 
 CLOTHING = {"dark": "dark clothing", "light": "light clothing"}
+START = "the start point"
+NOT_OBSERVED = "(not observed directly)"
 
 
 def hhmm(t: datetime) -> str:
     return t.strftime("%H:%M")
+
+
+def hhmmss(t: datetime) -> str:
+    return t.strftime("%H:%M:%S")
+
+
+def duration_text(seconds: float | int | None) -> str:
+    """130 -> '2 min 10 s', 45 -> '45 s', 3600 -> '60 min'."""
+    s = int(round(seconds or 0))
+    if s < 60:
+        return f"{s} s"
+    m, r = divmod(s, 60)
+    return f"{m} min {r} s" if r else f"{m} min"
 
 
 def split_object_id(object_id: str) -> tuple[str, str, int]:
@@ -38,7 +56,7 @@ def display_name(object_id: str | None, settings: dict | None = None) -> str:
     """Friendly name: 'truck-blue-1' -> 'Blue truck' (or a configured override)."""
     if not object_id:
         return "Unknown object"
-    s = settings or get_settings()
+    s = settings if settings is not None else get_settings()
     override = (s.get("display_names") or {}).get(object_id)
     if override:
         return override
@@ -52,63 +70,98 @@ def display_name(object_id: str | None, settings: dict | None = None) -> str:
     return f"{name} #{n}" if n > 1 else name
 
 
-# -- log / event lines -------------------------------------------------------
+def _metres(d) -> str:
+    return f"{round(d)} m"
 
-def log_line(name: str, zone: str, t: datetime) -> str:
-    """'Blue truck spotted at garage, 19:42.'"""
-    return f"{name} spotted at {zone_label(zone)}, {hhmm(t)}."
+
+def _heading(details: dict) -> str:
+    """', heading NE at 28 km/h' (parts left out when unknown)."""
+    out = ""
+    if details.get("direction"):
+        out += f", heading {details['direction']}"
+    if details.get("speed_kmh") is not None:
+        out += f" at {details['speed_kmh']} km/h" if out else f", at {details['speed_kmh']} km/h"
+    return out
+
+
+def _window(ev: Event) -> str:
+    return f"between {hhmm(ev.window_start)} and {hhmm(ev.window_end)}"
 
 
 def event_line(ev: Event, settings: dict | None = None) -> str:
+    """One event as a log line in the brief's style."""
     name = display_name(ev.object_id, settings)
-    z = zone_label(ev.zone)
-    if ev.type in ("IN", "OUT"):
-        verb = "entered" if ev.type == "IN" else "left"
+    d = ev.details or {}
+    dist = d.get("distance_m")
+    if ev.type == "APPEARED":
+        where = f", {_metres(dist)} from {START}" if dist is not None else ""
+        return f"{name} appeared, {hhmmss(ev.time)}{where}."
+    if ev.type == "LEFT_VIEW":
+        return f"{name} left the camera view, {hhmmss(ev.time)}."
+    if ev.type in ("APPROACHING", "MOVING_AWAY"):
         if ev.inferred and ev.window_start and ev.window_end:
-            return (f"{name} {verb} between {hhmm(ev.window_start)} and {hhmm(ev.window_end)} "
-                    f"(not observed directly).")
-        where = f"at {z}" if ev.type == "IN" else f"from {z}"
-        return f"{name} {verb} {where}, {hhmm(ev.time)}."
-    mins = round((ev.duration_s or 0) / 60)
-    if ev.type == "PARKED":
-        return f"{name} parked at {z}, {hhmm(ev.time)} ({mins} min)."
-    return f"{name} loitering at {z}, {hhmm(ev.time)} ({mins} min)."
+            verb = "came closer to" if ev.type == "APPROACHING" else "moved further from"
+            change = ""
+            if dist is not None and d.get("from_distance_m") is not None:
+                change = f" ({_metres(d['from_distance_m'])} -> {_metres(dist)})"
+            return f"{name} {verb} {START} {_window(ev)}{change} {NOT_OBSERVED}."
+        verb = "coming towards" if ev.type == "APPROACHING" else "moving away from"
+        return f"{name} {verb} {START}{_heading(d)}, {hhmmss(ev.time)}."
+    if ev.type == "STOPPED":
+        how_long = f" for {duration_text(ev.duration_s)}" if ev.duration_s is not None else ""
+        tail = f" {NOT_OBSERVED}" if ev.inferred else ""
+        return f"{name} stopped{how_long}, {hhmmss(ev.time)}{tail}."
+    if ev.type == "LOITER":
+        bits = []
+        if ev.duration_s is not None:
+            bits.append(duration_text(ev.duration_s))
+        if dist is not None:
+            bits.append(f"{_metres(dist)} from {START}")
+        extra = f" ({', '.join(bits)})" if bits else ""
+        tail = f" {NOT_OBSERVED}" if ev.inferred else ""
+        return f"{name} loitering, {hhmm(ev.time)}{extra}{tail}."
+    return f"{name}: {ev.type.lower()}, {hhmmss(ev.time)}."
 
 
-def events_report(events: list[Event], settings: dict | None = None) -> list[str]:
-    """One line per event, sorted by time (answer to 'show all truck events')."""
-    return [event_line(e, settings) for e in sorted(events, key=lambda e: (e.time, e.object_id))]
+def events_report(events: list[Event], settings: dict | None = None, newest_first: bool = False) -> list[str]:
+    """One line per event in time order (answer to 'show all truck events')."""
+    evs = sorted(events, key=lambda e: (e.time, e.object_id), reverse=newest_first)
+    return [event_line(e, settings) for e in evs]
 
 
 # -- alert messages (one function per rule) ------------------------------------
 
-def msg_night_entry(name: str, zone: str, t: datetime) -> str:
-    return f"{name} entered at {zone_label(zone)}, {hhmm(t)}."
+def msg_person_loiter(name: str, t: datetime, seconds: float, distance_m: float) -> str:
+    return f"{name} loitering, {hhmm(t)} ({duration_text(seconds)}, {_metres(distance_m)} from {START})."
 
 
-def msg_night_entry_inferred(name: str, start: datetime, end: datetime) -> str:
-    return f"{name} entered between {hhmm(start)} and {hhmm(end)}."
+def msg_vehicle_stopped(name: str, t: datetime, seconds: float, distance_m: float) -> str:
+    return f"{name} stopped for {duration_text(seconds)}, {_metres(distance_m)} from {START}, since {hhmm(t)}."
 
 
-def msg_person_loiter(zone: str, t: datetime) -> str:
-    return f"Person loitering at {zone_label(zone)}, {hhmm(t)}."
+def msg_close_approach(name: str, t: datetime, distance_m: float, radius_m: float) -> str:
+    return (f"{name} within {_metres(distance_m)} of the flight start point "
+            f"(protected radius {_metres(radius_m)}), {hhmmss(t)}.")
 
 
-def msg_vehicle_loiter(name: str, zone: str, minutes: int, t: datetime) -> str:
-    return f"{name} idling at {zone_label(zone)} for {minutes} min, {hhmm(t)}."
+def _ordinal(n: int) -> str:
+    if 10 <= n % 100 <= 20:
+        return f"{n}th"
+    return f"{n}{ {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th') }"
 
 
-def msg_restricted(name: str, t: datetime) -> str:
-    return f"{name} in restricted area, {hhmm(t)}."
+def msg_repeat_appearance(name: str, n: int, t: datetime) -> str:
+    return f"{name} seen again, {_ordinal(n)} time today ({hhmm(t)})."
 
 
-def msg_repeat_entry(name: str, n: int, t: datetime) -> str:
-    return f"{name} entered {n} times today (latest {hhmm(t)})."
+def msg_after_hours(name: str, t: datetime) -> str:
+    return f"{name} appeared in the demo after-hours window, {hhmmss(t)}."
 
 
-def msg_double_in(name: str, t: datetime) -> str:
-    return f"{name} entered twice without leaving, {hhmm(t)}. Possible second vehicle."
+def msg_unwatched_gap(seconds: float, start: datetime, end: datetime) -> str:
+    return f"No camera frames for {duration_text(seconds)} ({hhmmss(start)}-{hhmmss(end)})."
 
 
-def msg_gate_unwatched(minutes: int, start: datetime, end: datetime) -> str:
-    return f"Main gate unwatched for {minutes} min ({hhmm(start)}-{hhmm(end)})."
+def msg_edge_alarm(object_type: str, colour: str, distance_m: float, t: datetime) -> str:
+    what = object_type if colour == "unknown" else f"{object_type} ({colour})"
+    return f"Edge alarm: {what} {_metres(distance_m)} from the flight start point, {hhmm(t)}."

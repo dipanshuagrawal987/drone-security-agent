@@ -35,10 +35,8 @@ def _row(**kw):
     return UploadRow(**base)
 
 
-def test_landmark_position_bypasses_camera():
-    # Nonsense drone position on purpose: a given ground position must be used as-is.
-    row = _row(drone_lat=-80.0, drone_lon=10.0, landmark_position=(0.0, 5.0))
-    assert row_to_ground(row, REF) == (0.0, 5.0)
+def test_row_without_box_has_no_position():
+    assert row_to_ground(_row(box=None), REF) is None
 
 
 def test_camera_row_uses_box_bottom_centre():
