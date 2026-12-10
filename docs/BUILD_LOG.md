@@ -1097,3 +1097,19 @@ There are 184 tests, all passing.
 All V2 code, tests, runs, documents and this log were written by Claude Code (Anthropic), working from `BUILD_SPEC_V2.md`. It checked its own results against the real footage: overview images, horizon checks, event spot checks, YOLO-vs-label overlays and the dashboard in a browser. Decisions that were the user's (listed above) were asked for and recorded.
 
 **Phase 8 was committed and pushed as `7b85515`** (recorded here in a final small commit, V2 §12.2 step 6).
+
+## Deployment (10 December 2026)
+
+At the user's request ("deploy on streamlit as well"), the dashboard was deployed to Streamlit Community Cloud through the user's Chrome.
+- **Who did what:** the user signed in with GitHub and accepted Streamlit's terms themselves. Claude Code then created the app.
+- **Settings:**
+  - repository `dipanshuagrawal987/drone-security-agent`, branch `main`, main file `src/app/streamlit_app.py`
+  - Python 3.13 (Streamlit Cloud's default was 3.14)
+  - no secrets, so the app runs in offline mode
+- **Address:** <https://drone-security-agent-auair.streamlit.app>. `drone-security-agent` and `drone-security-analyst` were already taken.
+- **Build:** the log shows Python 3.13.18, Streamlit 1.68.0 (the same as locally), dependencies installed in seconds, and the server started. There were no errors.
+- **Checked live:**
+  - Data log on the primary (A) and the secondary (B), with all six sections
+  - Chatbot ("How accurate was YOLO…" answered from `comparison.json`)
+  - frame lookup: "Show all truck events" with 3 thumbnails loaded at 320×180
+  - no exceptions on any page

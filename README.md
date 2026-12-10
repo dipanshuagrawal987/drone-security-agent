@@ -2,6 +2,8 @@
 
 A prototype for the FlytBase assignment, built on **real drone footage**.
 
+**Live dashboard: <https://drone-security-agent-auair.streamlit.app>** (Streamlit Community Cloud; offline mode until a Gemini key is added).
+
 - An **edge** program on the drone only *senses*: what objects are in each frame (type,
   colour, box), plus the drone's GPS, height and heading.
 - A **cloud** program does the *reasoning*: it turns those facts into object IDs, ground
@@ -324,6 +326,14 @@ and say so.
 
 The repository is public, so Streamlit Community Cloud (free) can host the dashboard. It
 uses only the saved results; it never needs the dataset, a GPU or YOLO.
+
+**Done on 10 December 2026:** the app is live at
+<https://drone-security-agent-auair.streamlit.app> (repository `main`,
+`src/app/streamlit_app.py`, Python 3.13, no secrets yet). The shorter names
+`drone-security-agent` and `drone-security-analyst` were already taken. The steps below are
+for redoing it, for example under another account. To add the Gemini key later, open the app on
+<https://share.streamlit.io>, choose **Settings → Secrets**, paste
+`GEMINI_API_KEY = "<your key>"` and save.
 
 1. Go to <https://share.streamlit.io> and sign in with GitHub.
 2. Click **Create app**, pick the repository `dipanshuagrawal987/drone-security-agent`,
