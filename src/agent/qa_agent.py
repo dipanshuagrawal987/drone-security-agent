@@ -157,6 +157,18 @@ def _offline_answer(question: str, tools: AgentTools) -> dict:
         t = {"person": "person", "vehicle": "vehicle"}.get(otype or "", otype or default)
         return " ".join(x for x in (colour, t) if x)
 
+    # 0. Gemini's descriptions (uploaded runs): "What did Gemini say about the objects?"
+    if re.search(r"\b(gemini|describe|description|descriptions|look like|looks like)\b", q):
+        r = tr.call("get_object_descriptions", filt)
+        if not r.get("objects"):
+            return done(r.get("note") or f"Gemini described no {what()} in this run.")
+        lines = []
+        for o in r["objects"][:15]:
+            texts = "; ".join(f"{d['time']} {d['text']}" for d in o["descriptions"][:3])
+            lines.append(f"- {o['name']} ({o['object_id']}): {texts}")
+        pend = f"\n({r['pending']} description(s) still pending: Gemini's daily quota ran out)" if r["pending"] else ""
+        return done(f"Gemini described {r['total_count']} object(s) from the frames:\n" + "\n".join(lines) + pend)
+
     # 1. Stage comparison: "How accurate was YOLO compared with the annotations?"
     if re.search(r"\b(yolo|accura|precision|recall|annotat|stage a|stage b|compare|comparison|detector)", q):
         r = tr.call("compare_stages")
@@ -336,7 +348,8 @@ def suggested_questions(db) -> list[str]:
         "Any alerts? Why?",
         "Which person stood still the longest?",
         f"Which vehicles came towards the start point after {mid}?",
-        "How accurate was YOLO compared with the annotations?",
+        ("What did Gemini say about the objects?" if db.get_meta("source") == "upload"
+         else "How accurate was YOLO compared with the annotations?"),
     ]
 
 

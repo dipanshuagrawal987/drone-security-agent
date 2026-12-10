@@ -28,10 +28,8 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 from src.cloud.camera import CameraModel
-from src.cloud.chain import run_chain
-from src.cloud.coverage import build_coverage
+from src.cloud.reasoning import run_cloud
 from src.cloud.db import CloudDB
-from src.cloud.georef import gps_to_local
 from src.config import RUNS_DIR, get_settings, session_config
 from src.edge.auair_source import AuairDataset
 from src.edge.backup_rule import BackupRule
@@ -106,30 +104,14 @@ def run_session(session: str, stage: str = "A", settings: dict | None = None,
     batches = list(run_edge(frames, det, ds, settings=s,
                             backup=BackupRule(s, origin, cam, alarm_path=alarm_path), stats=edge))
 
-    # 2. Cloud: positions -> IDs -> movement -> events -> alerts; camera coverage.
-    t1 = time.perf_counter()
-    res = run_chain(batches, s, origin, cam)
+    # 2. Cloud: positions -> IDs -> movement -> events -> alerts; coverage; store (src/cloud/reasoning.py,
+    #    the same function the dashboard uses for uploaded runs).
+    rows = [r for b in batches for r in b.rows]
     telemetry = sorted((tr for b in batches for tr in b.telemetry), key=lambda r: r.time)
-    coverage = build_coverage(telemetry, s, origin, cam)
-    cloud_s = time.perf_counter() - t1
-
-    # 3. Store.
-    db = CloudDB(out / "cloud.db", fresh=True)
-    db.bulk_mode()
-    db.insert_sightings(res.sightings)
-    db.insert_coverage(coverage)
-    for a in res.alerts:
-        a.id = db.insert_alert(a)
-    track_rows = []
-    for f in frames:
-        x, y = gps_to_local(f.telemetry.lat, f.telemetry.lon, origin)
-        track_rows.append([f.seq, f.time.isoformat(), f.image_name, round(x, 2), round(y, 2),
-                           round(f.telemetry.altitude_m, 2), round(f.telemetry.heading_deg, 1),
-                           f.telemetry.state])
-    write_edge_rows(out / EDGE_ROWS_FILE, [r for b in batches for r in b.rows], res.row_object)
-    (out / "track.json").write_text(json.dumps({
-        "columns": ["frame_no", "time", "image_name", "x_m", "y_m", "altitude_m", "heading_deg", "state"],
-        "rows": track_rows}), encoding="utf-8")
+    db = run_cloud(rows, telemetry, s, out_dir=out, origin=origin, hfov_deg=sc["hfov_deg"],
+                   edge_alarms=[a for b in batches for a in b.alarms], image_names=[f.image_name for f in frames])
+    res, coverage, cloud_s = db.chain, db.coverage_intervals, db.reason_seconds
+    write_edge_rows(out / EDGE_ROWS_FILE, rows, res.row_object)
 
     # 4. Thumbnails (needs the images: laptop only).
     thumbs = {}

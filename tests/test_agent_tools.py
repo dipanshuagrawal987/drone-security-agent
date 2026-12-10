@@ -21,7 +21,7 @@ def _args_for(name: str, tools: AgentTools) -> dict:
 
 
 def test_every_tool_returns_json_with_total_count(tools):
-    assert len(TOOL_SPECS) == 10
+    assert len(TOOL_SPECS) == 11
     for spec in TOOL_SPECS:
         out = run_tool(tools, spec["name"], _args_for(spec["name"], tools))
         assert "error" not in out, (spec["name"], out)
@@ -113,3 +113,8 @@ def test_compare_stages(tools, fixture_runs):
         assert "note" in AgentTools(CloudDB(tools.db.path)).compare_stages()
     finally:
         (fixture_runs / "c.json").rename(fixture_runs / "20190829091111" / "comparison.json")
+
+
+def test_descriptions_tool_on_a_reference_run_explains_there_are_none(tools):
+    out = tools.get_object_descriptions()
+    assert out["total_count"] == 0 and "only uploaded runs" in out["note"]

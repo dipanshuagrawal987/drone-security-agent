@@ -44,12 +44,14 @@ class Derived:
     track: list[TrackFrame]
     thumbs: dict[int, dict] = field(default_factory=dict)   # frame_no -> {"file": ..., "reasons": [...]}
     run_dir: Path | None = None
+    thumbs_dir: Path | None = None           # default: run_dir/thumbs (uploaded runs: inside their package)
 
     def thumb_path(self, frame_no: int) -> Path | None:
         info = self.thumbs.get(frame_no)
-        if not info or self.run_dir is None:
+        folder = self.thumbs_dir or (self.run_dir / "thumbs" if self.run_dir else None)
+        if not info or folder is None:
             return None
-        p = self.run_dir / "thumbs" / info["file"]
+        p = folder / info["file"]
         return p if p.exists() else None
 
 
@@ -86,13 +88,14 @@ def compute(db) -> Derived:
     data_end = db.get_meta("data_end")
     data_end = datetime.fromisoformat(data_end) if data_end else None
     motion = analyse_all(db.sightings(), settings, data_end)
-    thumbs_file = base / "thumbs" / "index.json"
+    tdir = Path(db.get_meta("thumbs_dir")) if db.get_meta("thumbs_dir") else base / "thumbs"
+    thumbs_file = tdir / "index.json"
     thumbs = {}
     if thumbs_file.exists():
         thumbs = {int(k): v for k, v in json.loads(thumbs_file.read_text(encoding="utf-8")).items()}
     return Derived(motion=motion, events=all_events(motion), coverage=CoverageIndex(db.coverage()),
                    track=load_track(_resolve(db.get_meta("track_file", "track.json"), base)),
-                   thumbs=thumbs, run_dir=base)
+                   thumbs=thumbs, run_dir=base, thumbs_dir=tdir)
 
 
 _CACHE: dict[tuple, Derived] = {}

@@ -250,6 +250,23 @@ class AgentTools:
         return {"total_count": 1, "frame_no": rec.frame_no, "time": self._iso(rec.time),
                 "description": rec.description}
 
+    def get_object_descriptions(self, object_id=None, object_type=None) -> dict:
+        """Gemini's short descriptions of detections, made on the laptop when the run was uploaded."""
+        desc = self.db.get_meta("descriptions") or []
+        if self.db.get_meta("source") != "upload":
+            return {"total_count": 0, "note": "this run has no Gemini descriptions (only uploaded runs have them)"}
+        items = [d for d in desc if self._matches(d["object_id"], object_type, None, object_id)]
+        by_obj: dict[str, list] = defaultdict(list)
+        for d in items:
+            by_obj[d["object_id"]].append({"time": d.get("time", "")[11:19], "text": d["text"],
+                                           "model": d.get("model")})
+        objs = [{"object_id": o, "name": display_name(o, self.s), "descriptions": v} for o, v in by_obj.items()]
+        out = self._cap(objs, "objects")
+        out["pending"] = sum(d["text"] == "pending" for d in items)
+        out["note"] = ("one line per detection, written by Gemini from the frame; 'pending' means Gemini's "
+                       "quota ran out before it was asked")
+        return out
+
     def compare_stages(self) -> dict:
         """Stage B (YOLO) vs Stage A (labelled boxes) for this session (BUILD_SPEC_V2 Section 5)."""
         path = Path(self.db.path).parent.parent / "comparison.json"
@@ -324,6 +341,10 @@ TOOL_SPECS: list[dict] = [
                                                                    "description": "object type, colour or object ID"}})},
     {"name": "describe_frame", "description": "Text description of the frame nearest a time, or by frame number.",
      "parameters": _schema({"time": _T, "frame_no": {"type": "integer"}})},
+    {"name": "get_object_descriptions",
+     "description": "Gemini's one-line descriptions of objects (type, colour, what it is doing), made from the "
+                    "frames when an uploaded run was processed. Optional filter by object ID or type.",
+     "parameters": _schema({"object_id": _FILTERS["object_id"], "object_type": _FILTERS["object_type"]})},
     {"name": "compare_stages", "description": "How accurate YOLO (Stage B) was compared with the dataset's labelled "
                                               "boxes (Stage A) for this session: precision, recall, by type and "
                                               "height, and the effect on objects and alerts.",
@@ -358,6 +379,8 @@ def summarise_result(result: dict) -> str:
         return result["description"][:120]
     if "summary" in result:
         return "stage comparison"
+    if "pending" in result:
+        return f"{result.get('total_count', 0)} described objects"
     if "events_by_type" in result:
         return "flight overview"
     return ", ".join(f"{k}={v}" for k, v in list(result.items())[:4])

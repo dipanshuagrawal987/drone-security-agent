@@ -1258,3 +1258,30 @@ Phase 3 was committed and pushed as `7d6f05b`.
 - a spy confirms the only push is `push origin main`, with no force, no `add -A` and no `config`
 
 All tests pass.
+
+## V3 Phase 5: the dashboard reasons on uploaded runs (11 December 2026)
+
+Phase 4 was committed and pushed as `4ab2a6a`. The real `gate_demo` run was pushed as `c38b2a6`.
+
+| File | What it does |
+|---|---|
+| `src/cloud/reasoning.py` | `run_cloud(edge_rows, telemetry, settings) -> CloudDB`, the one copy of the cloud reasoning: positions, IDs, movement, events, alerts, coverage, the database and `track.json`. It maps descriptions to object IDs and keeps the in-memory result on the database (`db.chain`, `db.reason_seconds`). The origin defaults to the first telemetry row. The camera's field of view and **image size** come from the run, so frames of any size are placed correctly. |
+| `src/cloud/pipeline.py` | `run_session` now calls `run_cloud`, so there is no duplicated logic. **Checked:** a fresh main-flight Stage A run gives exactly the committed 5,798 sightings and 51 alerts, and 209 events and 19 objects. |
+| `src/app/streamlit_app.py` | **Sidebar:** "Runs: AU-AIR reference runs / Uploaded runs". Uploaded runs are listed newest first, with a **Check for new runs** button (clears the caches) and a note that this is a batch journey, not live.<br>**Uploaded runs:** `reason_uploaded` runs `run_cloud` on the package, cached per package hash (`st.cache_resource`). The page shows "Reasoned by this dashboard (the cloud side) in 0.1 s from 42 edge rows…", a **Run details** expander (the manifest: input files, frames, telemetry, camera, detector, device, speed, Gemini calls, app version), the event log with "— *Gemini: …*" after each APPEARED, an **Object descriptions (Gemini)** section (crop + lines per object ID; "pending (quota)"; how many described detections the cloud did not place), and **Ask the investigator** on high/critical alerts. The investigator runs only when clicked, is cached while the app runs, and protects the quota.<br>Reference runs are unchanged. |
+| `src/cloud/derived.py` | Thumbnails can live in another folder (`thumbs_dir` meta): an uploaded run's are inside its package. |
+| `src/agent/tools.py`, `qa_agent.py` | New tool `get_object_descriptions(object_id?, object_type?)`, 11 tools in all. The offline router answers "What did Gemini say about the objects?", which replaces the YOLO-accuracy suggestion for uploaded runs. |
+
+**Decision:** the spec asks for a "description column in the event log". The event log is a list of brief-style lines, so the description is appended to each object's APPEARED line, and the full set is in the new section.
+
+**Local check in the browser (`gate_demo`):**
+- 176 frames, 42 edge rows → 2 objects, 4 events and 3 alerts, reasoned in 0.1 s
+- all sections and crops shown, no errors
+- **Visible limit:** `car-unknown-1` collects "black car" and "white car" descriptions, because cars whose colour could not be read share one unknown-colour ID (V2 known limit). Gemini's text makes this visible.
+
+**Tests:**
+- `test_run_cloud.py` (3, new): the same edge output through the upload package and `run_cloud` gives **identical** sightings, objects, events and alerts to `run_session`; the default origin and the meta are checked.
+- `test_dashboard.py`: +2 for uploaded runs (fixture package with a stand-in YOLO and a fake Gemini: reasoned and shown, run details, descriptions in the event log and section, investigator button, chatbot answer), and controls are found by label.
+- `test_agent_tools.py`: 11 tools, and the descriptions tool on a reference run.
+- The cloud path imports and runs with cv2, torch, ultralytics and matplotlib blocked.
+
+All tests pass.

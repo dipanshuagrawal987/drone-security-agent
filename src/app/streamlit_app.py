@@ -3,11 +3,14 @@
 Run from the repository root:
     streamlit run src/app/streamlit_app.py
 
-It only READS precomputed results (BUILD_SPEC_V2 Sections 6 and 10):
-    data/runs/<session>/<A_annotated|B_yolo>/cloud.db, track.json, thumbs/
-    data/runs/<session>/comparison.json
-made by scripts/run_auair.py on the laptop. It never runs YOLO and never needs
-the AU-AIR dataset, so it stays light enough for Streamlit Community Cloud.
+Two kinds of runs (sidebar):
+  * AU-AIR reference runs (Stage A / Stage B): precomputed databases in data/runs/,
+    made by scripts/run_auair.py on the laptop.
+  * Uploaded runs (BUILD_SPEC_V3): data/uploads/<name>/ packages pushed by
+    scripts/run_folder.py. They hold only the edge's raw facts; THIS app runs the cloud
+    reasoning on them (src/cloud/reasoning.py: object IDs, movement, events, alerts).
+It never runs YOLO and never needs the AU-AIR dataset, so it stays light enough for
+Streamlit Community Cloud.
 """
 from __future__ import annotations
 
@@ -24,12 +27,16 @@ import pandas as pd  # noqa: E402
 import streamlit as st  # noqa: E402
 
 from src.agent import qa_agent  # noqa: E402
+from src.agent.investigator import investigate  # noqa: E402
 from src.agent.llm import LLM, set_llm  # noqa: E402
+from src.agent.summary import fallback_summary  # noqa: E402
 from src.cloud.db import CloudDB  # noqa: E402
 from src.cloud.derived import get_derived  # noqa: E402
 from src.cloud.formatting import display_name, event_line, split_object_id  # noqa: E402
 from src.cloud.frame_index import get_frame_index, where_text  # noqa: E402
 from src.cloud.pipeline import STAGE_LABELS, STAGES  # noqa: E402
+from src.cloud.reasoning import run_cloud  # noqa: E402
+from src.cloud.uploads import list_runs, load_run, manifest_hash, read_telemetry_records  # noqa: E402
 from src.config import CACHE_DIR, RUNS_DIR, after_hours_text, get_auair_sessions, get_settings  # noqa: E402
 from src.models import EVENT_TYPES  # noqa: E402
 
@@ -77,12 +84,45 @@ def init_llm() -> LLM:
     return llm
 
 
+@st.cache_resource(show_spinner="Reasoning on the uploaded run (object IDs, movement, events, alerts) ...")
+def reason_uploaded(folder_str: str, package_hash: str) -> CloudDB:
+    """The cloud side for an uploaded run: raw edge facts -> run database. Cached per package."""
+    import tempfile
+    s = get_settings()
+    folder = Path(folder_str)
+    run = load_run(folder, s)
+    man = run.manifest
+    cam = man.get("camera", {})
+    names = [r.image_name for r in read_telemetry_records(folder / "telemetry.csv")]
+    out = Path(tempfile.gettempdir()) / "drone_security_runs" / f"{folder.name}_{package_hash}"
+    db = run_cloud(run.rows, run.telemetry, s, out_dir=out, hfov_deg=cam.get("hfov_deg"),
+                   image_size=tuple(cam["image_size"]) if cam.get("image_size") else None,
+                   edge_alarms=run.alarms, image_names=names, descriptions=run.descriptions,
+                   meta={"source": "upload", "session": run.name, "stage": "U",
+                         "stage_label": "uploaded run (YOLO on the laptop)", "manifest": man,
+                         "thumbs_dir": str(folder / "thumbs"), "package_folder": str(folder)})
+    db.set_meta("summary", {"text": fallback_summary(db), "mode": "offline mode"})
+    db.commit()
+    return db
+
+
+@st.cache_data(show_spinner="The investigator is looking into this alert ...")
+def ask_investigator(run_key: str, alert_id: int, _db: CloudDB) -> dict:
+    """Investigator for one alert of an uploaded run, only when asked (protects the AI quota)."""
+    alert = next(a for a in _db.alerts() if a.id == alert_id)
+    return investigate(_db, alert, llm=init_llm())
+
+
 @st.cache_data(show_spinner="Loading the run ...")
-def load_tables(path_str: str, mtime: float) -> dict:
+def load_tables(run_key: str, _db: CloudDB) -> dict:
     """Event log, alerts and sightings (with calculated columns) as data frames."""
-    db = open_db(path_str, mtime)
+    db = _db
     s = db.settings
     d = get_derived(db)
+    first_desc = {}
+    for x in db.get_meta("descriptions") or []:
+        if x["text"] != "pending":
+            first_desc.setdefault(x["object_id"], x["text"])
     ev_rows = []
     for e in d.events:
         typ, col, _ = split_object_id(e.object_id)
@@ -90,7 +130,8 @@ def load_tables(path_str: str, mtime: float) -> dict:
         ev_rows.append({"time": e.time, "object_id": e.object_id, "type": typ, "colour": col, "event": e.type,
                         "inferred": e.inferred, "distance_m": det.get("distance_m"),
                         "direction": det.get("direction"), "speed_kmh": det.get("speed_kmh"),
-                        "duration_s": e.duration_s, "text": event_line(e, s)})
+                        "duration_s": e.duration_s, "text": event_line(e, s),
+                        "description": first_desc.get(e.object_id) if e.type == "APPEARED" else None})
     events = pd.DataFrame(ev_rows)
     al_rows = [{"id": a.id, "time": a.t, "severity": a.severity, "rule": a.rule_id, "object_id": a.object_id,
                 "message": a.message, "reason": a.reason, "source": a.source,
@@ -127,33 +168,58 @@ def parse_rec(text) -> dict | None:
 # ---------------------------------------------------------------------------
 
 runs = available_runs()
-if not runs:
-    st.error("No runs found in data/runs/. Create them on your laptop with "
-             "`python scripts/run_auair.py --stage A` (see the README).")
-    st.stop()
-
 sessions_cfg = get_auair_sessions()
+SOURCES = ["AU-AIR reference runs", "Uploaded runs"]
 
 with st.sidebar:
     st.title("🛸 Drone Security Analyst")
     page = st.radio("Page", ["Data log", "Chatbot"], horizontal=True)
-    sess_names = list(runs)
+    source = st.radio("Runs", SOURCES, help="Reference runs: AU-AIR flights processed on the laptop (Stage A: "
+                      "the dataset's labelled boxes; Stage B: YOLO). Uploaded runs: frames + telemetry processed "
+                      "by scripts/run_folder.py on the laptop, pushed to GitHub, and reasoned on by this app.")
+    if source == SOURCES[0]:
+        if not runs:
+            st.error("No reference runs in data/runs/.")
+            st.stop()
 
-    def sess_label(x: str) -> str:
-        role = sessions_cfg.get(x, {}).get("role")
-        return f"{x} ({role})" if role else x
+        def sess_label(x: str) -> str:
+            role = sessions_cfg.get(x, {}).get("role")
+            return f"{x} ({role})" if role else x
 
-    session = st.selectbox("Flight (AU-AIR session)", sess_names, format_func=sess_label)
-    stages = list(runs[session])
-    stage = st.radio("Stage", stages, format_func=lambda x: STAGE_LABELS[x],
-                     help="A: the dataset's hand-labelled boxes used as a perfect detector. "
-                          "B: YOLO26-nano detections on the raw frames.")
+        session = st.selectbox("Flight (AU-AIR session)", list(runs), format_func=sess_label)
+        stage = st.radio("Stage", list(runs[session]), format_func=lambda x: STAGE_LABELS[x],
+                         help="A: the dataset's hand-labelled boxes used as a perfect detector. "
+                              "B: YOLO26-nano detections on the raw frames.")
+        db_path = runs[session][stage]
+        mtime = db_path.stat().st_mtime
+        db = open_db(str(db_path), mtime)
+        run_key, run_title, stem, upload = f"{db_path}:{mtime}", f"{session}, {STAGE_LABELS[stage]}", \
+            f"{session}_{STAGES[stage]}", None
+    else:
+        if st.button("Check for new runs", width="stretch",
+                     help="Reload the list (a run pushed from the laptop appears here 2-4 minutes later)."):
+            st.cache_data.clear()
+            reason_uploaded.clear()
+            st.rerun()
+        uploads = list_runs()
+        if not uploads:
+            st.info("No uploaded runs yet. Make one on the laptop with scripts/run_folder.py (see the README).")
+            st.stop()
+
+        def run_label(name: str) -> str:
+            u = next(x for x in uploads if x["name"] == name)
+            inp = u["manifest"].get("input", {})
+            return f"{name}  ({u['created'][:16].replace('T', ' ')}, {inp.get('frame_count', '?')} frames)"
+
+        name = st.selectbox("Uploaded run (newest first)", [u["name"] for u in uploads], format_func=run_label)
+        upload = next(u for u in uploads if u["name"] == name)
+        h = manifest_hash(upload["folder"])
+        db = reason_uploaded(str(upload["folder"]), h)
+        run_key, run_title, stem = f"upload:{name}:{h}", f"{name} (uploaded run)", name
+    st.caption("Batch, not live: an uploaded run appears here a few minutes after the laptop pushes it.")
     st.info(PUBLIC_ROADS_NOTE)
     st.caption(CREDIT)
 
-db_path = runs[session][stage]
-mtime = db_path.stat().st_mtime
-db = open_db(str(db_path), mtime)
 settings = get_settings()
 derived = get_derived(db)
 data_start, data_end = derived.track[0].time, derived.track[-1].time
@@ -218,14 +284,70 @@ def frame_lookup(events_df: pd.DataFrame) -> None:
                    "and one every 5 seconds).")
 
 
+def run_details(man: dict) -> None:
+    """The uploaded run's manifest: proves where the input came from and how it was processed."""
+    inp, det, edge, gem, camm = (man.get(k, {}) for k in ("input", "detector", "edge", "gemini", "camera"))
+    with st.expander("Run details (from the laptop's manifest.json)"):
+        st.markdown(
+            f"- **Input:** `{inp.get('telemetry_file')}` + {inp.get('frame_count')} frames from "
+            f"`{inp.get('frames_folder')}`, {inp.get('start', '')[:19].replace('T', ' ')} to "
+            f"{inp.get('end', '')[11:19]} ({inp.get('duration_s')} s)\n"
+            f"- **Telemetry:** altitude {inp.get('altitude_m')} m, {inp.get('frame_rate')} frames/s on average\n"
+            f"- **Camera:** pitch {camm.get('pitch_deg')} deg ({camm.get('pitch_source')}), field of view "
+            f"{camm.get('hfov_deg')} deg, frames {camm.get('image_size')}\n"
+            f"- **Edge detector:** {det.get('model')} on {det.get('device')}, {edge.get('frames_per_s')} frames/s, "
+            f"{edge.get('detections')} detections {edge.get('detections_by_type')}\n"
+            f"- **Gemini (on the laptop):** {gem.get('status')}, {gem.get('calls', 0)} call(s), "
+            f"model {', '.join(gem.get('models') or []) or '-'}\n"
+            f"- **Run created:** {man.get('created', '').replace('T', ' ')} by app version `{man.get('app_version')}`")
+        st.json(man, expanded=False)
+
+
+def descriptions_section(evf: pd.DataFrame) -> None:
+    desc = db.get_meta("descriptions") or []
+    folder = Path(db.get_meta("package_folder") or ".")
+    st.subheader("Object descriptions (Gemini)")
+    st.caption("Written by Gemini on the laptop when the run was made, from a few keyframes (one line per "
+               "detection). The cloud then linked each detection to its object ID. \"pending\" means Gemini's "
+               "free daily quota ran out; retry on the laptop with run_folder.py --describe-only.")
+    if not desc:
+        st.write("No descriptions for this run.")
+        return
+    by_obj: dict[str, list] = {}
+    for x in desc:
+        by_obj.setdefault(x["object_id"], []).append(x)
+    shown = set(evf["object_id"]) if not evf.empty else set(by_obj)
+    with st.container(height=360):
+        for oid, items in by_obj.items():
+            if oid not in shown:
+                continue
+            c1, c2 = st.columns([1, 6])
+            crop = folder / "crops" / f"{items[0]['row_id']}.jpg"
+            if crop.exists():
+                c1.image(str(crop), width=90)
+            lines = [f"**{display_name(oid, settings)}** `{oid}`"]
+            lines += [f"- {x['time'][11:19]}: " + ("_pending (quota)_" if x["text"] == "pending" else x["text"])
+                      for x in items[:4]]
+            c2.markdown("\n".join(lines))
+    unplaced = db.get_meta("descriptions_unplaced") or 0
+    if unplaced:
+        st.caption(f"{unplaced} more description(s) belong to detections the cloud did not place on the ground "
+                   "(cut off by the frame edge, too far, or implausibly large).")
+
+
 def data_log_page() -> None:
-    tables = load_tables(str(db_path), mtime)
+    tables = load_tables(run_key, db)
     ev, al, sg = tables["events"], tables["alerts"], tables["sightings"]
     meta_report = db.get_meta("report") or {}
     summary = db.get_meta("summary")
-    st.header(f"Data log: {session}, {STAGE_LABELS[stage]}")
+    st.header(f"Data log: {run_title}")
     if summary:
         st.markdown(f"<div class='small'>{summary['text']} <i>({summary['mode']})</i></div>", unsafe_allow_html=True)
+    if upload is not None:
+        st.success(f"Reasoned by this dashboard (the cloud side) in {getattr(db, 'reason_seconds', 0):.1f} s from "
+                   f"{db.get_meta('edge_rows'):,} edge rows uploaded by the laptop: object IDs, movement, events and "
+                   "alerts were worked out here, not on the laptop.")
+        run_details(upload["manifest"])
 
     # Filters
     f1, f2, f3, f4, f5 = st.columns([3, 1.3, 1.3, 1.6, 1.2])
@@ -275,7 +397,14 @@ def data_log_page() -> None:
         if evf.empty:
             st.write("No events for these filters.")
         else:
-            st.markdown("\n".join(f"- {t}" for t in evf.sort_values("time", ascending=False)["text"]))
+            lines = []
+            for _, e in evf.sort_values("time", ascending=False).iterrows():
+                d = e.get("description")
+                lines.append(f"- {e['text']}" + (f" — _Gemini: {d}_" if isinstance(d, str) and d else ""))
+            st.markdown("\n".join(lines))
+
+    if upload is not None:
+        descriptions_section(evf)
 
     # 3. Alerts
     st.subheader("Alerts")
@@ -291,6 +420,14 @@ def data_log_page() -> None:
             st.markdown(f"**{a['time']:%H:%M:%S}** :{colour}-badge[{a['severity']}] `{a['rule']}` {a['message']}  \n"
                         f"<span class='small'>Why: {a['reason']}</span>", unsafe_allow_html=True)
             rec = parse_rec(a["recommendation"])
+            ikey = f"inv::{run_key}::{a['id']}"
+            if rec is None and upload is not None and a["severity"] in ("high", "critical"):
+                if ikey in st.session_state:
+                    rec = st.session_state[ikey]
+                elif st.button("Ask the investigator", key=ikey + "::btn",
+                               help="Runs the alert investigator now (uses the AI quota only when clicked)."):
+                    st.session_state[ikey] = ask_investigator(run_key, int(a["id"]), db)
+                    st.rerun()
             if rec:
                 with st.expander(f"Investigator's recommendation ({rec.get('mode', '')})"):
                     st.markdown(f"**Assessment:** {rec.get('assessment', '')}  \n"
@@ -321,7 +458,6 @@ def data_log_page() -> None:
     # 6. Downloads
     st.subheader("Download (current filters)")
     d1, d2, d3 = st.columns(3)
-    stem = f"{session}_{STAGES[stage]}"
     d1.download_button("Event log (CSV)", evf.to_csv(index=False), f"{stem}_events.csv", "text/csv",
                        width="stretch")
     d2.download_button("Alerts (CSV)", alf.to_csv(index=False), f"{stem}_alerts.csv", "text/csv",
@@ -349,13 +485,13 @@ def render_answer(msg: dict) -> None:
 
 def chatbot_page() -> None:
     llm = init_llm()
-    st.header(f"Chatbot: {session}, {STAGE_LABELS[stage]}")
+    st.header(f"Chatbot: {run_title}")
     badge = ":green-badge[AI agent (Gemini)]" if llm.available else \
         ":gray-badge[offline mode: no Gemini key, answers come from fixed templates]"
     st.markdown(badge)
     st.caption("Answers come only from this flight's stored data, through read-only tools. "
                "Ask about objects, events, alerts, times or YOLO's accuracy.")
-    key = f"chat::{session}::{stage}"
+    key = f"chat::{run_key}"
     if key not in st.session_state:
         st.session_state[key] = []
     chat = st.session_state[key]
