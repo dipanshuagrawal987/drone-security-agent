@@ -1222,3 +1222,39 @@ Phase 2 was committed and pushed as `bf8df3b`.
 - row_id → object mapping
 
 The stand-in detector (moved to `conftest.py`) now reports boxes in the pixels of the image actually read, like a real detector. All tests pass.
+
+## V3 Phase 4: automatic, safe git push (11 December 2026)
+
+Phase 3 was committed and pushed as `7d6f05b`.
+
+`src/tools/git_push.py` (`push_run`) is called by `run_folder.py` at the end, or with `--push-only NAME`. It runs without Claude Code:
+1. **Checks:**
+   - git is installed
+   - this is the project repository, on branch `main`, with remote `origin`
+   - the run package exists
+2. **Stages only `data/uploads/<name>/`**, then checks it:
+   - total ≤ 10 MB, and no file over 5 MB
+   - no secrets: `AIza…`, `api_key`, `GEMINI_API_KEY` with a value, `password`, `token`
+   - gzip files are scanned after decompressing
+   On a failure it unstages, explains and stops.
+3. **Commits only that path** (`git commit -- <path>`), runs `git pull --rebase --autostash origin main`, then `git push origin main`. On a clash it aborts the rebase and explains. It never force-pushes and never changes git settings.
+
+**Decisions:**
+1. **Order:** the spec says pull, then commit, then push. Here it is commit (of the run path only), then pull --rebase, then push. Committing first means the rebase cannot lose the staged run, and the result is the same.
+2. **Two extra guards**, so the tool can only ever publish the run:
+   - it stops if anything else is already staged
+   - it stops if the laptop has other commits not yet on GitHub (they would be pushed along)
+3. **An unchanged run** that is pushed again reports "already on GitHub, unchanged: nothing to push".
+
+**Real push of the test run:** `python scripts/run_folder.py --push-only gate_demo` → commit `c38b2a6`, "run: gate_demo (176 frames, 60.0 s)": 58 files, 0.9 MB, only under `data/uploads/gate_demo/`.
+
+**Tests:** 7 new tests in `test_git_push.py`, against a temporary bare repository standing in for GitHub:
+- only the run folder is pushed (an edited README and an untracked file are left alone)
+- a secret blocks the push and unstages
+- the size limit blocks it
+- it catches up when "GitHub" moved on (rebased, nothing lost)
+- it refuses when other files are staged, or local commits are waiting
+- a wrong branch or a missing run is explained
+- a spy confirms the only push is `push origin main`, with no force, no `add -A` and no `config`
+
+All tests pass.

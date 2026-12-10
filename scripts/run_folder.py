@@ -76,7 +76,7 @@ def main() -> None:
         if not package_dir(name).exists():
             sys.exit(f"No run package at {package_dir(name)}.")
         commit = push_step(name, s, skip=False)
-        final_box(name, s, commit, None)
+        final_box(name, s, commit, read_manifest(name))
         return
     if args.describe_only:
         name = clean_name(args.describe_only)
@@ -88,7 +88,7 @@ def main() -> None:
         describe_step(pkg, s, skip=False)
         C.step(2, 2, "Push to GitHub")
         commit = push_step(name, s, skip=args.no_push)
-        final_box(name, s, commit, None)
+        final_box(name, s, commit, read_manifest(name))
         return
 
     if not args.frames or not args.telemetry:
@@ -130,6 +130,13 @@ def main() -> None:
     final_box(name, s, commit, manifest)
 
 
+def read_manifest(name: str) -> dict | None:
+    import json
+    from src.edge.folder_run import package_dir
+    p = package_dir(name) / "manifest.json"
+    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else None
+
+
 def final_box(name: str, settings: dict, commit: str | None, manifest: dict | None) -> None:
     url = settings["upload"]["app_url"]
     lines = [f"Run:        {name}"]
@@ -142,7 +149,8 @@ def final_box(name: str, settings: dict, commit: str | None, manifest: dict | No
                   f"Gemini:     {manifest['gemini'].get('status', '')}"]
     if commit:
         lines += ["", f"Pushed as {commit}. The dashboard will show run '{name}' in about 2-4 minutes:", url,
-                  "(sidebar: Uploaded runs -> pick the run; press 'Check for new runs' if it is not listed yet)"]
+                  "Sidebar: 'Uploaded runs', then pick the run.",
+                  "Not listed yet? Wait a minute and press 'Check for new runs'."]
     else:
         lines += ["", "Not pushed: the run is on this computer only.",
                   f"Push it with:  python scripts/run_folder.py --push-only {name}"]
