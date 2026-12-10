@@ -17,7 +17,7 @@ from functools import lru_cache
 from src.cloud.georef import drone_state_from
 from src.cloud.zones import zone_polygons
 from src.models import CoverageInterval, TelemetryRow
-from src.sim.camera import DroneState, camera_footprint
+from src.cloud.camera import DroneState, camera_footprint
 
 TOLERANCE_S = 1.5          # gaps smaller than this (frame jitter) do not count
 

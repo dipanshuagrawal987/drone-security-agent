@@ -1,7 +1,7 @@
 """Camera geometry: the maths that turns pixels into map positions."""
 import random
 
-from src.sim.camera import DroneState, camera_footprint, ground_to_pixel, pixel_to_ground
+from src.cloud.camera import DroneState, camera_footprint, ground_to_pixel, pixel_to_ground
 
 
 def test_round_trip_ground_pixel_ground():

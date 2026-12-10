@@ -34,7 +34,7 @@ from src.cloud.formatting import display_name, event_line, split_object_id  # no
 from src.cloud.frame_index import get_frame_index  # noqa: E402
 from src.cloud.zones import zone_label, zone_polygons  # noqa: E402
 from src.config import DATA_DIR, DEMO_DIR, get_property_map  # noqa: E402
-from src.sim.camera import DroneState, camera_footprint  # noqa: E402
+from src.cloud.camera import DroneState, camera_footprint  # noqa: E402
 
 st.set_page_config(page_title="Drone Security Analyst", page_icon="🛡️", layout="wide")
 

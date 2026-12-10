@@ -233,5 +233,134 @@ about 8 s, and all six acceptance checks printed PASS.
 
 * No git commands were run: no commits, no pushes, no remote and no GitHub repository.
   You do all of that yourself (see the README).
+  *(Superseded by BUILD_SPEC_V2 §12, which hands git and GitHub to Claude Code. See V2
+  Phase 0 below.)*
 * No secrets are stored in any file. `.streamlit/secrets.toml.example` contains only a
   placeholder, and the real `secrets.toml` and `.env` are in `.gitignore`.
+
+---
+
+# BUILD_SPEC_V2: real data only (AU-AIR)
+
+Everything above this line describes the first, simulated build. From here on the
+project follows `BUILD_SPEC_V2.md`: real AU-AIR drone footage of public roads, no zones,
+movement relative to the flight start point, and a two-page dashboard.
+
+## V2 Phase 0: git/GitHub setup and clean-up (10 December 2026)
+
+### Git and GitHub (V2 §12.1)
+
+* **Tools:** git 2.49.0 was already installed. The GitHub CLI was not, so the phase
+  stopped until the user installed it (2.106.1) and signed in with `gh auth login`
+  themself, via browser sign-in. The sign-in inside the app's terminal panel stalled at
+  "Press Enter…"; it worked from a normal PowerShell window.
+* **Identity:** `user.name` and `user.email` were already set in the user's global git
+  config, so nothing was changed.
+* **Repository:** `git init -b main`. The user confirmed name and visibility, and the
+  repository was created as **public**: <https://github.com/dipanshuagrawal987/drone-security-agent>.
+* **`.gitignore`** gained `data/auair/`, `data/runs/**/frames/`, `*.pt` and `*.onnx`.
+  `.venv/`, `__pycache__/`, `.pytest_cache/`, `.env`, `.streamlit/secrets.toml`, `.claude/`,
+  `Thumbs.db` and `.DS_Store` were already there.
+* **Safety check before the first commit** passed:
+  * 70 files, 4.4 MB in total, none larger than 50 MB
+  * nothing from `data/auair/` or `.venv/`, and no model weights
+  * the secret scan found only placeholders (`paste-your-key-here`, `<your key>`) and the
+    words "token bucket"
+* **Snapshot commit `bcc1cd3`**, "chore: snapshot before switching to AU-AIR real data",
+  was pushed to `origin/main`. The complete simulated build can be recovered from this
+  commit.
+
+### Deleted (exact list, 27 paths, 24.2 MB)
+
+| Path | Size |
+|---|---|
+| `data/scenarios/` | 9,923.2 KB |
+| `data/night_demo/` | 1,655.3 KB |
+| `data/demo/` | 3,260.5 KB |
+| `data/tmp/` | 6,591.5 KB |
+| `data/cache/` | 0.0 KB (empty) |
+| `data/cloud.db` | 3,208.0 KB |
+| `data/benchmark.json` | 2.0 KB |
+| `data/edge_alarms.jsonl` | 0.4 KB |
+| `src/sim/scenario.py` | 15.5 KB |
+| `src/sim/render.py` | 8.2 KB |
+| `src/edge/text_parser.py` | 7.0 KB |
+| `tests/test_text_parser.py` | 1.7 KB |
+| `scripts/generate_scenario.py` | 1.1 KB |
+| `scripts/benchmark.py` | 7.5 KB |
+| `tests/test_events.py` | 3.1 KB |
+| `tests/test_rules.py` | 4.5 KB |
+| `tests/test_grouping.py` | 2.8 KB |
+| `tests/test_end_to_end.py` | 1.4 KB |
+| `tests/test_uploader.py` | 2.0 KB |
+| `tests/test_backup_rule.py` | 1.8 KB |
+| `tests/test_frame_index.py` | 1.4 KB |
+| `tests/test_agent_fallback.py` | 5.8 KB |
+| `tests/test_agent_tools.py` | 2.5 KB |
+| `BUILD_SPEC_ADDENDUM.md` | 20.9 KB |
+| `src/cloud/zones.py` | 1.9 KB |
+| `tests/test_zones.py` | 0.9 KB |
+| `config/property_map.json` | 2.5 KB |
+
+Also removed: the `__pycache__/` folders under `src/`, `tests/` and `scripts/` (stale
+compiled copies of the deleted files), and the now-empty `src/sim/` package
+(`src/sim/__init__.py`). The AU-AIR zips in `data/auair/` were not touched.
+
+### Moved and adapted
+
+* `src/sim/camera.py` → **`src/cloud/camera.py`** (moved with `git mv`, so its history is
+  kept). Imports were updated in `src/cloud/coverage.py`, `src/cloud/georef.py`,
+  `src/app/streamlit_app.py`, `tests/test_camera.py` and `tests/test_georef.py`. The
+  docstring no longer mentions the simulator or the property map.
+* **`src/cloud/georef.py`:** the GPS origin used to come from the deleted property map. It
+  is now an explicit `origin` argument (`{"lat", "lon"}`, the flight start point from V2
+  §4.4) on `gps_to_local`, `local_to_gps`, `drone_state_from` and `row_to_ground`. A
+  missing origin raises a clear error instead of silently using a default.
+* **`tests/test_georef.py`:** fixtures pass a fixed reference point instead of reading the
+  property map, and one test was added: the reference point is required.
+* **`tests/conftest.py`:** removed the fixtures that generated the simulated night and ran
+  the old pipeline. Only the shared `settings` fixture remains.
+* **`README.md`** was replaced with a short interim version: project status, the
+  public-roads note and AU-AIR credit, the phase plan, and what can run right now. The
+  old instructions referred to scripts and demo data that no longer exist. The full
+  README is Phase 8.
+
+### Tests
+
+* **Pass (13):** `test_camera` (5), `test_georef` (4), `test_colour` (4).
+* **Listed for rewrite:** `test_formatting`. It is on V2's keep list, but
+  `src/cloud/formatting.py` imports the deleted zones, so it cannot run until the
+  formatter is rewritten for the new movement events (Phase 2). V2 forbids tests that
+  silently skip, so it was not marked as skipped.
+* The 9 deleted scenario tests (and `test_zones` / `test_text_parser`) are rewritten
+  against AU-AIR fixtures in Phase 6, per V2 §8.
+
+### Known broken until later phases (kept on purpose: not on V2's deletion list)
+
+These modules no longer import because they use the deleted zones, text parser or
+simulation. V2 keeps and adapts them in Phases 1–7:
+* **Edge:** `src/edge/detector.py`, `edge_runner.py` and `backup_rule.py`.
+* **Cloud:** `src/cloud/coverage.py`, `events.py`, `rules.py`, `formatting.py`,
+  `frame_index.py` and `pipeline.py`.
+* **Agents:** `src/agent/tools.py`, `qa_agent.py`, `investigator.py` and `summary.py`.
+* **Dashboard and scripts:** `src/app/streamlit_app.py` and `scripts/run_pipeline.py`
+  (to be replaced by `scripts/run_auair.py`).
+
+`src/config.py` still has `get_property_map()`, which nothing working calls any more. It
+goes when its last callers are rewritten.
+
+### Deviations
+
+| # | V2 says | Done | Why |
+|---|---|---|---|
+| V0-1 | §12.1: create the repo, then commit | Committed locally first, then `gh repo create … --source . --push` | `gh repo create --push` needs at least one commit. The order on GitHub is the same: the snapshot is the repository's first commit. |
+| V0-2 | §2: add `data/runs/*/frames/` to `.gitignore` "if large" | Added unconditionally | §12.1 step 6 lists it as required, and the frames would be large. |
+| V0-3 | §2 keep list: "update fixtures" of `test_georef` | Also changed `georef.py`'s API (explicit `origin`) | Its only origin came from the deleted property map. An explicit flight-start-point argument is what V2 §4.4 needs anyway. |
+| V0-4 | §2: keep `test_formatting` | Kept, but it cannot run yet | See Tests above. |
+
+### AI usage
+
+All Phase 0 changes were made by Claude Code: the git setup, the safety checks, the
+deletions, the move and its import updates, the `georef.py` / `test_georef.py` /
+`conftest.py` edits, the interim README and this entry. The user installed the GitHub
+CLI, signed in, and chose the repository name and visibility.

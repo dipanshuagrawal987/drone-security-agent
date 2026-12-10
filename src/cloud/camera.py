@@ -6,10 +6,10 @@ The drone's camera is modelled as a simple pinhole camera:
   * `pitch` is how far the camera looks below the horizon (60 = steeply down)
 
 Two directions are needed:
-  * ground_to_pixel  - used by the simulator to decide where an object appears
-                       in the image (and whether it is visible at all)
-  * pixel_to_ground  - used by the cloud to turn "object at this pixel" back
-                       into a position on the property map
+  * pixel_to_ground  - used by the cloud to turn "object at this pixel" into a
+                       position on the ground, in metres from the flight start point
+  * ground_to_pixel  - the reverse; used by tests and by pitch calibration to
+                       check that the two directions agree
 
 Both use the same rotation matrix, so they are exact inverses of each other
 (tested by a round-trip test).
