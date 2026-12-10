@@ -1,0 +1,4146 @@
+{
+ "info": {
+  "description": "AUAIR 2019 Dataset",
+  "url": "https://bozcani.github.io/AU-AIR-dataset.html",
+  "version": "1.0",
+  "year": "2019",
+  "contributor": "Ilker Bozcan",
+  "date_created": "2019/10/01"
+ },
+ "licenses": [
+  {
+   "url": "http://creativecommons.org/licenses/by-nc-sa/2.0/",
+   "id": 1,
+   "name": "Attribution-NonCommercial-ShareAlike License"
+  },
+  {
+   "url": "http://creativecommons.org/licenses/by-nc/2.0/",
+   "id": 2,
+   "name": "Attribution-NonCommercial License"
+  }
+ ],
+ "categories": [
+  "Human",
+  "Car",
+  "Truck",
+  "Van",
+  "Motorbike",
+  "Bicycle",
+  "Bus",
+  "Trailer"
+ ],
+ "annotations": [
+  {
+   "image_name": "frame_20190829091111_x_0002091.jpg",
+   "image_width:": 1920.0,
+   "image_height": 1080.0,
+   "platform": "Parrot Bebop 2",
+   "time": {
+    "year": 2019,
+    "month": 8,
+    "day": 29,
+    "hour": 9,
+    "min": 11,
+    "sec": 11,
+    "ms": 418000.0
+   },
+   "longtitude": 10.187946340007272,
+   "latitude": 56.20629064511004,
+   "altitude": 18860.9,
+   "linear_x": -1.3412681937217712,
+   "linear_y": 0.7460568904876709,
+   "linear_z": -0.013496494293212891,
+   "angle_phi": 0.3365232050418854,
+   "angle_theta": 0.07317137494683265,
+   "angle_psi": 1.1189245939254762,
+   "bbox": [
+    {
+     "top": 2,
+     "left": 1025,
+     "height": 157,
+     "width": 380,
+     "class": 1
+    },
+    {
+     "top": 217,
+     "left": 1025,
+     "height": 186,
+     "width": 378,
+     "class": 1
+    },
+    {
+     "top": 833,
+     "left": 1647,
+     "height": 87,
+     "width": 121,
+     "class": 0
+    }
+   ]
+  },
+  {
+   "image_name": "frame_20190829091111_x_0002092.jpg",
+   "image_width:": 1920.0,
+   "image_height": 1080.0,
+   "platform": "Parrot Bebop 2",
+   "time": {
+    "year": 2019,
+    "month": 8,
+    "day": 29,
+    "hour": 9,
+    "min": 11,
+    "sec": 11,
+    "ms": 418200.0
+   },
+   "longtitude": 10.187946340007272,
+   "latitude": 56.20629064511004,
+   "altitude": 18850.7,
+   "linear_x": -1.8985434770584106,
+   "linear_y": 1.000131791830063,
+   "linear_z": -0.04075319170951843,
+   "angle_phi": 0.3480881303548813,
+   "angle_theta": 0.07468478009104729,
+   "angle_psi": 1.1166945457458497,
+   "bbox": [
+    {
+     "top": 231,
+     "left": 995,
+     "height": 167,
+     "width": 379,
+     "class": 1
+    },
+    {
+     "top": 0,
+     "left": 1002,
+     "height": 181,
+     "width": 368,
+     "class": 1
+    },
+    {
+     "top": 841,
+     "left": 1600,
+     "height": 84,
+     "width": 103,
+     "class": 0
+    }
+   ]
+  },
+  {
+   "image_name": "frame_20190829091111_x_0002093.jpg",
+   "image_width:": 1920.0,
+   "image_height": 1080.0,
+   "platform": "Parrot Bebop 2",
+   "time": {
+    "year": 2019,
+    "month": 8,
+    "day": 29,
+    "hour": 9,
+    "min": 11,
+    "sec": 11,
+    "ms": 418400.0
+   },
+   "longtitude": 10.187947014145658,
+   "latitude": 56.20628969934906,
+   "altitude": 18847.6,
+   "linear_x": -2.4487038135528563,
+   "linear_y": 1.1696516275405884,
+   "linear_z": -0.06824159622192383,
+   "angle_phi": 0.34382868409156797,
+   "angle_theta": 0.0636181078851223,
+   "angle_psi": 1.1133567929267882,
+   "bbox": [
+    {
+     "top": 12,
+     "left": 974,
+     "height": 180,
+     "width": 364,
+     "class": 3
+    },
+    {
+     "top": 234,
+     "left": 965,
+     "height": 171,
+     "width": 377,
+     "class": 3
+    },
+    {
+     "top": 849,
+     "left": 1548,
+     "height": 75,
+     "width": 111,
+     "class": 0
+    }
+   ]
+  },
+  {
+   "image_name": "frame_20190829091111_x_0002094.jpg",
+   "image_width:": 1920.0,
+   "image_height": 1080.0,
+   "platform": "Parrot Bebop 2",
+   "time": {
+    "year": 2019,
+    "month": 8,
+    "day": 29,
+    "hour": 9,
+    "min": 11,
+    "sec": 11,
+    "ms": 418600.0
+   },
+   "longtitude": 10.187953081391127,
+   "latitude": 56.20628118750019,
+   "altitude": 18849.8,
+   "linear_x": -2.9197816371917726,
+   "linear_y": 1.3422439813613891,
+   "linear_z": -0.055395305156707764,
+   "angle_phi": 0.3574363738298416,
+   "angle_theta": 0.055018021166324614,
+   "angle_psi": 1.1139760613441467,
+   "bbox": [
+    {
+     "top": 846,
+     "left": 1479,
+     "height": 96,
+     "width": 125,
+     "class": 0
+    },
+    {
+     "top": 247,
+     "left": 893,
+     "height": 179,
+     "width": 414,
+     "class": 1
+    },
+    {
+     "top": 2,
+     "left": 870,
+     "height": 183,
+     "width": 476,
+     "class": 1
+    }
+   ]
+  },
+  {
+   "image_name": "frame_20190829091111_x_0002095.jpg",
+   "image_width:": 1920.0,
+   "image_height": 1080.0,
+   "platform": "Parrot Bebop 2",
+   "time": {
+    "year": 2019,
+    "month": 8,
+    "day": 29,
+    "hour": 9,
+    "min": 11,
+    "sec": 11,
+    "ms": 418800.0
+   },
+   "longtitude": 10.18795387870438,
+   "latitude": 56.20628010291612,
+   "altitude": 18908.9,
+   "linear_x": -3.3460253715515136,
+   "linear_y": 1.571826708316803,
+   "linear_z": -0.053988516330718994,
+   "angle_phi": 0.346575091779232,
+   "angle_theta": 0.055938205868005755,
+   "angle_psi": 1.1149415135383607,
+   "bbox": [
+    {
+     "top": 16,
+     "left": 845,
+     "height": 202,
+     "width": 405,
+     "class": 1
+    },
+    {
+     "top": 242,
+     "left": 810,
+     "height": 207,
+     "width": 432,
+     "class": 1
+    }
+   ]
+  },
+  {
+   "image_name": "frame_20190829091111_x_0002096.jpg",
+   "image_width:": 1920.0,
+   "image_height": 1080.0,
+   "platform": "Parrot Bebop 2",
+   "time": {
+    "year": 2019,
+    "month": 8,
+    "day": 29,
+    "hour": 9,
+    "min": 11,
+    "sec": 11,
+    "ms": 419000.0
+   },
+   "longtitude": 10.187961054523662,
+   "latitude": 56.206270341659454,
+   "altitude": 18979.2,
+   "linear_x": -3.7340769529342652,
+   "linear_y": 1.7832094192504884,
+   "linear_z": -0.030042099952697753,
+   "angle_phi": 0.18505015969276428,
+   "angle_theta": 0.06528840437531472,
+   "angle_psi": 1.1139277458190917,
+   "bbox": [
+    {
+     "top": 865,
+     "left": 1347,
+     "height": 103,
+     "width": 118,
+     "class": 0
+    },
+    {
+     "top": 241,
+     "left": 746,
+     "height": 191,
+     "width": 418,
+     "class": 1
+    },
+    {
+     "top": 5,
+     "left": 753,
+     "height": 184,
+     "width": 389,
+     "class": 1
+    }
+   ]
+  },
+  {
+   "image_name": "frame_20190829091111_x_0002097.jpg",
+   "image_width:": 1920.0,
+   "image_height": 1080.0,
+   "platform": "Parrot Bebop 2",
+   "time": {
+    "year": 2019,
+    "month": 8,
+    "day": 29,
+    "hour": 9,
+    "min": 11,
+    "sec": 11,
+    "ms": 419200.0
+   },
+   "longtitude": 10.187961054523662,
+   "latitude": 56.206270341659454,
+   "altitude": 19057.5,
+   "linear_x": -3.43996798992157,
+   "linear_y": 1.6979093194007873,
+   "linear_z": -0.05902859568595886,
+   "angle_phi": -0.22840138226747514,
+   "angle_theta": 0.07554052993655205,
+   "angle_psi": 1.1176560640335083,
+   "bbox": [
+    {
+     "top": 16,
+     "left": 711,
+     "height": 201,
+     "width": 370,
+     "class": 1
+    },
+    {
+     "top": 255,
+     "left": 712,
+     "height": 192,
+     "width": 379,
+     "class": 0
+    },
+    {
+     "top": 864,
+     "left": 1295,
+     "height": 87,
+     "width": 82,
+     "class": 0
+    }
+   ]
+  },
+  {
+   "image_name": "frame_20190829091111_x_0002098.jpg",
+   "image_width:": 1920.0,
+   "image_height": 1080.0,
+   "platform": "Parrot Bebop 2",
+   "time": {
+    "year": 2019,
+    "month": 8,
+    "day": 29,
+    "hour": 9,
+    "min": 11,
+    "sec": 11,
+    "ms": 419400.0
+   },
+   "longtitude": 10.187962551901176,
+   "latitude": 56.20626854294687,
+   "altitude": 19113.0,
+   "linear_x": -2.5931302547454833,
+   "linear_y": 1.3522222518920899,
+   "linear_z": 0.006622993946075439,
+   "angle_phi": -0.34953656494617463,
+   "angle_theta": 0.08237275034189225,
+   "angle_psi": 1.1167677879333495,
+   "bbox": [
+    {
+     "top": 878,
+     "left": 1250,
+     "height": 78,
+     "width": 89,
+     "class": 0
+    },
+    {
+     "top": 16,
+     "left": 685,
+     "height": 196,
+     "width": 369,
+     "class": 1
+    },
+    {
+     "top": 262,
+     "left": 679,
+     "height": 184,
+     "width": 370,
+     "class": 1
+    }
+   ]
+  },
+  {
+   "image_name": "frame_20190829091111_x_0002099.jpg",
+   "image_width:": 1920.0,
+   "image_height": 1080.0,
+   "platform": "Parrot Bebop 2",
+   "time": {
+    "year": 2019,
+    "month": 8,
+    "day": 29,
+    "hour": 9,
+    "min": 11,
+    "sec": 11,
+    "ms": 419600.0
+   },
+   "longtitude": 10.187976028298804,
+   "latitude": 56.206252354533625,
+   "altitude": 19246.2,
+   "linear_x": -1.617079621553421,
+   "linear_y": 0.9873949289321899,
+   "linear_z": 0.010269206762313843,
+   "angle_phi": -0.3458778291940689,
+   "angle_theta": 0.10582980513572693,
+   "angle_psi": 1.114007008075714,
+   "bbox": [
+    {
+     "top": 874,
+     "left": 1215,
+     "height": 119,
+     "width": 101,
+     "class": 0
+    },
+    {
+     "top": 43,
+     "left": 650,
+     "height": 185,
+     "width": 359,
+     "class": 1
+    },
+    {
+     "top": 285,
+     "left": 645,
+     "height": 171,
+     "width": 371,
+     "class": 1
+    }
+   ]
+  },
+  {
+   "image_name": "frame_20190829091111_x_0002100.jpg",
+   "image_width:": 1920.0,
+   "image_height": 1080.0,
+   "platform": "Parrot Bebop 2",
+   "time": {
+    "year": 2019,
+    "month": 8,
+    "day": 29,
+    "hour": 9,
+    "min": 11,
+    "sec": 11,
+    "ms": 419800.0
+   },
+   "longtitude": 10.187976657267729,
+   "latitude": 56.20625181960459,
+   "altitude": 19216.9,
+   "linear_x": -0.8078167408704757,
+   "linear_y": 0.6299686595797539,
+   "linear_z": 0.12319899797439575,
+   "angle_phi": -0.33013004511594773,
+   "angle_theta": 0.14362213462591172,
+   "angle_psi": 1.1142850041389465,
+   "bbox": [
+    {
+     "top": 892,
+     "left": 1203,
+     "height": 94,
+     "width": 99,
+     "class": 0
+    },
+    {
+     "top": 40,
+     "left": 619,
+     "height": 193,
+     "width": 387,
+     "class": 1
+    },
+    {
+     "top": 282,
+     "left": 623,
+     "height": 183,
+     "width": 387,
+     "class": 1
+    }
+   ]
+  },
+  {
+   "image_name": "frame_20190829091111_x_0002101.jpg",
+   "image_width:": 1920.0,
+   "image_height": 1080.0,
+   "platform": "Parrot Bebop 2",
+   "time": {
+    "year": 2019,
+    "month": 8,
+    "day": 29,
+    "hour": 9,
+    "min": 11,
+    "sec": 11,
+    "ms": 420000.0
+   },
+   "longtitude": 10.18798231798804,
+   "latitude": 56.20624700524322,
+   "altitude": 19091.7,
+   "linear_x": -0.15969442427158356,
+   "linear_y": 0.15219515971839429,
+   "linear_z": 0.11290777549147606,
+   "angle_phi": -0.17360664829611777,
+   "angle_theta": 0.1373881846666336,
+   "angle_psi": 1.1160856485366821,
+   "bbox": [
+    {
+     "top": 907,
+     "left": 1214,
+     "height": 86,
+     "width": 80,
+     "class": 0
+    },
+    {
+     "top": 295,
+     "left": 627,
+     "height": 165,
+     "width": 368,
+     "class": 1
+    },
+    {
+     "top": 38,
+     "left": 632,
+     "height": 185,
+     "width": 359,
+     "class": 1
+    }
+   ]
+  },
+  {
+   "image_name": "frame_20190829091111_x_0002102.jpg",
+   "image_width:": 1920.0,
+   "image_height": 1080.0,
+   "platform": "Parrot Bebop 2",
+   "time": {
+    "year": 2019,
+    "month": 8,
+    "day": 29,
+    "hour": 9,
+    "min": 11,
+    "sec": 11,
+    "ms": 420200.0
+   },
+   "longtitude": 10.18798231798804,
+   "latitude": 56.20624700524322,
+   "altitude": 19027.636363636364,
+   "linear_x": 0.14721221612258392,
+   "linear_y": 0.04183207858692516,
+   "linear_z": 0.048701528798450126,
+   "angle_phi": -0.031058713285760445,
+   "angle_theta": 0.1369018337943337,
+   "angle_psi": 1.1142382946881382,
+   "bbox": [
+    {
+     "top": 905,
+     "left": 1200,
+     "height": 96,
+     "width": 112,
+     "class": 0
+    },
+    {
+     "top": 42,
+     "left": 612,
+     "height": 190,
+     "width": 401,
+     "class": 1
+    },
+    {
+     "top": 284,
+     "left": 606,
+     "height": 185,
+     "width": 420,
+     "class": 1
+    }
+   ]
+  },
+  {
+   "image_name": "frame_20190829091111_x_0002103.jpg",
+   "image_width:": 1920.0,
+   "image_height": 1080.0,
+   "platform": "Parrot Bebop 2",
+   "time": {
+    "year": 2019,
+    "month": 8,
+    "day": 29,
+    "hour": 9,
+    "min": 11,
+    "sec": 11,
+    "ms": 420400.0
+   },
+   "longtitude": 10.18798231798804,
+   "latitude": 56.20624700524322,
+   "altitude": 19044.0,
+   "linear_x": 0.09921566396951675,
+   "linear_y": 0.077730692923069,
+   "linear_z": 0.004652917385101318,
+   "angle_phi": 0.006988948211073875,
+   "angle_theta": 0.13713183999061584,
+   "angle_psi": 1.1153448820114136,
+   "bbox": [
+    {
+     "top": 918,
+     "left": 1201,
+     "height": 86,
+     "width": 108,
+     "class": 0
+    },
+    {
+     "top": 25,
+     "left": 615,
+     "height": 230,
+     "width": 375,
+     "class": 1
+    },
+    {
+     "top": 287,
+     "left": 605,
+     "height": 196,
+     "width": 396,
+     "class": 1
+    }
+   ]
+  },
+  {
+   "image_name": "frame_20190829091111_x_0002104.jpg",
+   "image_width:": 1920.0,
+   "image_height": 1080.0,
+   "platform": "Parrot Bebop 2",
+   "time": {
+    "year": 2019,
+    "month": 8,
+    "day": 29,
+    "hour": 9,
+    "min": 11,
+    "sec": 11,
+    "ms": 420600.0
+   },
+   "longtitude": 10.187986152484472,
+   "latitude": 56.206245620881326,
+   "altitude": 18971.0,
+   "linear_x": -0.03689023107290268,
+   "linear_y": 0.1684652417898178,
+   "linear_z": 0.018447648733854294,
+   "angle_phi": 0.0035548086743801832,
+   "angle_theta": 0.14069245755672455,
+   "angle_psi": 1.1153172254562378,
+   "bbox": [
+    {
+     "top": 287,
+     "left": 578,
+     "height": 200,
+     "width": 432,
+     "class": 1
+    },
+    {
+     "top": 38,
+     "left": 602,
+     "height": 210,
+     "width": 377,
+     "class": 1
+    }
+   ]
+  },
+  {
+   "image_name": "frame_20190829091111_x_0002105.jpg",
+   "image_width:": 1920.0,
+   "image_height": 1080.0,
+   "platform": "Parrot Bebop 2",
+   "time": {
+    "year": 2019,
+    "month": 8,
+    "day": 29,
+    "hour": 9,
+    "min": 11,
+    "sec": 11,
+    "ms": 420800.0
+   },
+   "longtitude": 10.187986152484472,
+   "latitude": 56.206245620881326,
+   "altitude": 19019.0,
+   "linear_x": -0.015665560960769653,
+   "linear_y": 0.15670014917850494,
+   "linear_z": -0.0390595868229866,
+   "angle_phi": -0.0057684206403791904,
+   "angle_theta": 0.158354714512825,
+   "angle_psi": 1.1150656938552856,
+   "bbox": [
+    {
+     "top": 296,
+     "left": 599,
+     "height": 216,
+     "width": 435,
+     "class": 1
+    },
+    {
+     "top": 44,
+     "left": 599,
+     "height": 213,
+     "width": 398,
+     "class": 1
+    },
+    {
+     "top": 924,
+     "left": 1210,
+     "height": 103,
+     "width": 107,
+     "class": 0
+    }
+   ]
+  },
+  {
+   "image_name": "frame_20190829091111_x_0002106.jpg",
+   "image_width:": 1920.0,
+   "image_height": 1080.0,
+   "platform": "Parrot Bebop 2",
+   "time": {
+    "year": 2019,
+    "month": 8,
+    "day": 29,
+    "hour": 9,
+    "min": 11,
+    "sec": 11,
+    "ms": 421000.0
+   },
+   "longtitude": 10.187987329647363,
+   "latitude": 56.20624524979976,
+   "altitude": 19054.0,
+   "linear_x": -0.014936021529138088,
+   "linear_y": 0.10957561433315277,
+   "linear_z": -0.03789385035634041,
+   "angle_phi": -0.01155172660946846,
+   "angle_theta": 0.1596638411283493,
+   "angle_psi": 1.1155513525009155,
+   "bbox": [
+    {
+     "top": 293,
+     "left": 615,
+     "height": 208,
+     "width": 371,
+     "class": 1
+    },
+    {
+     "top": 61,
+     "left": 615,
+     "height": 187,
+     "width": 368,
+     "class": 1
+    },
+    {
+     "top": 924,
+     "left": 1206,
+     "height": 105,
+     "width": 106,
+     "class": 0
+    }
+   ]
+  },
+  {
+   "image_name": "frame_20190829091111_x_0002107.jpg",
+   "image_width:": 1920.0,
+   "image_height": 1080.0,
+   "platform": "Parrot Bebop 2",
+   "time": {
+    "year": 2019,
+    "month": 8,
+    "day": 29,
+    "hour": 9,
+    "min": 11,
+    "sec": 11,
+    "ms": 421200.0
+   },
+   "longtitude": 10.187987329647363,
+   "latitude": 56.20624524979976,
+   "altitude": 19043.0,
+   "linear_x": -0.032068345695734024,
+   "linear_y": 0.042719896882772446,
+   "linear_z": 0.007704929448664188,
+   "angle_phi": -0.024292387068271637,
+   "angle_theta": 0.1518208086490631,
+   "angle_psi": 1.1151772737503052,
+   "bbox": [
+    {
+     "top": 67,
+     "left": 610,
+     "height": 177,
+     "width": 372,
+     "class": 1
+    },
+    {
+     "top": 312,
+     "left": 610,
+     "height": 173,
+     "width": 385,
+     "class": 1
+    },
+    {
+     "top": 921,
+     "left": 1200,
+     "height": 96,
+     "width": 92,
+     "class": 0
+    }
+   ]
+  },
+  {
+   "image_name": "frame_20190829091111_x_0002108.jpg",
+   "image_width:": 1920.0,
+   "image_height": 1080.0,
+   "platform": "Parrot Bebop 2",
+   "time": {
+    "year": 2019,
+    "month": 8,
+    "day": 29,
+    "hour": 9,
+    "min": 11,
+    "sec": 11,
+    "ms": 421400.0
+   },
+   "longtitude": 10.187987329647363,
+   "latitude": 56.20624524979976,
+   "altitude": 19090.0,
+   "linear_x": -0.05085740238428116,
+   "linear_y": -0.0023928398732095957,
+   "linear_z": -0.014768555760383606,
+   "angle_phi": -0.0378955714404583,
+   "angle_theta": 0.14444445073604584,
+   "angle_psi": 1.115920066833496,
+   "bbox": [
+    {
+     "top": 308,
+     "left": 602,
+     "height": 173,
+     "width": 380,
+     "class": 1
+    },
+    {
+     "top": 57,
+     "left": 602,
+     "height": 191,
+     "width": 368,
+     "class": 1
+    },
+    {
+     "top": 933,
+     "left": 1201,
+     "height": 91,
+     "width": 88,
+     "class": 0
+    }
+   ]
+  },
+  {
+   "image_name": "frame_20190829091111_x_0002109.jpg",
+   "image_width:": 1920.0,
+   "image_height": 1080.0,
+   "platform": "Parrot Bebop 2",
+   "time": {
+    "year": 2019,
+    "month": 8,
+    "day": 29,
+    "hour": 9,
+    "min": 11,
+    "sec": 11,
+    "ms": 421600.0
+   },
+   "longtitude": 10.187987759909358,
+   "latitude": 56.20624465789992,
+   "altitude": 19074.0,
+   "linear_x": -0.018388943746685982,
+   "linear_y": -0.047916851937770844,
+   "linear_z": 0.057727571576833725,
+   "angle_phi": -0.046266451478004456,
+   "angle_theta": 0.13262143731117249,
+   "angle_psi": 1.117282509803772,
+   "bbox": [
+    {
+     "top": 297,
+     "left": 561,
+     "height": 257,
+     "width": 490,
+     "class": 1
+    }
+   ]
+  },
+  {
+   "image_name": "frame_20190829091111_x_0002110.jpg",
+   "image_width:": 1920.0,
+   "image_height": 1080.0,
+   "platform": "Parrot Bebop 2",
+   "time": {
+    "year": 2019,
+    "month": 8,
+    "day": 29,
+    "hour": 9,
+    "min": 11,
+    "sec": 11,
+    "ms": 421800.0
+   },
+   "longtitude": 10.187987759909358,
+   "latitude": 56.20624465789992,
+   "altitude": 18982.0,
+   "linear_x": 0.043884772807359695,
+   "linear_y": -0.11973398178815842,
+   "linear_z": 0.024317268282175064,
+   "angle_phi": -0.03852296993136406,
+   "angle_theta": 0.11893865466117859,
+   "angle_psi": 1.1184505224227905,
+   "bbox": [
+    {
+     "top": 932,
+     "left": 1205,
+     "height": 89,
+     "width": 102,
+     "class": 0
+    },
+    {
+     "top": 68,
+     "left": 619,
+     "height": 173,
+     "width": 362,
+     "class": 3
+    },
+    {
+     "top": 309,
+     "left": 617,
+     "height": 169,
+     "width": 372,
+     "class": 3
+    }
+   ]
+  },
+  {
+   "image_name": "frame_20190829091111_x_0002111.jpg",
+   "image_width:": 1920.0,
+   "image_height": 1080.0,
+   "platform": "Parrot Bebop 2",
+   "time": {
+    "year": 2019,
+    "month": 8,
+    "day": 29,
+    "hour": 9,
+    "min": 11,
+    "sec": 11,
+    "ms": 422000.0
+   },
+   "longtitude": 10.18798732313861,
+   "latitude": 56.2062446938508,
+   "altitude": 18992.909090909092,
+   "linear_x": 0.11392927610061386,
+   "linear_y": -0.11355383355509151,
+   "linear_z": -0.08220677450299263,
+   "angle_phi": -0.033441413193941116,
+   "angle_theta": 0.1185494295575402,
+   "angle_psi": 1.1185113191604614,
+   "bbox": [
+    {
+     "top": 289,
+     "left": 612,
+     "height": 189,
+     "width": 370,
+     "class": 1
+    },
+    {
+     "top": 34,
+     "left": 615,
+     "height": 219,
+     "width": 373,
+     "class": 1
+    },
+    {
+     "top": 939,
+     "left": 1215,
+     "height": 94,
+     "width": 98,
+     "class": 0
+    }
+   ]
+  },
+  {
+   "image_name": "frame_20190829091111_x_0002112.jpg",
+   "image_width:": 1920.0,
+   "image_height": 1080.0,
+   "platform": "Parrot Bebop 2",
+   "time": {
+    "year": 2019,
+    "month": 8,
+    "day": 29,
+    "hour": 9,
+    "min": 11,
+    "sec": 11,
+    "ms": 422200.0
+   },
+   "longtitude": 10.187987279461536,
+   "latitude": 56.20624469744589,
+   "altitude": 19007.5,
+   "linear_x": 0.17211478054523469,
+   "linear_y": -0.11591173633933068,
+   "linear_z": -0.06091098487377167,
+   "angle_phi": -0.003531793621368706,
+   "angle_theta": 0.12187396362423897,
+   "angle_psi": 1.1191373109817504,
+   "bbox": [
+    {
+     "top": 912,
+     "left": 1201,
+     "height": 126,
+     "width": 112,
+     "class": 0
+    },
+    {
+     "top": 264,
+     "left": 589,
+     "height": 224,
+     "width": 414,
+     "class": 1
+    },
+    {
+     "top": 25,
+     "left": 605,
+     "height": 222,
+     "width": 378,
+     "class": 1
+    }
+   ]
+  },
+  {
+   "image_name": "frame_20190829091111_x_0002113.jpg",
+   "image_width:": 1920.0,
+   "image_height": 1080.0,
+   "platform": "Parrot Bebop 2",
+   "time": {
+    "year": 2019,
+    "month": 8,
+    "day": 29,
+    "hour": 9,
+    "min": 11,
+    "sec": 11,
+    "ms": 422400.0
+   },
+   "longtitude": 10.187987279461536,
+   "latitude": 56.20624469744589,
+   "altitude": 19061.2,
+   "linear_x": 0.12630794569849968,
+   "linear_y": -0.10952348038554191,
+   "linear_z": -0.06455273106694222,
+   "angle_phi": 0.00024964675831142815,
+   "angle_theta": 0.12448608502745628,
+   "angle_psi": 1.1190373182296753,
+   "bbox": [
+    {
+     "top": 884,
+     "left": 1176,
+     "height": 170,
+     "width": 176,
+     "class": 0
+    },
+    {
+     "top": 290,
+     "left": 607,
+     "height": 206,
+     "width": 424,
+     "class": 1
+    },
+    {
+     "top": 29,
+     "left": 564,
+     "height": 212,
+     "width": 497,
+     "class": 1
+    }
+   ]
+  },
+  {
+   "image_name": "frame_20190829091111_x_0002114.jpg",
+   "image_width:": 1920.0,
+   "image_height": 1080.0,
+   "platform": "Parrot Bebop 2",
+   "time": {
+    "year": 2019,
+    "month": 8,
+    "day": 29,
+    "hour": 9,
+    "min": 11,
+    "sec": 11,
+    "ms": 422600.0
+   },
+   "longtitude": 10.187986712509128,
+   "latitude": 56.206245207094256,
+   "altitude": 19035.5,
+   "linear_x": 0.14315649047493934,
+   "linear_y": -0.09480483159422874,
+   "linear_z": -0.040428658574819566,
+   "angle_phi": 0.009865928968065419,
+   "angle_theta": 0.12286559864878654,
+   "angle_psi": 1.11687171459198,
+   "bbox": [
+    {
+     "top": 44,
+     "left": 531,
+     "height": 459,
+     "width": 504,
+     "class": 1
+    }
+   ]
+  },
+  {
+   "image_name": "frame_20190829091111_x_0002115.jpg",
+   "image_width:": 1920.0,
+   "image_height": 1080.0,
+   "platform": "Parrot Bebop 2",
+   "time": {
+    "year": 2019,
+    "month": 8,
+    "day": 29,
+    "hour": 9,
+    "min": 11,
+    "sec": 11,
+    "ms": 422800.0
+   },
+   "longtitude": 10.187986649514416,
+   "latitude": 56.20624526372185,
+   "altitude": 19009.5,
+   "linear_x": 0.0790902778506279,
+   "linear_y": -0.16265108734369277,
+   "linear_z": 0.004254882037639618,
+   "angle_phi": -0.04031418543308973,
+   "angle_theta": 0.2080094888806343,
+   "angle_psi": 1.1193873763084412,
+   "bbox": [
+    {
+     "top": 966,
+     "left": 1197,
+     "height": 98,
+     "width": 131,
+     "class": 0
+    },
+    {
+     "top": 288,
+     "left": 596,
+     "height": 215,
+     "width": 415,
+     "class": 1
+    },
+    {
+     "top": 45,
+     "left": 599,
+     "height": 203,
+     "width": 418,
+     "class": 1
+    }
+   ]
+  },
+  {
+   "image_name": "frame_20190829091111_x_0002116.jpg",
+   "image_width:": 1920.0,
+   "image_height": 1080.0,
+   "platform": "Parrot Bebop 2",
+   "time": {
+    "year": 2019,
+    "month": 8,
+    "day": 29,
+    "hour": 9,
+    "min": 11,
+    "sec": 11,
+    "ms": 423000.0
+   },
+   "longtitude": 10.187985333653446,
+   "latitude": 56.206245189001145,
+   "altitude": 18952.1,
+   "linear_x": 0.005514881573617458,
+   "linear_y": -0.5739551186561584,
+   "linear_z": 0.04374048411846161,
+   "angle_phi": -0.08124839961528778,
+   "angle_theta": 0.3197116881608963,
+   "angle_psi": 1.1168362021446228,
+   "bbox": [
+    {
+     "top": 969,
+     "left": 1228,
+     "height": 83,
+     "width": 67,
+     "class": 0
+    },
+    {
+     "top": 302,
+     "left": 626,
+     "height": 178,
+     "width": 377,
+     "class": 1
+    },
+    {
+     "top": 52,
+     "left": 631,
+     "height": 186,
+     "width": 358,
+     "class": 1
+    }
+   ]
+  },
+  {
+   "image_name": "frame_20190829091111_x_0002117.jpg",
+   "image_width:": 1920.0,
+   "image_height": 1080.0,
+   "platform": "Parrot Bebop 2",
+   "time": {
+    "year": 2019,
+    "month": 8,
+    "day": 29,
+    "hour": 9,
+    "min": 11,
+    "sec": 11,
+    "ms": 423200.0
+   },
+   "longtitude": 10.187985187446671,
+   "latitude": 56.20624518069884,
+   "altitude": 18917.2,
+   "linear_x": -0.1236200774088502,
+   "linear_y": -1.148604542016983,
+   "linear_z": 0.03770730197429657,
+   "angle_phi": -0.08274954110383988,
+   "angle_theta": 0.40238367915153506,
+   "angle_psi": 1.118853545188904,
+   "bbox": [
+    {
+     "top": 920,
+     "left": 1192,
+     "height": 137,
+     "width": 202,
+     "class": 0
+    },
+    {
+     "top": 273,
+     "left": 603,
+     "height": 207,
+     "width": 480,
+     "class": 1
+    },
+    {
+     "top": 31,
+     "left": 572,
+     "height": 230,
+     "width": 472,
+     "class": 1
+    }
+   ]
+  },
+  {
+   "image_name": "frame_20190829091111_x_0002118.jpg",
+   "image_width:": 1920.0,
+   "image_height": 1080.0,
+   "platform": "Parrot Bebop 2",
+   "time": {
+    "year": 2019,
+    "month": 8,
+    "day": 29,
+    "hour": 9,
+    "min": 11,
+    "sec": 11,
+    "ms": 423400.0
+   },
+   "longtitude": 10.187985187446671,
+   "latitude": 56.20624518069884,
+   "altitude": 18910.4,
+   "linear_x": -0.29732272028923035,
+   "linear_y": -1.9629400491714477,
+   "linear_z": -0.10793711543083191,
+   "angle_phi": -0.08078769817948342,
+   "angle_theta": 0.4365884780883789,
+   "angle_psi": 1.1140974521636964,
+   "bbox": [
+    {
+     "top": 226,
+     "left": 605,
+     "height": 246,
+     "width": 441,
+     "class": 1
+    },
+    {
+     "top": 14,
+     "left": 614,
+     "height": 200,
+     "width": 447,
+     "class": 1
+    },
+    {
+     "top": 894,
+     "left": 1222,
+     "height": 124,
+     "width": 125,
+     "class": 0
+    }
+   ]
+  },
+  {
+   "image_name": "frame_20190829091111_x_0002119.jpg",
+   "image_width:": 1920.0,
+   "image_height": 1080.0,
+   "platform": "Parrot Bebop 2",
+   "time": {
+    "year": 2019,
+    "month": 8,
+    "day": 29,
+    "hour": 9,
+    "min": 11,
+    "sec": 11,
+    "ms": 423600.0
+   },
+   "longtitude": 10.187971303979175,
+   "latitude": 56.206244350392154,
+   "altitude": 18964.0,
+   "linear_x": -0.29693504273891447,
+   "linear_y": -2.3860679626464845,
+   "linear_z": -0.2110860526561737,
+   "angle_phi": -0.0049294995376840236,
+   "angle_theta": 0.09277471713721752,
+   "angle_psi": 1.1294039368629456,
+   "bbox": [
+    {
+     "top": 187,
+     "left": 631,
+     "height": 191,
+     "width": 417,
+     "class": 1
+    },
+    {
+     "top": 0,
+     "left": 647,
+     "height": 146,
+     "width": 387,
+     "class": 1
+    },
+    {
+     "top": 837,
+     "left": 1244,
+     "height": 94,
+     "width": 98,
+     "class": 0
+    }
+   ]
+  },
+  {
+   "image_name": "frame_20190829091111_x_0002120.jpg",
+   "image_width:": 1920.0,
+   "image_height": 1080.0,
+   "platform": "Parrot Bebop 2",
+   "time": {
+    "year": 2019,
+    "month": 8,
+    "day": 29,
+    "hour": 9,
+    "min": 11,
+    "sec": 11,
+    "ms": 423800.0
+   },
+   "longtitude": 10.187969761371678,
+   "latitude": 56.20624425813585,
+   "altitude": 18904.3,
+   "linear_x": -0.17249160408973693,
+   "linear_y": -1.76581768989563,
+   "linear_z": -0.22164784073829652,
+   "angle_phi": 0.09009839741047472,
+   "angle_theta": -0.15265002883970738,
+   "angle_psi": 1.1206356883049011,
+   "bbox": [
+    {
+     "top": 802,
+     "left": 1240,
+     "height": 89,
+     "width": 123,
+     "class": 0
+    },
+    {
+     "top": 0,
+     "left": 634,
+     "height": 130,
+     "width": 403,
+     "class": 1
+    },
+    {
+     "top": 157,
+     "left": 643,
+     "height": 212,
+     "width": 403,
+     "class": 1
+    }
+   ]
+  },
+  {
+   "image_name": "frame_20190829091111_x_0002121.jpg",
+   "image_width:": 1920.0,
+   "image_height": 1080.0,
+   "platform": "Parrot Bebop 2",
+   "time": {
+    "year": 2019,
+    "month": 8,
+    "day": 29,
+    "hour": 9,
+    "min": 11,
+    "sec": 11,
+    "ms": 424000.0
+   },
+   "longtitude": 10.18796225230449,
+   "latitude": 56.20624365415922,
+   "altitude": 18907.636363636364,
+   "linear_x": -0.12456038865176114,
+   "linear_y": -0.927968063137748,
+   "linear_z": -0.21667139367623764,
+   "angle_phi": 0.10802040858702226,
+   "angle_theta": -0.20157308334654028,
+   "angle_psi": 1.1199304407293147,
+   "bbox": [
+    {
+     "top": 159,
+     "left": 653,
+     "height": 186,
+     "width": 388,
+     "class": 1
+    },
+    {
+     "top": 8,
+     "left": 650,
+     "height": 112,
+     "width": 391,
+     "class": 1
+    },
+    {
+     "top": 789,
+     "left": 1263,
+     "height": 85,
+     "width": 83,
+     "class": 0
+    }
+   ]
+  },
+  {
+   "image_name": "frame_20190829091111_x_0002122.jpg",
+   "image_width:": 1920.0,
+   "image_height": 1080.0,
+   "platform": "Parrot Bebop 2",
+   "time": {
+    "year": 2019,
+    "month": 8,
+    "day": 29,
+    "hour": 9,
+    "min": 11,
+    "sec": 11,
+    "ms": 424200.0
+   },
+   "longtitude": 10.187960583622894,
+   "latitude": 56.2062435199422,
+   "altitude": 18999.6,
+   "linear_x": -0.09876449704170227,
+   "linear_y": -0.35996235609054567,
+   "linear_z": -0.2030022084712982,
+   "angle_phi": 0.04479710161685944,
+   "angle_theta": -0.09511934220790863,
+   "angle_psi": 1.1169681549072266,
+   "bbox": [
+    {
+     "top": 158,
+     "left": 660,
+     "height": 219,
+     "width": 387,
+     "class": 1
+    },
+    {
+     "top": 0,
+     "left": 684,
+     "height": 111,
+     "width": 348,
+     "class": 1
+    },
+    {
+     "top": 768,
+     "left": 1243,
+     "height": 125,
+     "width": 93,
+     "class": 0
+    }
+   ]
+  },
+  {
+   "image_name": "frame_20190829091111_x_0002123.jpg",
+   "image_width:": 1920.0,
+   "image_height": 1080.0,
+   "platform": "Parrot Bebop 2",
+   "time": {
+    "year": 2019,
+    "month": 8,
+    "day": 29,
+    "hour": 9,
+    "min": 11,
+    "sec": 11,
+    "ms": 424400.0
+   },
+   "longtitude": 10.187960583622894,
+   "latitude": 56.2062435199422,
+   "altitude": 19073.2,
+   "linear_x": -0.14545765072107314,
+   "linear_y": -0.11647883653640748,
+   "linear_z": -0.07066419124603271,
+   "angle_phi": 0.022800445556640625,
+   "angle_theta": 0.009605221450328827,
+   "angle_psi": 1.1198165655136108,
+   "bbox": [
+    {
+     "top": 788,
+     "left": 1243,
+     "height": 125,
+     "width": 125,
+     "class": 0
+    },
+    {
+     "top": 177,
+     "left": 649,
+     "height": 184,
+     "width": 406,
+     "class": 1
+    },
+    {
+     "top": 0,
+     "left": 672,
+     "height": 118,
+     "width": 375,
+     "class": 1
+    }
+   ]
+  },
+  {
+   "image_name": "frame_20190829091111_x_0002124.jpg",
+   "image_width:": 1920.0,
+   "image_height": 1080.0,
+   "platform": "Parrot Bebop 2",
+   "time": {
+    "year": 2019,
+    "month": 8,
+    "day": 29,
+    "hour": 9,
+    "min": 11,
+    "sec": 11,
+    "ms": 424600.0
+   },
+   "longtitude": 10.187958451504278,
+   "latitude": 56.20624249064044,
+   "altitude": 19122.0,
+   "linear_x": -0.17602097392082214,
+   "linear_y": -0.06549927294254303,
+   "linear_z": 0.007735820859670639,
+   "angle_phi": -0.03289547562599182,
+   "angle_theta": 0.05082664266228676,
+   "angle_psi": 1.1182841062545776,
+   "bbox": [
+    {
+     "top": 777,
+     "left": 1211,
+     "height": 92,
+     "width": 140,
+     "class": 0
+    },
+    {
+     "top": 138,
+     "left": 645,
+     "height": 204,
+     "width": 386,
+     "class": 1
+    },
+    {
+     "top": 17,
+     "left": 643,
+     "height": 112,
+     "width": 408,
+     "class": 1
+    }
+   ]
+  },
+  {
+   "image_name": "frame_20190829091111_x_0002125.jpg",
+   "image_width:": 1920.0,
+   "image_height": 1080.0,
+   "platform": "Parrot Bebop 2",
+   "time": {
+    "year": 2019,
+    "month": 8,
+    "day": 29,
+    "hour": 9,
+    "min": 11,
+    "sec": 11,
+    "ms": 424800.0
+   },
+   "longtitude": 10.187957918474623,
+   "latitude": 56.20624223331501,
+   "altitude": 19139.8,
+   "linear_x": -0.18172258138656616,
+   "linear_y": -0.05998223423957825,
+   "linear_z": -0.006189706549048424,
+   "angle_phi": -0.06304696723818778,
+   "angle_theta": 0.05124232247471809,
+   "angle_psi": 1.1188747882843018,
+   "bbox": [
+    {
+     "top": 149,
+     "left": 638,
+     "height": 210,
+     "width": 413,
+     "class": 1
+    },
+    {
+     "top": 0,
+     "left": 667,
+     "height": 86,
+     "width": 353,
+     "class": 1
+    },
+    {
+     "top": 803,
+     "left": 1254,
+     "height": 71,
+     "width": 74,
+     "class": 0
+    }
+   ]
+  },
+  {
+   "image_name": "frame_20190829091111_x_0002126.jpg",
+   "image_width:": 1920.0,
+   "image_height": 1080.0,
+   "platform": "Parrot Bebop 2",
+   "time": {
+    "year": 2019,
+    "month": 8,
+    "day": 29,
+    "hour": 9,
+    "min": 11,
+    "sec": 11,
+    "ms": 425000.0
+   },
+   "longtitude": 10.187957630429132,
+   "latitude": 56.20624163518727,
+   "altitude": 19120.4,
+   "linear_x": -0.06991399228572845,
+   "linear_y": -0.07783880680799485,
+   "linear_z": 0.02073958832770586,
+   "angle_phi": -0.06872357428073883,
+   "angle_theta": 0.0543823316693306,
+   "angle_psi": 1.1169012546539308,
+   "bbox": [
+    {
+     "top": 0,
+     "left": 637,
+     "height": 95,
+     "width": 400,
+     "class": 1
+    },
+    {
+     "top": 144,
+     "left": 661,
+     "height": 188,
+     "width": 376,
+     "class": 1
+    }
+   ]
+  },
+  {
+   "image_name": "frame_20190829091111_x_0002127.jpg",
+   "image_width:": 1920.0,
+   "image_height": 1080.0,
+   "platform": "Parrot Bebop 2",
+   "time": {
+    "year": 2019,
+    "month": 8,
+    "day": 29,
+    "hour": 9,
+    "min": 11,
+    "sec": 11,
+    "ms": 425200.0
+   },
+   "longtitude": 10.187957558417759,
+   "latitude": 56.20624148565534,
+   "altitude": 19106.2,
+   "linear_x": 0.0075121670961380005,
+   "linear_y": -0.06832643747329711,
+   "linear_z": 0.0061834979802370075,
+   "angle_phi": -0.06644596308469772,
+   "angle_theta": 0.06587525233626365,
+   "angle_psi": 1.1177847623825072,
+   "bbox": [
+    {
+     "top": 5,
+     "left": 668,
+     "height": 115,
+     "width": 341,
+     "class": 1
+    },
+    {
+     "top": 167,
+     "left": 660,
+     "height": 178,
+     "width": 364,
+     "class": 1
+    },
+    {
+     "top": 809,
+     "left": 1261,
+     "height": 68,
+     "width": 65,
+     "class": 0
+    }
+   ]
+  },
+  {
+   "image_name": "frame_20190829091111_x_0002128.jpg",
+   "image_width:": 1920.0,
+   "image_height": 1080.0,
+   "platform": "Parrot Bebop 2",
+   "time": {
+    "year": 2019,
+    "month": 8,
+    "day": 29,
+    "hour": 9,
+    "min": 11,
+    "sec": 11,
+    "ms": 425400.0
+   },
+   "longtitude": 10.187957558417759,
+   "latitude": 56.20624148565534,
+   "altitude": 19073.6,
+   "linear_x": -0.020890304818749428,
+   "linear_y": -0.27431430369615556,
+   "linear_z": -0.0007709009572863579,
+   "angle_phi": -0.09135164916515351,
+   "angle_theta": 0.26100038588047025,
+   "angle_psi": 1.118118453025818,
+   "bbox": [
+    {
+     "top": 179,
+     "left": 669,
+     "height": 184,
+     "width": 363,
+     "class": 1
+    },
+    {
+     "top": 0,
+     "left": 667,
+     "height": 104,
+     "width": 348,
+     "class": 1
+    },
+    {
+     "top": 814,
+     "left": 1242,
+     "height": 82,
+     "width": 85,
+     "class": 0
+    }
+   ]
+  },
+  {
+   "image_name": "frame_20190829091111_x_0002129.jpg",
+   "image_width:": 1920.0,
+   "image_height": 1080.0,
+   "platform": "Parrot Bebop 2",
+   "time": {
+    "year": 2019,
+    "month": 8,
+    "day": 29,
+    "hour": 9,
+    "min": 11,
+    "sec": 11,
+    "ms": 425600.0
+   },
+   "longtitude": 10.18795543659748,
+   "latitude": 56.20624101699413,
+   "altitude": 19058.8,
+   "linear_x": -0.20662076771259308,
+   "linear_y": -0.8808564364910125,
+   "linear_z": 0.026360797882080077,
+   "angle_phi": -0.08831029236316681,
+   "angle_theta": 0.40095508098602295,
+   "angle_psi": 1.119980239868164,
+   "bbox": [
+    {
+     "top": 808,
+     "left": 1265,
+     "height": 71,
+     "width": 62,
+     "class": 0
+    },
+    {
+     "top": 0,
+     "left": 670,
+     "height": 98,
+     "width": 352,
+     "class": 1
+    },
+    {
+     "top": 160,
+     "left": 669,
+     "height": 165,
+     "width": 360,
+     "class": 1
+    }
+   ]
+  },
+  {
+   "image_name": "frame_20190829091111_x_0002130.jpg",
+   "image_width:": 1920.0,
+   "image_height": 1080.0,
+   "platform": "Parrot Bebop 2",
+   "time": {
+    "year": 2019,
+    "month": 8,
+    "day": 29,
+    "hour": 9,
+    "min": 11,
+    "sec": 11,
+    "ms": 425800.0
+   },
+   "longtitude": 10.18795490614241,
+   "latitude": 56.20624089982883,
+   "altitude": 19078.6,
+   "linear_x": -0.3709800779819489,
+   "linear_y": -1.6189837217330934,
+   "linear_z": 0.029366326332092286,
+   "angle_phi": -0.08303087502717972,
+   "angle_theta": 0.45037134289741515,
+   "angle_psi": 1.1204660177230834,
+   "bbox": [
+    {
+     "top": 127,
+     "left": 665,
+     "height": 189,
+     "width": 371,
+     "class": 1
+    },
+    {
+     "top": 768,
+     "left": 1246,
+     "height": 84,
+     "width": 98,
+     "class": 0
+    }
+   ]
+  },
+  {
+   "image_name": "frame_20190829091111_x_0002131.jpg",
+   "image_width:": 1920.0,
+   "image_height": 1080.0,
+   "platform": "Parrot Bebop 2",
+   "time": {
+    "year": 2019,
+    "month": 8,
+    "day": 29,
+    "hour": 9,
+    "min": 11,
+    "sec": 11,
+    "ms": 426000.0
+   },
+   "longtitude": 10.187945653558735,
+   "latitude": 56.20623999762536,
+   "altitude": 19104.8,
+   "linear_x": -0.46160914897918703,
+   "linear_y": -2.2387152433395388,
+   "linear_z": -0.023134589195251465,
+   "angle_phi": -0.043787047266960144,
+   "angle_theta": 0.22532888650894164,
+   "angle_psi": 1.1258044481277465,
+   "bbox": [
+    {
+     "top": 68,
+     "left": 655,
+     "height": 196,
+     "width": 396,
+     "class": 1
+    }
+   ]
+  },
+  {
+   "image_name": "frame_20190829091111_x_0002132.jpg",
+   "image_width:": 1920.0,
+   "image_height": 1080.0,
+   "platform": "Parrot Bebop 2",
+   "time": {
+    "year": 2019,
+    "month": 8,
+    "day": 29,
+    "hour": 9,
+    "min": 11,
+    "sec": 11,
+    "ms": 426200.0
+   },
+   "longtitude": 10.187943340412819,
+   "latitude": 56.2062397720745,
+   "altitude": 19059.6,
+   "linear_x": -0.37018473744392394,
+   "linear_y": -2.0044440269470214,
+   "linear_z": -0.09925941228866578,
+   "angle_phi": 0.04083554148674011,
+   "angle_theta": -0.10265942811965942,
+   "angle_psi": 1.1235033512115478,
+   "bbox": [
+    {
+     "top": 41,
+     "left": 702,
+     "height": 182,
+     "width": 417,
+     "class": 1
+    },
+    {
+     "top": 627,
+     "left": 1250,
+     "height": 142,
+     "width": 100,
+     "class": 0
+    }
+   ]
+  },
+  {
+   "image_name": "frame_20190829091111_x_0002133.jpg",
+   "image_width:": 1920.0,
+   "image_height": 1080.0,
+   "platform": "Parrot Bebop 2",
+   "time": {
+    "year": 2019,
+    "month": 8,
+    "day": 29,
+    "hour": 9,
+    "min": 11,
+    "sec": 11,
+    "ms": 426400.0
+   },
+   "longtitude": 10.187943340412819,
+   "latitude": 56.20623977207449,
+   "altitude": 19058.636363636364,
+   "linear_x": -0.20586485483429648,
+   "linear_y": -1.3043021288785068,
+   "linear_z": -0.10213568806648254,
+   "angle_phi": 0.06345925751057538,
+   "angle_theta": -0.22804806720126758,
+   "angle_psi": 1.1230861165306785,
+   "bbox": [
+    {
+     "top": 29,
+     "left": 665,
+     "height": 201,
+     "width": 441,
+     "class": 1
+    },
+    {
+     "top": 653,
+     "left": 1251,
+     "height": 82,
+     "width": 109,
+     "class": 0
+    }
+   ]
+  },
+  {
+   "image_name": "frame_20190829091111_x_0002134.jpg",
+   "image_width:": 1920.0,
+   "image_height": 1080.0,
+   "platform": "Parrot Bebop 2",
+   "time": {
+    "year": 2019,
+    "month": 8,
+    "day": 29,
+    "hour": 9,
+    "min": 11,
+    "sec": 11,
+    "ms": 426600.0
+   },
+   "longtitude": 10.187934100610851,
+   "latitude": 56.20623868057077,
+   "altitude": 19145.6,
+   "linear_x": -0.10715898498892784,
+   "linear_y": -0.6081918954849244,
+   "linear_z": -0.07946560829877854,
+   "angle_phi": 0.03774906806647778,
+   "angle_theta": -0.17383010387420655,
+   "angle_psi": 1.1209408164024353,
+   "bbox": [
+    {
+     "top": 615,
+     "left": 1237,
+     "height": 99,
+     "width": 134,
+     "class": 0
+    },
+    {
+     "top": 0,
+     "left": 653,
+     "height": 201,
+     "width": 435,
+     "class": 1
+    }
+   ]
+  },
+  {
+   "image_name": "frame_20190829091111_x_0002135.jpg",
+   "image_width:": 1920.0,
+   "image_height": 1080.0,
+   "platform": "Parrot Bebop 2",
+   "time": {
+    "year": 2019,
+    "month": 8,
+    "day": 29,
+    "hour": 9,
+    "min": 11,
+    "sec": 11,
+    "ms": 426800.0
+   },
+   "longtitude": 10.187930140695723,
+   "latitude": 56.206238212783454,
+   "altitude": 19277.6,
+   "linear_x": -0.1179886944591999,
+   "linear_y": -0.2330091804265976,
+   "linear_z": -0.03214317914098501,
+   "angle_phi": 0.013673970941454172,
+   "angle_theta": -0.06600668244063854,
+   "angle_psi": 1.1180864095687866,
+   "bbox": [
+    {
+     "top": 633,
+     "left": 1237,
+     "height": 87,
+     "width": 132,
+     "class": 0
+    },
+    {
+     "top": 10,
+     "left": 693,
+     "height": 208,
+     "width": 340,
+     "class": 1
+    }
+   ]
+  },
+  {
+   "image_name": "frame_20190829091111_x_0002136.jpg",
+   "image_width:": 1920.0,
+   "image_height": 1080.0,
+   "platform": "Parrot Bebop 2",
+   "time": {
+    "year": 2019,
+    "month": 8,
+    "day": 29,
+    "hour": 9,
+    "min": 11,
+    "sec": 11,
+    "ms": 427000.0
+   },
+   "longtitude": 10.187928987824105,
+   "latitude": 56.20623759242751,
+   "altitude": 19312.7,
+   "linear_x": -0.1208408422768116,
+   "linear_y": -0.06916515100747347,
+   "linear_z": 0.08053927365690469,
+   "angle_phi": -0.019224302005022766,
+   "angle_theta": 0.005846988596022129,
+   "angle_psi": 1.117940938472748,
+   "bbox": [
+    {
+     "top": 629,
+     "left": 1263,
+     "height": 88,
+     "width": 76,
+     "class": 0
+    },
+    {
+     "top": 19,
+     "left": 662,
+     "height": 182,
+     "width": 386,
+     "class": 1
+    }
+   ]
+  },
+  {
+   "image_name": "frame_20190829091111_x_0002137.jpg",
+   "image_width:": 1920.0,
+   "image_height": 1080.0,
+   "platform": "Parrot Bebop 2",
+   "time": {
+    "year": 2019,
+    "month": 8,
+    "day": 29,
+    "hour": 9,
+    "min": 11,
+    "sec": 11,
+    "ms": 427200.0
+   },
+   "longtitude": 10.187928493736269,
+   "latitude": 56.206237326560675,
+   "altitude": 19286.2,
+   "linear_x": -0.08202891647815705,
+   "linear_y": -0.015027102641761303,
+   "linear_z": 0.1253463990986347,
+   "angle_phi": -0.03378413543105126,
+   "angle_theta": 0.04062556084245443,
+   "angle_psi": 1.116032028198242,
+   "bbox": [
+    {
+     "top": 630,
+     "left": 1229,
+     "height": 118,
+     "width": 103,
+     "class": 0
+    },
+    {
+     "top": 0,
+     "left": 532,
+     "height": 214,
+     "width": 465,
+     "class": 1
+    }
+   ]
+  },
+  {
+   "image_name": "frame_20190829091111_x_0002138.jpg",
+   "image_width:": 1920.0,
+   "image_height": 1080.0,
+   "platform": "Parrot Bebop 2",
+   "time": {
+    "year": 2019,
+    "month": 8,
+    "day": 29,
+    "hour": 9,
+    "min": 11,
+    "sec": 11,
+    "ms": 427400.0
+   },
+   "longtitude": 10.187928493736269,
+   "latitude": 56.206237326560675,
+   "altitude": 19276.0,
+   "linear_x": -0.07356408908963204,
+   "linear_y": 0.014433648064732551,
+   "linear_z": 0.12825138568878175,
+   "angle_phi": -0.04014098234474659,
+   "angle_theta": 0.06291727870702743,
+   "angle_psi": 1.1160472512245179,
+   "bbox": [
+    {
+     "top": 16,
+     "left": 674,
+     "height": 191,
+     "width": 385,
+     "class": 1
+    },
+    {
+     "top": 626,
+     "left": 1256,
+     "height": 89,
+     "width": 85,
+     "class": 0
+    }
+   ]
+  },
+  {
+   "image_name": "frame_20190829091111_x_0002139.jpg",
+   "image_width:": 1920.0,
+   "image_height": 1080.0,
+   "platform": "Parrot Bebop 2",
+   "time": {
+    "year": 2019,
+    "month": 8,
+    "day": 29,
+    "hour": 9,
+    "min": 11,
+    "sec": 11,
+    "ms": 427600.0
+   },
+   "longtitude": 10.187928501248821,
+   "latitude": 56.20623650677894,
+   "altitude": 19274.6,
+   "linear_x": -0.06803471818566323,
+   "linear_y": 0.04938965030014515,
+   "linear_z": 0.1392877846956253,
+   "angle_phi": -0.06051125824451446,
+   "angle_theta": 0.07297698557376861,
+   "angle_psi": 1.1157056212425231,
+   "bbox": [
+    {
+     "top": 559,
+     "left": 364,
+     "height": 456,
+     "width": 868,
+     "class": 1
+    },
+    {
+     "top": 83,
+     "left": 870,
+     "height": 28,
+     "width": 20,
+     "class": 1
+    }
+   ]
+  },
+  {
+   "image_name": "frame_20190829091111_x_0002140.jpg",
+   "image_width:": 1920.0,
+   "image_height": 1080.0,
+   "platform": "Parrot Bebop 2",
+   "time": {
+    "year": 2019,
+    "month": 8,
+    "day": 29,
+    "hour": 9,
+    "min": 11,
+    "sec": 11,
+    "ms": 427800.0
+   },
+   "longtitude": 10.187928504468486,
+   "latitude": 56.20623615544391,
+   "altitude": 19289.909090909092,
+   "linear_x": -0.023509730225090276,
+   "linear_y": 0.03254841200330041,
+   "linear_z": 0.13551464947787198,
+   "angle_phi": -0.05710041556846012,
+   "angle_theta": 0.080573094162074,
+   "angle_psi": 1.115611726587469,
+   "bbox": [
+    {
+     "top": 10,
+     "left": 653,
+     "height": 203,
+     "width": 398,
+     "class": 1
+    },
+    {
+     "top": 629,
+     "left": 1260,
+     "height": 94,
+     "width": 82,
+     "class": 0
+    }
+   ]
+  },
+  {
+   "image_name": "frame_20190829091111_x_0002141.jpg",
+   "image_width:": 1920.0,
+   "image_height": 1080.0,
+   "platform": "Parrot Bebop 2",
+   "time": {
+    "year": 2019,
+    "month": 8,
+    "day": 29,
+    "hour": 9,
+    "min": 11,
+    "sec": 11,
+    "ms": 428000.0
+   },
+   "longtitude": 10.187928471055214,
+   "latitude": 56.206236144790545,
+   "altitude": 19273.8,
+   "linear_x": 0.03591827629134059,
+   "linear_y": 0.0026620646938681604,
+   "linear_z": 0.14559779465198516,
+   "angle_phi": -0.05499833300709724,
+   "angle_theta": 0.08261232525110244,
+   "angle_psi": 1.1152331113815308,
+   "bbox": [
+    {
+     "top": 596,
+     "left": 1258,
+     "height": 142,
+     "width": 113,
+     "class": 0
+    },
+    {
+     "top": 0,
+     "left": 646,
+     "height": 218,
+     "width": 426,
+     "class": 1
+    }
+   ]
+  },
+  {
+   "image_name": "frame_20190829091111_x_0002142.jpg",
+   "image_width:": 1920.0,
+   "image_height": 1080.0,
+   "platform": "Parrot Bebop 2",
+   "time": {
+    "year": 2019,
+    "month": 8,
+    "day": 29,
+    "hour": 9,
+    "min": 11,
+    "sec": 11,
+    "ms": 428200.0
+   },
+   "longtitude": 10.187928448779697,
+   "latitude": 56.2062361376883,
+   "altitude": 19210.8,
+   "linear_x": 0.028518737759441137,
+   "linear_y": 0.01899481751024723,
+   "linear_z": 0.14824822545051575,
+   "angle_phi": -0.05854926109313965,
+   "angle_theta": 0.08866107612848281,
+   "angle_psi": 1.1143640995025634,
+   "bbox": [
+    {
+     "top": 19,
+     "left": 645,
+     "height": 218,
+     "width": 473,
+     "class": 1
+    },
+    {
+     "top": 0,
+     "left": 625,
+     "height": 7,
+     "width": 20,
+     "class": 1
+    }
+   ]
+  },
+  {
+   "image_name": "frame_20190829091111_x_0002143.jpg",
+   "image_width:": 1920.0,
+   "image_height": 1080.0,
+   "platform": "Parrot Bebop 2",
+   "time": {
+    "year": 2019,
+    "month": 8,
+    "day": 29,
+    "hour": 9,
+    "min": 11,
+    "sec": 11,
+    "ms": 428400.0
+   },
+   "longtitude": 10.187928448779697,
+   "latitude": 56.2062361376883,
+   "altitude": 19141.6,
+   "linear_x": 0.02760843578726053,
+   "linear_y": 0.006898780912160873,
+   "linear_z": 0.1334530532360077,
+   "angle_phi": -0.058896129578351976,
+   "angle_theta": 0.09239192754030227,
+   "angle_psi": 1.1149588108062745,
+   "bbox": [
+    {
+     "top": 7,
+     "left": 667,
+     "height": 201,
+     "width": 394,
+     "class": 1
+    },
+    {
+     "top": 633,
+     "left": 1276,
+     "height": 70,
+     "width": 77,
+     "class": 0
+    }
+   ]
+  },
+  {
+   "image_name": "frame_20190829091111_x_0002144.jpg",
+   "image_width:": 1920.0,
+   "image_height": 1080.0,
+   "platform": "Parrot Bebop 2",
+   "time": {
+    "year": 2019,
+    "month": 8,
+    "day": 29,
+    "hour": 9,
+    "min": 11,
+    "sec": 11,
+    "ms": 428600.0
+   },
+   "longtitude": 10.18792850628263,
+   "latitude": 56.20623609574195,
+   "altitude": 19050.0,
+   "linear_x": 0.07691527307033538,
+   "linear_y": -0.05328652858734131,
+   "linear_z": 0.288671213388443,
+   "angle_phi": -0.05479357093572616,
+   "angle_theta": 0.08395734280347825,
+   "angle_psi": 1.1149247646331788,
+   "bbox": [
+    {
+     "top": 6,
+     "left": 672,
+     "height": 211,
+     "width": 374,
+     "class": 1
+    },
+    {
+     "top": 626,
+     "left": 1272,
+     "height": 91,
+     "width": 82,
+     "class": 0
+    }
+   ]
+  },
+  {
+   "image_name": "frame_20190829091111_x_0002145.jpg",
+   "image_width:": 1920.0,
+   "image_height": 1080.0,
+   "platform": "Parrot Bebop 2",
+   "time": {
+    "year": 2019,
+    "month": 8,
+    "day": 29,
+    "hour": 9,
+    "min": 11,
+    "sec": 11,
+    "ms": 428800.0
+   },
+   "longtitude": 10.187928544617918,
+   "latitude": 56.206236067777716,
+   "altitude": 18908.8,
+   "linear_x": 0.11296472996473313,
+   "linear_y": -0.05861138552427292,
+   "linear_z": 0.9261024594306946,
+   "angle_phi": -0.03634889684617519,
+   "angle_theta": 0.06645204573869705,
+   "angle_psi": 1.1129663228988647,
+   "bbox": [
+    {
+     "top": 627,
+     "left": 1281,
+     "height": 66,
+     "width": 76,
+     "class": 0
+    },
+    {
+     "top": 1,
+     "left": 676,
+     "height": 175,
+     "width": 372,
+     "class": 1
+    }
+   ]
+  },
+  {
+   "image_name": "frame_20190829091111_x_0002146.jpg",
+   "image_width:": 1920.0,
+   "image_height": 1080.0,
+   "platform": "Parrot Bebop 2",
+   "time": {
+    "year": 2019,
+    "month": 8,
+    "day": 29,
+    "hour": 9,
+    "min": 11,
+    "sec": 11,
+    "ms": 429000.0
+   },
+   "longtitude": 10.187928301877873,
+   "latitude": 56.206236289851766,
+   "altitude": 18704.2,
+   "linear_x": 0.13448549509048463,
+   "linear_y": -0.013121115416288376,
+   "linear_z": 1.070277738571167,
+   "angle_phi": -0.03592149391770363,
+   "angle_theta": 0.048345699161291125,
+   "angle_psi": 1.1149826049804688,
+   "bbox": [
+    {
+     "top": 0,
+     "left": 686,
+     "height": 157,
+     "width": 453,
+     "class": 1
+    },
+    {
+     "top": 626,
+     "left": 1271,
+     "height": 95,
+     "width": 97,
+     "class": 0
+    }
+   ]
+  },
+  {
+   "image_name": "frame_20190829091111_x_0002147.jpg",
+   "image_width:": 1920.0,
+   "image_height": 1080.0,
+   "platform": "Parrot Bebop 2",
+   "time": {
+    "year": 2019,
+    "month": 8,
+    "day": 29,
+    "hour": 9,
+    "min": 11,
+    "sec": 11,
+    "ms": 429200.0
+   },
+   "longtitude": 10.187928140051177,
+   "latitude": 56.20623643790113,
+   "altitude": 18588.2,
+   "linear_x": 0.13132115453481674,
+   "linear_y": 0.0135995514690876,
+   "linear_z": 0.404697173088789,
+   "angle_phi": -0.04125532209873199,
+   "angle_theta": 0.07439794838428497,
+   "angle_psi": 1.1155581951141358,
+   "bbox": [
+    {
+     "top": 541,
+     "left": 1224,
+     "height": 230,
+     "width": 217,
+     "class": 0
+    },
+    {
+     "top": 0,
+     "left": 645,
+     "height": 204,
+     "width": 447,
+     "class": 1
+    }
+   ]
+  },
+  {
+   "image_name": "frame_20190829091111_x_0002148.jpg",
+   "image_width:": 1920.0,
+   "image_height": 1080.0,
+   "platform": "Parrot Bebop 2",
+   "time": {
+    "year": 2019,
+    "month": 8,
+    "day": 29,
+    "hour": 9,
+    "min": 11,
+    "sec": 11,
+    "ms": 429400.0
+   },
+   "longtitude": 10.187928140051177,
+   "latitude": 56.20623643790113,
+   "altitude": 18563.727272727272,
+   "linear_x": 0.15590354867956854,
+   "linear_y": -0.022884308953176846,
+   "linear_z": 0.036835177039558235,
+   "angle_phi": -0.028492196717045525,
+   "angle_theta": 0.0966632603244348,
+   "angle_psi": 1.1158108711242676,
+   "bbox": [
+    {
+     "top": 628,
+     "left": 1291,
+     "height": 80,
+     "width": 82,
+     "class": 0
+    },
+    {
+     "top": 0,
+     "left": 658,
+     "height": 164,
+     "width": 396,
+     "class": 1
+    }
+   ]
+  },
+  {
+   "image_name": "frame_20190829091111_x_0002149.jpg",
+   "image_width:": 1920.0,
+   "image_height": 1080.0,
+   "platform": "Parrot Bebop 2",
+   "time": {
+    "year": 2019,
+    "month": 8,
+    "day": 29,
+    "hour": 9,
+    "min": 11,
+    "sec": 11,
+    "ms": 429600.0
+   },
+   "longtitude": 10.187928092101227,
+   "latitude": 56.20623676449545,
+   "altitude": 18536.0,
+   "linear_x": 0.1551329717040062,
+   "linear_y": -0.0432360228151083,
+   "linear_z": 0.04692375846207142,
+   "angle_phi": -0.00847423548111692,
+   "angle_theta": 0.09006369113922119,
+   "angle_psi": 1.1181090474128723,
+   "bbox": [
+    {
+     "top": 619,
+     "left": 1282,
+     "height": 126,
+     "width": 89,
+     "class": 0
+    },
+    {
+     "top": 35,
+     "left": 633,
+     "height": 111,
+     "width": 457,
+     "class": 1
+    }
+   ]
+  },
+  {
+   "image_name": "frame_20190829091111_x_0002150.jpg",
+   "image_width:": 1920.0,
+   "image_height": 1080.0,
+   "platform": "Parrot Bebop 2",
+   "time": {
+    "year": 2019,
+    "month": 8,
+    "day": 29,
+    "hour": 9,
+    "min": 11,
+    "sec": 11,
+    "ms": 429800.0
+   },
+   "longtitude": 10.187928044151278,
+   "latitude": 56.20623709108977,
+   "altitude": 18518.5,
+   "linear_x": 0.10187085345387459,
+   "linear_y": 0.0028599370270967484,
+   "linear_z": 0.04716337099671364,
+   "angle_phi": -0.0027920434367842972,
+   "angle_theta": 0.08683774620294571,
+   "angle_psi": 1.1184265613555908,
+   "bbox": [
+    {
+     "top": 632,
+     "left": 1291,
+     "height": 76,
+     "width": 87,
+     "class": 0
+    },
+    {
+     "top": 0,
+     "left": 669,
+     "height": 140,
+     "width": 388,
+     "class": 1
+    }
+   ]
+  },
+  {
+   "image_name": "frame_20190829091111_x_0002151.jpg",
+   "image_width:": 1920.0,
+   "image_height": 1080.0,
+   "platform": "Parrot Bebop 2",
+   "time": {
+    "year": 2019,
+    "month": 8,
+    "day": 29,
+    "hour": 9,
+    "min": 11,
+    "sec": 11,
+    "ms": 430000.0
+   },
+   "longtitude": 10.187928225561954,
+   "latitude": 56.20623708627331,
+   "altitude": 18518.5,
+   "linear_x": 0.026067400351166725,
+   "linear_y": 0.033625515177845955,
+   "linear_z": 0.05330300331115723,
+   "angle_phi": -0.008567677577957511,
+   "angle_theta": 0.09412168711423874,
+   "angle_psi": 1.1186627745628357,
+   "bbox": [
+    {
+     "top": 10,
+     "left": 653,
+     "height": 157,
+     "width": 424,
+     "class": 1
+    },
+    {
+     "top": 610,
+     "left": 1286,
+     "height": 115,
+     "width": 112,
+     "class": 0
+    }
+   ]
+  },
+  {
+   "image_name": "frame_20190829091111_x_0002152.jpg",
+   "image_width:": 1920.0,
+   "image_height": 1080.0,
+   "platform": "Parrot Bebop 2",
+   "time": {
+    "year": 2019,
+    "month": 8,
+    "day": 29,
+    "hour": 9,
+    "min": 11,
+    "sec": 11,
+    "ms": 430200.0
+   },
+   "longtitude": 10.187928406972631,
+   "latitude": 56.206237081456855,
+   "altitude": 18511.0,
+   "linear_x": -0.0052964030764997005,
+   "linear_y": 0.0014121271669864655,
+   "linear_z": 0.06780033744871616,
+   "angle_phi": -0.018274877220392227,
+   "angle_theta": 0.08668961003422737,
+   "angle_psi": 1.121265709400177,
+   "bbox": [
+    {
+     "top": 620,
+     "left": 1297,
+     "height": 82,
+     "width": 90,
+     "class": 0
+    },
+    {
+     "top": 0,
+     "left": 667,
+     "height": 149,
+     "width": 379,
+     "class": 1
+    }
+   ]
+  },
+  {
+   "image_name": "frame_20190829091111_x_0002153.jpg",
+   "image_width:": 1920.0,
+   "image_height": 1080.0,
+   "platform": "Parrot Bebop 2",
+   "time": {
+    "year": 2019,
+    "month": 8,
+    "day": 29,
+    "hour": 9,
+    "min": 11,
+    "sec": 11,
+    "ms": 430400.0
+   },
+   "longtitude": 10.187928406972631,
+   "latitude": 56.206237081456855,
+   "altitude": 18499.0,
+   "linear_x": 0.055094603914767504,
+   "linear_y": -0.03718477487564087,
+   "linear_z": 0.04586332105100155,
+   "angle_phi": -0.02002376550808549,
+   "angle_theta": 0.07491014152765274,
+   "angle_psi": 1.122263789176941,
+   "bbox": [
+    {
+     "top": 628,
+     "left": 1302,
+     "height": 102,
+     "width": 112,
+     "class": 0
+    },
+    {
+     "top": 0,
+     "left": 678,
+     "height": 186,
+     "width": 392,
+     "class": 1
+    }
+   ]
+  },
+  {
+   "image_name": "frame_20190829091111_x_0002154.jpg",
+   "image_width:": 1920.0,
+   "image_height": 1080.0,
+   "platform": "Parrot Bebop 2",
+   "time": {
+    "year": 2019,
+    "month": 8,
+    "day": 29,
+    "hour": 9,
+    "min": 11,
+    "sec": 11,
+    "ms": 430600.0
+   },
+   "longtitude": 10.18792828757866,
+   "latitude": 56.20623718354468,
+   "altitude": 18489.0,
+   "linear_x": 0.07617410272359848,
+   "linear_y": -0.028120475355535746,
+   "linear_z": 0.02850191667675972,
+   "angle_phi": -0.010039685992524028,
+   "angle_theta": 0.07755739986896515,
+   "angle_psi": 1.1191414594650269,
+   "bbox": [
+    {
+     "top": 0,
+     "left": 686,
+     "height": 156,
+     "width": 382,
+     "class": 1
+    },
+    {
+     "top": 632,
+     "left": 1306,
+     "height": 64,
+     "width": 77,
+     "class": 0
+    }
+   ]
+  },
+  {
+   "image_name": "frame_20190829091111_x_0002155.jpg",
+   "image_width:": 1920.0,
+   "image_height": 1080.0,
+   "platform": "Parrot Bebop 2",
+   "time": {
+    "year": 2019,
+    "month": 8,
+    "day": 29,
+    "hour": 9,
+    "min": 11,
+    "sec": 11,
+    "ms": 430800.0
+   },
+   "longtitude": 10.187928168184692,
+   "latitude": 56.206237285632504,
+   "altitude": 18482.0,
+   "linear_x": 0.028881971666123718,
+   "linear_y": -0.005966216791421175,
+   "linear_z": 0.039975306019186974,
+   "angle_phi": -0.013632690766826272,
+   "angle_theta": 0.08257469162344933,
+   "angle_psi": 1.1171280145645142,
+   "bbox": [
+    {
+     "top": 11,
+     "left": 695,
+     "height": 174,
+     "width": 370,
+     "class": 1
+    }
+   ]
+  },
+  {
+   "image_name": "frame_20190829091111_x_0002156.jpg",
+   "image_width:": 1920.0,
+   "image_height": 1080.0,
+   "platform": "Parrot Bebop 2",
+   "time": {
+    "year": 2019,
+    "month": 8,
+    "day": 29,
+    "hour": 9,
+    "min": 11,
+    "sec": 11,
+    "ms": 431000.0
+   },
+   "longtitude": 10.187928068803762,
+   "latitude": 56.20623725434657,
+   "altitude": 18455.5,
+   "linear_x": 0.010058606916572899,
+   "linear_y": -0.011358162388205528,
+   "linear_z": 0.07357718236744404,
+   "angle_phi": -0.024645565077662468,
+   "angle_theta": 0.08029931038618088,
+   "angle_psi": 1.11796236038208,
+   "bbox": [
+    {
+     "top": 630,
+     "left": 1301,
+     "height": 68,
+     "width": 99,
+     "class": 0
+    },
+    {
+     "top": 0,
+     "left": 669,
+     "height": 159,
+     "width": 409,
+     "class": 1
+    }
+   ]
+  },
+  {
+   "image_name": "frame_20190829091111_x_0002157.jpg",
+   "image_width:": 1920.0,
+   "image_height": 1080.0,
+   "platform": "Parrot Bebop 2",
+   "time": {
+    "year": 2019,
+    "month": 8,
+    "day": 29,
+    "hour": 9,
+    "min": 11,
+    "sec": 11,
+    "ms": 431200.0
+   },
+   "longtitude": 10.18792796942283,
+   "latitude": 56.20623722306063,
+   "altitude": 18433.5,
+   "linear_x": 0.05723963864147663,
+   "linear_y": -0.02110814768821001,
+   "linear_z": 0.031019347719848156,
+   "angle_phi": -0.01949636312201619,
+   "angle_theta": 0.08084404841065407,
+   "angle_psi": 1.1169405579566956,
+   "bbox": [
+    {
+     "top": 614,
+     "left": 1309,
+     "height": 94,
+     "width": 97,
+     "class": 0
+    },
+    {
+     "top": 0,
+     "left": 659,
+     "height": 176,
+     "width": 431,
+     "class": 1
+    }
+   ]
+  },
+  {
+   "image_name": "frame_20190829091111_x_0002158.jpg",
+   "image_width:": 1920.0,
+   "image_height": 1080.0,
+   "platform": "Parrot Bebop 2",
+   "time": {
+    "year": 2019,
+    "month": 8,
+    "day": 29,
+    "hour": 9,
+    "min": 11,
+    "sec": 11,
+    "ms": 431400.0
+   },
+   "longtitude": 10.18792796942283,
+   "latitude": 56.20623722306063,
+   "altitude": 18424.909090909092,
+   "linear_x": 0.07634037360548973,
+   "linear_y": -0.027201176705685528,
+   "linear_z": 0.0011239581826058302,
+   "angle_phi": -0.01211965431205251,
+   "angle_theta": 0.08531003174456683,
+   "angle_psi": 1.1171862970698963,
+   "bbox": [
+    {
+     "top": 567,
+     "left": 1220,
+     "height": 212,
+     "width": 257,
+     "class": 0
+    }
+   ]
+  },
+  {
+   "image_name": "frame_20190829091111_x_0002159.jpg",
+   "image_width:": 1920.0,
+   "image_height": 1080.0,
+   "platform": "Parrot Bebop 2",
+   "time": {
+    "year": 2019,
+    "month": 8,
+    "day": 29,
+    "hour": 9,
+    "min": 11,
+    "sec": 11,
+    "ms": 431600.0
+   },
+   "longtitude": 10.187927851892734,
+   "latitude": 56.206237387817055,
+   "altitude": 18424.0,
+   "linear_x": 0.03637659028172493,
+   "linear_y": -0.04830446392297745,
+   "linear_z": 0.01048438809812069,
+   "angle_phi": -0.015830756910145283,
+   "angle_theta": 0.07868043929338456,
+   "angle_psi": 1.1186176538467407,
+   "bbox": [
+    {
+     "top": 630,
+     "left": 1312,
+     "height": 53,
+     "width": 79,
+     "class": 0
+    },
+    {
+     "top": 0,
+     "left": 692,
+     "height": 163,
+     "width": 367,
+     "class": 1
+    }
+   ]
+  },
+  {
+   "image_name": "frame_20190829091111_x_0002160.jpg",
+   "image_width:": 1920.0,
+   "image_height": 1080.0,
+   "platform": "Parrot Bebop 2",
+   "time": {
+    "year": 2019,
+    "month": 8,
+    "day": 29,
+    "hour": 9,
+    "min": 11,
+    "sec": 11,
+    "ms": 431800.0
+   },
+   "longtitude": 10.187927675597594,
+   "latitude": 56.206237634951684,
+   "altitude": 18437.0,
+   "linear_x": 0.010371023789048195,
+   "linear_y": -0.05455552786588669,
+   "linear_z": -0.018639760836958886,
+   "angle_phi": -0.018254735320806504,
+   "angle_theta": 0.06427151262760163,
+   "angle_psi": 1.1174586772918702,
+   "bbox": [
+    {
+     "top": 596,
+     "left": 1331,
+     "height": 113,
+     "width": 86,
+     "class": 0
+    },
+    {
+     "top": 5,
+     "left": 658,
+     "height": 172,
+     "width": 435,
+     "class": 1
+    }
+   ]
+  },
+  {
+   "image_name": "frame_20190829091111_x_0002161.jpg",
+   "image_width:": 1920.0,
+   "image_height": 1080.0,
+   "platform": "Parrot Bebop 2",
+   "time": {
+    "year": 2019,
+    "month": 8,
+    "day": 29,
+    "hour": 9,
+    "min": 11,
+    "sec": 11,
+    "ms": 432000.0
+   },
+   "longtitude": 10.187927614872823,
+   "latitude": 56.20623762165157,
+   "altitude": 18395.090909090908,
+   "linear_x": 0.005075386894697493,
+   "linear_y": -0.02238655293529684,
+   "linear_z": 0.19063571095466614,
+   "angle_phi": -0.01916273327713663,
+   "angle_theta": 0.0590045844966715,
+   "angle_psi": 1.1166154471310703,
+   "bbox": [
+    {
+     "top": 614,
+     "left": 1306,
+     "height": 78,
+     "width": 96,
+     "class": 0
+    },
+    {
+     "top": 1,
+     "left": 671,
+     "height": 165,
+     "width": 420,
+     "class": 1
+    }
+   ]
+  },
+  {
+   "image_name": "frame_20190829091111_x_0002162.jpg",
+   "image_width:": 1920.0,
+   "image_height": 1080.0,
+   "platform": "Parrot Bebop 2",
+   "time": {
+    "year": 2019,
+    "month": 8,
+    "day": 29,
+    "hour": 9,
+    "min": 11,
+    "sec": 11,
+    "ms": 432200.0
+   },
+   "longtitude": 10.187927508604476,
+   "latitude": 56.206237598376354,
+   "altitude": 18256.2,
+   "linear_x": 0.025836780527606608,
+   "linear_y": 0.0016504500061273574,
+   "linear_z": 0.8453261017799377,
+   "angle_phi": -0.01195664843544364,
+   "angle_theta": 0.05596847906708717,
+   "angle_psi": 1.1176149010658265,
+   "bbox": [
+    {
+     "top": 615,
+     "left": 1318,
+     "height": 64,
+     "width": 85,
+     "class": 0
+    },
+    {
+     "top": 2,
+     "left": 677,
+     "height": 148,
+     "width": 394,
+     "class": 1
+    }
+   ]
+  },
+  {
+   "image_name": "frame_20190829091111_x_0002163.jpg",
+   "image_width:": 1920.0,
+   "image_height": 1080.0,
+   "platform": "Parrot Bebop 2",
+   "time": {
+    "year": 2019,
+    "month": 8,
+    "day": 29,
+    "hour": 9,
+    "min": 11,
+    "sec": 11,
+    "ms": 432400.0
+   },
+   "longtitude": 10.187927508604476,
+   "latitude": 56.206237598376354,
+   "altitude": 18016.6,
+   "linear_x": 0.05709099154919386,
+   "linear_y": 0.04321505092084408,
+   "linear_z": 1.598857593536377,
+   "angle_phi": 0.001334286853671074,
+   "angle_theta": 0.04606829807162285,
+   "angle_psi": 1.1197644233703614,
+   "bbox": [
+    {
+     "top": 0,
+     "left": 657,
+     "height": 123,
+     "width": 477,
+     "class": 1
+    },
+    {
+     "top": 584,
+     "left": 1299,
+     "height": 146,
+     "width": 188,
+     "class": 0
+    }
+   ]
+  },
+  {
+   "image_name": "frame_20190829091111_x_0002164.jpg",
+   "image_width:": 1920.0,
+   "image_height": 1080.0,
+   "platform": "Parrot Bebop 2",
+   "time": {
+    "year": 2019,
+    "month": 8,
+    "day": 29,
+    "hour": 9,
+    "min": 11,
+    "sec": 11,
+    "ms": 432600.0
+   },
+   "longtitude": 10.187927566945865,
+   "latitude": 56.20623760318258,
+   "altitude": 17751.2,
+   "linear_x": -0.03175525087863207,
+   "linear_y": 0.09063908830285072,
+   "linear_z": 1.822967791557312,
+   "angle_phi": -0.008941135864006355,
+   "angle_theta": 0.05541135109961033,
+   "angle_psi": 1.122191572189331,
+   "bbox": [
+    {
+     "top": 0,
+     "left": 568,
+     "height": 172,
+     "width": 525,
+     "class": 1
+    },
+    {
+     "top": 556,
+     "left": 1267,
+     "height": 171,
+     "width": 159,
+     "class": 0
+    }
+   ]
+  },
+  {
+   "image_name": "frame_20190829091111_x_0002165.jpg",
+   "image_width:": 1920.0,
+   "image_height": 1080.0,
+   "platform": "Parrot Bebop 2",
+   "time": {
+    "year": 2019,
+    "month": 8,
+    "day": 29,
+    "hour": 9,
+    "min": 11,
+    "sec": 11,
+    "ms": 432800.0
+   },
+   "longtitude": 10.187927703075767,
+   "latitude": 56.206237614397104,
+   "altitude": 17508.5,
+   "linear_x": -0.09104506745934486,
+   "linear_y": 0.010860559344291688,
+   "linear_z": 1.6070566534996034,
+   "angle_phi": -0.02122795452014543,
+   "angle_theta": 0.06012306772172451,
+   "angle_psi": 1.119931435585022,
+   "bbox": [
+    {
+     "top": 579,
+     "left": 1343,
+     "height": 125,
+     "width": 122,
+     "class": 0
+    },
+    {
+     "top": 5,
+     "left": 652,
+     "height": 132,
+     "width": 441,
+     "class": 1
+    }
+   ]
+  },
+  {
+   "image_name": "frame_20190829091111_x_0002166.jpg",
+   "image_width:": 1920.0,
+   "image_height": 1080.0,
+   "platform": "Parrot Bebop 2",
+   "time": {
+    "year": 2019,
+    "month": 8,
+    "day": 29,
+    "hour": 9,
+    "min": 11,
+    "sec": 11,
+    "ms": 433000.0
+   },
+   "longtitude": 10.18792769725169,
+   "latitude": 56.206237474768976,
+   "altitude": 17401.2,
+   "linear_x": -0.07831453392282128,
+   "linear_y": -0.03330875560641289,
+   "linear_z": 0.7079093754291534,
+   "angle_phi": -0.06639171913266181,
+   "angle_theta": 0.04647895283997059,
+   "angle_psi": 1.1154626727104187,
+   "bbox": [
+    {
+     "top": 579,
+     "left": 1347,
+     "height": 117,
+     "width": 110,
+     "class": 0
+    },
+    {
+     "top": 0,
+     "left": 643,
+     "height": 101,
+     "width": 462,
+     "class": 1
+    }
+   ]
+  },
+  {
+   "image_name": "frame_20190829091111_x_0002167.jpg",
+   "image_width:": 1920.0,
+   "image_height": 1080.0,
+   "platform": "Parrot Bebop 2",
+   "time": {
+    "year": 2019,
+    "month": 8,
+    "day": 29,
+    "hour": 9,
+    "min": 11,
+    "sec": 11,
+    "ms": 433200.0
+   },
+   "longtitude": 10.187927683662176,
+   "latitude": 56.20623714897001,
+   "altitude": 17299.1,
+   "linear_x": 0.026729754637926817,
+   "linear_y": -0.07761884517967702,
+   "linear_z": 0.15816331803798675,
+   "angle_phi": -0.05097598917782307,
+   "angle_theta": 0.05444160029292107,
+   "angle_psi": 1.1100905179977416,
+   "bbox": [
+    {
+     "top": 5,
+     "left": 659,
+     "height": 118,
+     "width": 427,
+     "class": 1
+    },
+    {
+     "top": 607,
+     "left": 1350,
+     "height": 71,
+     "width": 109,
+     "class": 0
+    }
+   ]
+  },
+  {
+   "image_name": "frame_20190829091111_x_0002168.jpg",
+   "image_width:": 1920.0,
+   "image_height": 1080.0,
+   "platform": "Parrot Bebop 2",
+   "time": {
+    "year": 2019,
+    "month": 8,
+    "day": 29,
+    "hour": 9,
+    "min": 11,
+    "sec": 11,
+    "ms": 433400.0
+   },
+   "longtitude": 10.187927683662176,
+   "latitude": 56.20623714897001,
+   "altitude": 17257.8,
+   "linear_x": 0.07199053391814232,
+   "linear_y": -0.04058137591928244,
+   "linear_z": 0.15075405985116958,
+   "angle_phi": -0.04010416008532047,
+   "angle_theta": 0.045627202838659286,
+   "angle_psi": 1.1095006823539735,
+   "bbox": [
+    {
+     "top": 603,
+     "left": 1359,
+     "height": 87,
+     "width": 102,
+     "class": 0
+    },
+    {
+     "top": 0,
+     "left": 666,
+     "height": 125,
+     "width": 417,
+     "class": 1
+    }
+   ]
+  },
+  {
+   "image_name": "frame_20190829091111_x_0002169.jpg",
+   "image_width:": 1920.0,
+   "image_height": 1080.0,
+   "platform": "Parrot Bebop 2",
+   "time": {
+    "year": 2019,
+    "month": 8,
+    "day": 29,
+    "hour": 9,
+    "min": 11,
+    "sec": 11,
+    "ms": 433600.0
+   },
+   "longtitude": 10.187927702131303,
+   "latitude": 56.20623727230258,
+   "altitude": 17184.545454545456,
+   "linear_x": 0.08473248779773712,
+   "linear_y": -0.01586168191649697,
+   "linear_z": 0.19085104221647436,
+   "angle_phi": -0.0446220196952874,
+   "angle_theta": 0.03743184781209989,
+   "angle_psi": 1.1112038764086636,
+   "bbox": [
+    {
+     "top": 607,
+     "left": 1382,
+     "height": 76,
+     "width": 91,
+     "class": 0
+    },
+    {
+     "top": 0,
+     "left": 659,
+     "height": 115,
+     "width": 437,
+     "class": 1
+    }
+   ]
+  },
+  {
+   "image_name": "frame_20190829091111_x_0002170.jpg",
+   "image_width:": 1920.0,
+   "image_height": 1080.0,
+   "platform": "Parrot Bebop 2",
+   "time": {
+    "year": 2019,
+    "month": 8,
+    "day": 29,
+    "hour": 9,
+    "min": 11,
+    "sec": 11,
+    "ms": 433800.0
+   },
+   "longtitude": 10.1879277513823,
+   "latitude": 56.20623760118942,
+   "altitude": 17128.0,
+   "linear_x": 0.13301577419042587,
+   "linear_y": -0.007315727323293686,
+   "linear_z": 0.2418952465057373,
+   "angle_phi": -0.013978506997227668,
+   "angle_theta": 0.027357977628707886,
+   "angle_psi": 1.112782621383667,
+   "bbox": [
+    {
+     "top": 606,
+     "left": 1360,
+     "height": 96,
+     "width": 140,
+     "class": 0
+    },
+    {
+     "top": 0,
+     "left": 662,
+     "height": 88,
+     "width": 423,
+     "class": 1
+    }
+   ]
+  },
+  {
+   "image_name": "frame_20190829091111_x_0002171.jpg",
+   "image_width:": 1920.0,
+   "image_height": 1080.0,
+   "platform": "Parrot Bebop 2",
+   "time": {
+    "year": 2019,
+    "month": 8,
+    "day": 29,
+    "hour": 9,
+    "min": 11,
+    "sec": 11,
+    "ms": 434000.0
+   },
+   "longtitude": 10.187927772323228,
+   "latitude": 56.20623768602841,
+   "altitude": 17005.0,
+   "linear_x": 0.09959381595253944,
+   "linear_y": 0.029362734407186508,
+   "linear_z": 0.7273669481277466,
+   "angle_phi": -0.002234351634979248,
+   "angle_theta": 0.05745869427919388,
+   "angle_psi": 1.1094906091690064,
+   "bbox": [
+    {
+     "top": 0,
+     "left": 665,
+     "height": 117,
+     "width": 431,
+     "class": 1
+    },
+    {
+     "top": 593,
+     "left": 1382,
+     "height": 92,
+     "width": 105,
+     "class": 0
+    }
+   ]
+  },
+  {
+   "image_name": "frame_20190829091111_x_0002172.jpg",
+   "image_width:": 1920.0,
+   "image_height": 1080.0,
+   "platform": "Parrot Bebop 2",
+   "time": {
+    "year": 2019,
+    "month": 8,
+    "day": 29,
+    "hour": 9,
+    "min": 11,
+    "sec": 11,
+    "ms": 434200.0
+   },
+   "longtitude": 10.187927856086935,
+   "latitude": 56.206238025384344,
+   "altitude": 16735.0,
+   "linear_x": 0.0034500569105148315,
+   "linear_y": 0.037341585755348204,
+   "linear_z": 1.584229016304016,
+   "angle_phi": 0.01833290606737137,
+   "angle_theta": 0.050069570913910864,
+   "angle_psi": 1.1133708477020263,
+   "bbox": [
+    {
+     "top": 600,
+     "left": 1381,
+     "height": 66,
+     "width": 117,
+     "class": 0
+    },
+    {
+     "top": 2,
+     "left": 650,
+     "height": 77,
+     "width": 441,
+     "class": 1
+    }
+   ]
+  },
+  {
+   "image_name": "frame_20190829091111_x_0002173.jpg",
+   "image_width:": 1920.0,
+   "image_height": 1080.0,
+   "platform": "Parrot Bebop 2",
+   "time": {
+    "year": 2019,
+    "month": 8,
+    "day": 29,
+    "hour": 9,
+    "min": 11,
+    "sec": 11,
+    "ms": 434400.0
+   },
+   "longtitude": 10.187927856086935,
+   "latitude": 56.206238025384344,
+   "altitude": 16447.0,
+   "linear_x": -0.08969169855117798,
+   "linear_y": 0.1660155661404133,
+   "linear_z": 1.7078794717788697,
+   "angle_phi": -0.05807657837867737,
+   "angle_theta": 0.018373497389256956,
+   "angle_psi": 1.1233525276184082,
+   "bbox": [
+    {
+     "top": 597,
+     "left": 1404,
+     "height": 68,
+     "width": 109,
+     "class": 0
+    },
+    {
+     "top": 1,
+     "left": 653,
+     "height": 55,
+     "width": 437,
+     "class": 1
+    }
+   ]
+  },
+  {
+   "image_name": "frame_20190829091111_x_0002174.jpg",
+   "image_width:": 1920.0,
+   "image_height": 1080.0,
+   "platform": "Parrot Bebop 2",
+   "time": {
+    "year": 2019,
+    "month": 8,
+    "day": 29,
+    "hour": 9,
+    "min": 11,
+    "sec": 11,
+    "ms": 434600.0
+   },
+   "longtitude": 10.187927980495054,
+   "latitude": 56.20623796600648,
+   "altitude": 16317.2,
+   "linear_x": -0.007377040386199951,
+   "linear_y": -0.03986700549721718,
+   "linear_z": 1.041543537378311,
+   "angle_phi": -0.06819665357470513,
+   "angle_theta": 0.019004864245653154,
+   "angle_psi": 1.129345679283142,
+   "bbox": [
+    {
+     "top": 592,
+     "left": 1402,
+     "height": 83,
+     "width": 130,
+     "class": 0
+    },
+    {
+     "top": 0,
+     "left": 651,
+     "height": 64,
+     "width": 449,
+     "class": 1
+    }
+   ]
+  },
+  {
+   "image_name": "frame_20190829091111_x_0002175.jpg",
+   "image_width:": 1920.0,
+   "image_height": 1080.0,
+   "platform": "Parrot Bebop 2",
+   "time": {
+    "year": 2019,
+    "month": 8,
+    "day": 29,
+    "hour": 9,
+    "min": 11,
+    "sec": 11,
+    "ms": 434800.0
+   },
+   "longtitude": 10.187928478127526,
+   "latitude": 56.20623772849503,
+   "altitude": 16137.0,
+   "linear_x": 0.16505381762981414,
+   "linear_y": -0.04837387651205063,
+   "linear_z": 0.29205271005630495,
+   "angle_phi": -0.04414564718317706,
+   "angle_theta": 0.04116687402129173,
+   "angle_psi": 1.1173070430755616,
+   "bbox": [
+    {
+     "top": 548,
+     "left": 1421,
+     "height": 149,
+     "width": 126,
+     "class": 0
+    }
+   ]
+  },
+  {
+   "image_name": "frame_20190829091111_x_0002176.jpg",
+   "image_width:": 1920.0,
+   "image_height": 1080.0,
+   "platform": "Parrot Bebop 2",
+   "time": {
+    "year": 2019,
+    "month": 8,
+    "day": 29,
+    "hour": 9,
+    "min": 11,
+    "sec": 11,
+    "ms": 435000.0
+   },
+   "longtitude": 10.187928304981538,
+   "latitude": 56.20623787516139,
+   "altitude": 15933.363636363636,
+   "linear_x": 0.22794809531081806,
+   "linear_y": -0.11133481494405052,
+   "linear_z": 0.21472335132685574,
+   "angle_phi": 0.006289341252836907,
+   "angle_theta": 0.05919353697787632,
+   "angle_psi": 1.117790937423706,
+   "bbox": [
+    {
+     "top": 574,
+     "left": 1453,
+     "height": 97,
+     "width": 78,
+     "class": 0
+    },
+    {
+     "top": 0,
+     "left": 690,
+     "height": 60,
+     "width": 432,
+     "class": 1
+    }
+   ]
+  },
+  {
+   "image_name": "frame_20190829091111_x_0002177.jpg",
+   "image_width:": 1920.0,
+   "image_height": 1080.0,
+   "platform": "Parrot Bebop 2",
+   "time": {
+    "year": 2019,
+    "month": 8,
+    "day": 29,
+    "hour": 9,
+    "min": 11,
+    "sec": 11,
+    "ms": 435200.0
+   },
+   "longtitude": 10.187927525824593,
+   "latitude": 56.20623853515999,
+   "altitude": 15817.3,
+   "linear_x": 0.1844021610915661,
+   "linear_y": -0.09838650114834309,
+   "linear_z": 0.13228240683674813,
+   "angle_phi": 0.03420813344419003,
+   "angle_theta": 0.05842368602752686,
+   "angle_psi": 1.1226799368858338,
+   "bbox": [
+    {
+     "top": 557,
+     "left": 1399,
+     "height": 179,
+     "width": 185,
+     "class": 0
+    }
+   ]
+  },
+  {
+   "image_name": "frame_20190829091111_x_0002178.jpg",
+   "image_width:": 1920.0,
+   "image_height": 1080.0,
+   "platform": "Parrot Bebop 2",
+   "time": {
+    "year": 2019,
+    "month": 8,
+    "day": 29,
+    "hour": 9,
+    "min": 11,
+    "sec": 11,
+    "ms": 435400.0
+   },
+   "longtitude": 10.187927525824593,
+   "latitude": 56.20623853515999,
+   "altitude": 15722.8,
+   "linear_x": 0.09453193470835686,
+   "linear_y": -0.01901368275284767,
+   "linear_z": 0.06291253119707108,
+   "angle_phi": 0.03630074523389339,
+   "angle_theta": 0.05743349567055702,
+   "angle_psi": 1.1251814007759093,
+   "bbox": [
+    {
+     "top": 592,
+     "left": 1421,
+     "height": 79,
+     "width": 144,
+     "class": 0
+    }
+   ]
+  },
+  {
+   "image_name": "frame_20190829091111_x_0002179.jpg",
+   "image_width:": 1920.0,
+   "image_height": 1080.0,
+   "platform": "Parrot Bebop 2",
+   "time": {
+    "year": 2019,
+    "month": 8,
+    "day": 29,
+    "hour": 9,
+    "min": 11,
+    "sec": 11,
+    "ms": 435600.0
+   },
+   "longtitude": 10.187927557054799,
+   "latitude": 56.20623858931374,
+   "altitude": 15657.2,
+   "linear_x": 0.011747923120856285,
+   "linear_y": 0.019837666116654874,
+   "linear_z": -0.00042023584246635436,
+   "angle_phi": 0.03557509579695761,
+   "angle_theta": 0.05879705063998699,
+   "angle_psi": 1.1235022068023681,
+   "bbox": [
+    {
+     "top": 580,
+     "left": 1423,
+     "height": 112,
+     "width": 158,
+     "class": 0
+    }
+   ]
+  },
+  {
+   "image_name": "frame_20190829091111_x_0002180.jpg",
+   "image_width:": 1920.0,
+   "image_height": 1080.0,
+   "platform": "Parrot Bebop 2",
+   "time": {
+    "year": 2019,
+    "month": 8,
+    "day": 29,
+    "hour": 9,
+    "min": 11,
+    "sec": 11,
+    "ms": 435800.0
+   },
+   "longtitude": 10.187927838126665,
+   "latitude": 56.20623907669746,
+   "altitude": 15654.9,
+   "linear_x": -0.02851864118129015,
+   "linear_y": 0.02445127759128809,
+   "linear_z": -0.07195869311690331,
+   "angle_phi": 0.006585448002442718,
+   "angle_theta": 0.05837622731924057,
+   "angle_psi": 1.1237752079963683,
+   "bbox": [
+    {
+     "top": 591,
+     "left": 1417,
+     "height": 75,
+     "width": 152,
+     "class": 0
+    },
+    {
+     "top": 0,
+     "left": 672,
+     "height": 41,
+     "width": 420,
+     "class": 1
+    }
+   ]
+  },
+  {
+   "image_name": "frame_20190829091111_x_0002181.jpg",
+   "image_width:": 1920.0,
+   "image_height": 1080.0,
+   "platform": "Parrot Bebop 2",
+   "time": {
+    "year": 2019,
+    "month": 8,
+    "day": 29,
+    "hour": 9,
+    "min": 11,
+    "sec": 11,
+    "ms": 436000.0
+   },
+   "longtitude": 10.187927830841941,
+   "latitude": 56.206239080551406,
+   "altitude": 15694.0,
+   "linear_x": -0.020480890572071076,
+   "linear_y": -0.021537738293409346,
+   "linear_z": -0.043451888114213945,
+   "angle_phi": 0.01086437702178955,
+   "angle_theta": 0.058004725351929666,
+   "angle_psi": 1.1224615216255187,
+   "bbox": [
+    {
+     "top": 567,
+     "left": 1428,
+     "height": 127,
+     "width": 163,
+     "class": 0
+    }
+   ]
+  },
+  {
+   "image_name": "frame_20190829091111_x_0002182.jpg",
+   "image_width:": 1920.0,
+   "image_height": 1080.0,
+   "platform": "Parrot Bebop 2",
+   "time": {
+    "year": 2019,
+    "month": 8,
+    "day": 29,
+    "hour": 9,
+    "min": 11,
+    "sec": 11,
+    "ms": 436200.0
+   },
+   "longtitude": 10.18792776527944,
+   "latitude": 56.20623911523685,
+   "altitude": 15627.818181818182,
+   "linear_x": 0.0041403936391527,
+   "linear_y": 0.010204311121593822,
+   "linear_z": 0.5657602602785284,
+   "angle_phi": 0.014058867130767216,
+   "angle_theta": 0.058589747683568436,
+   "angle_psi": 1.1197957667437466,
+   "bbox": [
+    {
+     "top": 586,
+     "left": 1436,
+     "height": 76,
+     "width": 131,
+     "class": 0
+    },
+    {
+     "top": 0,
+     "left": 711,
+     "height": 59,
+     "width": 396,
+     "class": 1
+    }
+   ]
+  },
+  {
+   "image_name": "frame_20190829091111_x_0002183.jpg",
+   "image_width:": 1920.0,
+   "image_height": 1080.0,
+   "platform": "Parrot Bebop 2",
+   "time": {
+    "year": 2019,
+    "month": 8,
+    "day": 29,
+    "hour": 9,
+    "min": 11,
+    "sec": 11,
+    "ms": 436400.0
+   },
+   "longtitude": 10.18792776527944,
+   "latitude": 56.20623911523685,
+   "altitude": 15416.0,
+   "linear_x": 0.03392501920461655,
+   "linear_y": -0.08112621307373047,
+   "linear_z": 1.5194510221481323,
+   "angle_phi": 0.03882240504026413,
+   "angle_theta": 0.046883270144462585,
+   "angle_psi": 1.1182576417922974,
+   "bbox": [
+    {
+     "top": 532,
+     "left": 1440,
+     "height": 157,
+     "width": 166,
+     "class": 0
+    }
+   ]
+  },
+  {
+   "image_name": "frame_20190829091111_x_0002184.jpg",
+   "image_width:": 1920.0,
+   "image_height": 1080.0,
+   "platform": "Parrot Bebop 2",
+   "time": {
+    "year": 2019,
+    "month": 8,
+    "day": 29,
+    "hour": 9,
+    "min": 11,
+    "sec": 11,
+    "ms": 436600.0
+   },
+   "longtitude": 10.18792776527944,
+   "latitude": 56.20623911523685,
+   "altitude": 15147.0,
+   "linear_x": -0.029714174568653107,
+   "linear_y": -0.004494130611419678,
+   "linear_z": 1.8136613368988037,
+   "angle_phi": 0.043911609798669815,
+   "angle_theta": 0.050579216331243515,
+   "angle_psi": 1.1194812059402466,
+   "bbox": [
+    {
+     "top": 535,
+     "left": 1463,
+     "height": 162,
+     "width": 155,
+     "class": 0
+    }
+   ]
+  },
+  {
+   "image_name": "frame_20190829091111_x_0002185.jpg",
+   "image_width:": 1920.0,
+   "image_height": 1080.0,
+   "platform": "Parrot Bebop 2",
+   "time": {
+    "year": 2019,
+    "month": 8,
+    "day": 29,
+    "hour": 9,
+    "min": 11,
+    "sec": 11,
+    "ms": 436800.0
+   },
+   "longtitude": 10.187927387011252,
+   "latitude": 56.20623901918852,
+   "altitude": 14926.0,
+   "linear_x": -0.12281164526939392,
+   "linear_y": 0.08247986435890198,
+   "linear_z": 1.7982869148254395,
+   "angle_phi": -0.013160919770598412,
+   "angle_theta": 0.021330421790480614,
+   "angle_psi": 1.1108403205871582,
+   "bbox": [
+    {
+     "top": 540,
+     "left": 1479,
+     "height": 138,
+     "width": 171,
+     "class": 0
+    }
+   ]
+  },
+  {
+   "image_name": "frame_20190829091111_x_0002186.jpg",
+   "image_width:": 1920.0,
+   "image_height": 1080.0,
+   "platform": "Parrot Bebop 2",
+   "time": {
+    "year": 2019,
+    "month": 8,
+    "day": 29,
+    "hour": 9,
+    "min": 11,
+    "sec": 11,
+    "ms": 437000.0
+   },
+   "longtitude": 10.187927387011252,
+   "latitude": 56.20623901918852,
+   "altitude": 14773.0,
+   "linear_x": -0.11525597423315048,
+   "linear_y": 0.1254768818616867,
+   "linear_z": 0.9479923248291016,
+   "angle_phi": -0.029010029509663582,
+   "angle_theta": 0.0661315843462944,
+   "angle_psi": 1.1138653755187988,
+   "bbox": [
+    {
+     "top": 575,
+     "left": 1486,
+     "height": 109,
+     "width": 146,
+     "class": 0
+    }
+   ]
+  },
+  {
+   "image_name": "frame_20190829091111_x_0002187.jpg",
+   "image_width:": 1920.0,
+   "image_height": 1080.0,
+   "platform": "Parrot Bebop 2",
+   "time": {
+    "year": 2019,
+    "month": 8,
+    "day": 29,
+    "hour": 9,
+    "min": 11,
+    "sec": 11,
+    "ms": 437200.0
+   },
+   "longtitude": 10.18792854812208,
+   "latitude": 56.206238706189104,
+   "altitude": 14669.0,
+   "linear_x": -0.0418255515396595,
+   "linear_y": 0.13709674775600433,
+   "linear_z": 0.13644790649414062,
+   "angle_phi": -0.04649095609784126,
+   "angle_theta": 0.06939136236906052,
+   "angle_psi": 1.1185815334320068,
+   "bbox": [
+    {
+     "top": 476,
+     "left": 1460,
+     "height": 269,
+     "width": 215,
+     "class": 0
+    }
+   ]
+  },
+  {
+   "image_name": "frame_20190829091111_x_0002188.jpg",
+   "image_width:": 1920.0,
+   "image_height": 1080.0,
+   "platform": "Parrot Bebop 2",
+   "time": {
+    "year": 2019,
+    "month": 8,
+    "day": 29,
+    "hour": 9,
+    "min": 11,
+    "sec": 11,
+    "ms": 437400.0
+   },
+   "longtitude": 10.18792854812208,
+   "latitude": 56.206238706189104,
+   "altitude": 14500.0,
+   "linear_x": 0.001989124808460474,
+   "linear_y": 0.06909585744142532,
+   "linear_z": 0.2169967144727707,
+   "angle_phi": -0.03300757333636284,
+   "angle_theta": 0.08398357033729553,
+   "angle_psi": 1.1200437545776367,
+   "bbox": [
+    {
+     "top": 573,
+     "left": 1494,
+     "height": 90,
+     "width": 149,
+     "class": 0
+    }
+   ]
+  },
+  {
+   "image_name": "frame_20190829091111_x_0002189.jpg",
+   "image_width:": 1920.0,
+   "image_height": 1080.0,
+   "platform": "Parrot Bebop 2",
+   "time": {
+    "year": 2019,
+    "month": 8,
+    "day": 29,
+    "hour": 9,
+    "min": 11,
+    "sec": 11,
+    "ms": 437600.0
+   },
+   "longtitude": 10.18792854812208,
+   "latitude": 56.206238706189104,
+   "altitude": 14501.818181818182,
+   "linear_x": 0.05380126956680959,
+   "linear_y": -0.014921752566641027,
+   "linear_z": 0.17636134272271936,
+   "angle_phi": -0.026736062358726154,
+   "angle_theta": 0.09275270727547733,
+   "angle_psi": 1.1172434199940076,
+   "bbox": [
+    {
+     "top": 566,
+     "left": 1493,
+     "height": 102,
+     "width": 149,
+     "class": 0
+    }
+   ]
+  },
+  {
+   "image_name": "frame_20190829091111_x_0002190.jpg",
+   "image_width:": 1920.0,
+   "image_height": 1080.0,
+   "platform": "Parrot Bebop 2",
+   "time": {
+    "year": 2019,
+    "month": 8,
+    "day": 29,
+    "hour": 9,
+    "min": 11,
+    "sec": 11,
+    "ms": 437800.0
+   },
+   "longtitude": 10.187928834432839,
+   "latitude": 56.20623894428591,
+   "altitude": 14352.6,
+   "linear_x": 0.01650889627635479,
+   "linear_y": -0.0731307603418827,
+   "linear_z": 0.6058178037405014,
+   "angle_phi": -0.010059667192399502,
+   "angle_theta": 0.07717090919613838,
+   "angle_psi": 1.117708933353424,
+   "bbox": [
+    {
+     "top": 550,
+     "left": 1495,
+     "height": 131,
+     "width": 179,
+     "class": 0
+    }
+   ]
+  }
+ ]
+}

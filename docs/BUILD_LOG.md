@@ -364,3 +364,143 @@ All Phase 0 changes were made by Claude Code: the git setup, the safety checks, 
 deletions, the move and its import updates, the `georef.py` / `test_georef.py` /
 `conftest.py` edits, the interim README and this entry. The user installed the GitHub
 CLI, signed in, and chose the repository name and visibility.
+
+**Commit:** `5a49d73`, "phase 0: remove simulation, move camera to cloud, explicit
+reference point in georef", pushed to `origin/main`.
+
+## V2 Phase 1: AU-AIR source, class mapping, Stage A edge, fixtures (10 December 2026)
+
+### What was built
+
+* **`src/edge/auair_source.py`** reads AU-AIR straight from the two zips (never
+  unzipped) and yields one `AuairFrame` per frame, in time order. Each frame has:
+  * real time, computed as session start + `ms`
+  * telemetry: GPS, altitude in metres, heading in degrees, drone body roll and
+    pitch, horizontal and vertical speed, and hovering/flying
+  * the labelled boxes, or `None` when annotations are hidden (Stage B)
+
+  JPEGs are decoded only when needed, at about 14 ms per frame.
+* **`src/edge/class_mapping.py`** maps AU-AIR and COCO labels to our six types. A
+  trailer box overlapping a truck box (IoU > 0.3) is dropped, so one vehicle isn't
+  logged twice.
+* **`src/edge/detector.py`** (rewritten):
+  * `GroundTruthDetector` (Stage A) returns the labelled boxes with confidence 1.0.
+  * `YoloDetector` (skeleton for Phase 4) uses the same mapping and reads only the
+    image. The old simulated-detector and text-mode code was removed.
+* **`src/edge/colour.py`:**
+  * New `colour_for_box`: crop the box, use the upper half for people and the
+    central part for vehicles, mark boxes under 20 px "unknown", and scale boxes
+    to smaller images.
+  * New `road_reference`, built from road-like pixels only.
+  * The per-pixel colour loop is vectorised: same rules, much faster.
+* **`src/edge/edge_runner.py`** (rewritten for AU-AIR frames):
+  * Sends telemetry for every frame and one upload row per detection, with colour
+    read from the real image.
+  * `frame_step` is configurable.
+  * The offline backup alarm is now an optional hook (see "Open questions").
+* **`src/models.py`:** `Telemetry` gained the optional fields `body_roll_deg`,
+  `body_pitch_deg`, `speed_mps` and `vertical_speed_mps`.
+* **`config/settings.yaml`:**
+  * camera set to 1920×1080
+  * new `auair:` section (zip paths, primary/secondary session, placeholder pitch 60°)
+  * new `edge:` section (frame step, colour rules)
+* **`requirements-local.txt`** (renamed from `requirements-video.txt`): adds
+  `opencv-python-headless`, installed in the local `.venv` only. Torch and
+  ultralytics are added in Phase 4. `requirements.txt` is unchanged and stays light.
+* **Fixture:** `tests/fixtures/auair_mini/` is 100 consecutive real frames from the
+  primary session (09:18:09–09:18:28, 14–19 m, 92 person and 120 car boxes, some
+  vans). It has the original annotation items and 640 px JPEGs, 2.05 MB in total,
+  with a README giving the credit and licence (CC BY-NC-SA, shared alike). It is
+  built by `scripts/make_auair_fixture.py`.
+
+### Dataset facts checked (on the real files)
+
+* **Frames:** 32,823 annotation items, every one with a matching image. The
+  per-session counts match V2's table exactly.
+* **Time:** `hour/min/sec` is constant within each session, and frames are
+  200 ms apart (5 fps). Frame time = start + `ms` holds, and time strictly
+  increases within each session.
+* **Velocity and heading:** `linear_x / linear_y` are north / east. Their direction
+  matches the GPS track within a median of 3.6° (primary) and 1.9° (secondary),
+  and their speed matches GPS (≈2.1 vs 1.9 m/s). So the Bebop reports in a
+  north-east-down frame, and yaw `angle_psi` is taken as compass heading
+  (0 = north, clockwise). Phase 2's calibration double-checks the heading.
+* **Repeated frame numbers** (see deviation V1-1).
+
+### Stage A edge on the real sessions (full runs, ground-truth boxes)
+
+| Session | Frames | Detections (rows) | Types | Colour "unknown" | Speed | Peak RAM |
+|---|---|---|---|---|---|---|
+| 20190829091111 (primary) | 2,592 | 6,300 | car 4,034 · person 2,085 · van 141 · bike 23 · truck 17 | 45% | 38 frames/s | 168 MB |
+| 20190905142119 (secondary) | 2,962 | 17,528 | car 14,055 · truck 1,321 · van 1,306 · person 480 · bike 335 · bus 31 | 56% | 34 frames/s | 168 MB |
+
+Speed includes decoding every 1920×1080 JPEG from the zip. That's 7–8× faster than
+the 5 fps the drone records.
+
+**Colour, as found on real footage.** Two problems showed up and were fixed. The
+evidence came from contact sheets of real crops, checked by eye:
+1. **Vehicle boxes include road and shadow at their edges,** which pulled the
+   vote towards "grey" and kept confidence low. On the primary session only 6% of
+   vehicle crops reached the 0.6 confidence threshold, and white cars were mostly
+   called "grey". Using only the central 60% of the box (`vehicle_inner_frac`)
+   raised this to 33%, and white cars read "white".
+2. **The white-balance reference was sometimes grass.** In the secondary session
+   the camera looks across a roundabout, so the bottom band is grass and bushes.
+   The "road" reference was green, and correcting for it turned grey, silver and
+   black cars "blue": 6,588 blue detections, only about 1 in 9 really blue in a
+   spot check. The reference now uses only near-grey, road-like pixels in that
+   band. With too few of them (9% of frames in the secondary session, 0% in the
+   primary), colour is read without white balance. Blue fell to 802, grey rose to
+   5,238, and a random spot check looks plausible.
+
+**Remaining weakness:** 45–56% of detections are still "unknown". That's
+deliberate: "unknown" rather than a guess. People are mostly read: 1,938 of 2,085
+are dark or light in the primary session. Black cars tend to read "grey". Phase 5
+measures colour stability properly.
+
+**Primary-session numbers before and after the fixes:**
+
+| | Unknown | Main colours |
+|---|---|---|
+| Before both fixes | 65% | grey 229, white 42 |
+| After both fixes | 45% | white 1,220, grey 222 |
+
+### Tests
+
+* **New:** `test_auair_source.py` (12), `test_class_mapping.py` (25) and
+  `test_edge_stage_a.py` (5). `test_colour.py` grew from 4 to 11, adding:
+  * vectorised rules match the readable per-pixel rules
+  * box crop on a frame, and scaling to a smaller image
+  * tiny box → unknown
+  * person uses the upper half
+  * grass-bottom frame → no tint
+  * red car in the road band ignored
+* **Result:** 62 passed (with `test_camera` 5 and `test_georef` 4). No test reads
+  the 2.3 GB zip; all use the 2 MB fixture.
+* **Still waiting:** `test_formatting` (Phase 2, unchanged since Phase 0). Plain
+  `pytest` stops at it.
+
+### Deviations
+
+| # | V2 says | Done | Why |
+|---|---|---|---|
+| V1-1 | §3: "Some sessions repeat frame indices. Drop duplicates." | Frames are identified by file name and ordered by time. Only exact duplicates (same name, or same time twice) are dropped; the real data has none. | The repeated indices are **not duplicates**. Four sessions (…091750, …103112, …112522, …150731) have a second segment named `_xx_` (5,972 frames) whose counter restarted about 1,067 s into the flight. Same number, but a different frame: different time, position, altitude and boxes. Dropping by index would discard 5,972 real frames. The primary and secondary sessions have no `_xx_` frames, so they are unaffected. |
+| V1-2 | §4.1: `iter_frames(session, start_index, end_index, …)` | `start_index` / `end_index` are positions in time order (`seq`), not file-name numbers | File-name numbers repeat (V1-1). `AuairFrame` also carries `segment` and `seq`. |
+| V1-3 | §4.2: colour from the box crop with a road reference = "median of the frame's lower band" | Vehicles: the central 60% of the box. Reference: median of **road-like (near-grey) pixels** in the lower band, or no white balance if there are too few | Both fixes come from real-footage evidence (see Colour above). Both are settings in `settings.yaml`. |
+| V1-4 | §3 table: secondary session = "humans + bicycles" | Unchanged choice of session | Its labels are mostly vehicles: 14,055 cars, 480 people and 335 bikes. Worth knowing before Phase 3; see Open questions. |
+| V1-5 | §4.2: `requirements-local.txt` holds torch + ultralytics | Created now (renamed from `requirements-video.txt`) with OpenCV only | OpenCV is needed now to read the images. Torch and ultralytics come in Phase 4. |
+
+### Open questions for the user
+
+* **Edge backup rule.** The old offline alarm ("anything in the restricted zone at
+  night") needs zones, which V2 removes, and V2 doesn't define a replacement.
+  `src/edge/backup_rule.py` still imports the deleted zones. Proposal for Phase 2:
+  the edge raises an offline alarm when a person is within `protected_radius_m` of
+  the flight start point, using the same camera maths as the cloud.
+* **Secondary session.** It is vehicle-heavy, not person/bicycle-heavy (V1-4).
+  Keep it, or choose another?
+
+### AI usage
+
+All Phase 1 code, tests, the fixture script and this entry were written by Claude
+Code. The colour fixes (V1-3) came from Claude Code inspecting real crops.

@@ -46,15 +46,25 @@ class Detection(BaseModel):
 
 
 class Telemetry(BaseModel):
-    """Drone state at one moment, as reported by the flight controller."""
+    """Drone state at one moment, as reported by the flight controller.
+
+    heading_deg is the compass heading (0 = north, clockwise). pitch_deg is the
+    CAMERA pitch below the horizon (AU-AIR does not record it, so it comes from
+    a per-session setting). body_roll_deg / body_pitch_deg are the tilt of the
+    drone body itself, which is a different thing.
+    """
     time: datetime
     lat: float
     lon: float
     altitude_m: float
     heading_deg: float
     pitch_deg: float
-    location_label: Optional[str] = None   # zone under the camera centre
+    location_label: Optional[str] = None
     state: Literal["hovering", "flying", "docked"] = "hovering"
+    body_roll_deg: Optional[float] = None
+    body_pitch_deg: Optional[float] = None
+    speed_mps: Optional[float] = None            # horizontal speed over ground
+    vertical_speed_mps: Optional[float] = None   # positive = climbing
 
 
 class UploadRow(BaseModel):

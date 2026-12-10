@@ -1,60 +1,83 @@
-"""Edge detector: turns one frame into a list of detections.
+"""Edge detectors: turn one AU-AIR frame into a list of detections.
 
-Three modes:
-  * structured (default): the simulated frame already carries detector output
-    (what YOLO-nano would produce), so we just validate it.
-  * text-only: a typed frame like "Frame 1: blue truck at gate" is parsed.
-  * real video (optional): YoloDetector, used only by scripts/yolo_offline.py.
-    It is imported lazily so the deployed app never needs heavy ML packages.
+Two interchangeable detectors, so the rest of the pipeline is identical in
+both testing stages (BUILD_SPEC_V2 1.2):
+
+  * GroundTruthDetector (Stage A): returns AU-AIR's hand-labelled boxes, as
+    if the detector were perfect. This tests everything AFTER detection
+    without detector mistakes mixed in.
+  * YoloDetector (Stage B): runs a pre-trained YOLO nano model on the raw
+    image. It never looks at the annotations. Finished in Phase 4; heavy
+    packages are imported only when it is actually created, so the dashboard
+    never needs them.
+
+Both return Detection objects with our object types (see class_mapping.py)
+and boxes in the frame's ORIGINAL pixel size. Colour is filled in later by
+the edge runner, from the image, the same way for both stages.
 """
 from __future__ import annotations
 
-from src.config import get_settings
-from src.edge import text_parser
+from typing import Optional
+
+import numpy as np
+
+from src.edge.auair_source import AuairFrame
+from src.edge.class_mapping import drop_trailers_on_trucks, map_auair, map_coco
 from src.models import Box, Detection
 
 
-def detect(frame: dict, min_confidence: float | None = None) -> list[Detection]:
-    if min_confidence is None:
-        min_confidence = float(get_settings()["detector"]["min_confidence"])
-    if "detections" in frame:
-        dets = []
-        for d in frame["detections"]:
-            box = Box(**d["box"]) if d.get("box") else None
-            det = Detection(type=d["type"], colour=d.get("colour", "unknown"),
-                            confidence=float(d.get("confidence", 1.0)),
-                            colour_confidence=float(d.get("colour_confidence", 1.0)),
-                            box=box, landmark_position=d.get("landmark_position"))
-            if det.confidence >= min_confidence:
-                dets.append(det)
-        return dets
-    return text_parser.parse(frame.get("text", ""))
+class GroundTruthDetector:
+    """Stage A: the dataset's own labelled boxes, confidence 1.0."""
+
+    name = "ground_truth"
+    needs_image = False
+
+    def detect(self, frame: AuairFrame, image: Optional[np.ndarray] = None) -> list[Detection]:
+        if frame.gt_boxes is None:
+            raise ValueError("GroundTruthDetector needs frames read with with_annotations=True")
+        items = []
+        for gt in frame.gt_boxes:
+            obj_type = map_auair(gt.category)
+            if obj_type is None:
+                continue
+            items.append((gt.category, Detection(type=obj_type, confidence=1.0, box=gt.box)))
+        return drop_trailers_on_trucks(items)
 
 
 class YoloDetector:
-    """Adapter for a real YOLO model (optional, local only).
+    """Stage B: pre-trained YOLO nano on the raw frame (finished in Phase 4).
 
-    Requires `pip install -r requirements-video.txt`. Maps COCO class names to
-    our object types and returns Detection objects with pixel boxes.
+    Needs the packages in requirements-local.txt. Reads ONLY the image, never
+    the annotations.
     """
-    COCO_TO_TYPE = {"car": "car", "truck": "truck", "bus": "bus", "motorcycle": "bike",
-                    "bicycle": "bike", "person": "person"}
 
-    def __init__(self, weights: str = "yolov8n.pt", min_confidence: float = 0.35):
+    name = "yolo"
+    needs_image = True
+
+    def __init__(self, weights: str, min_confidence: float = 0.30, nms_iou: float = 0.5,
+                 device: str | None = None):
         from ultralytics import YOLO          # heavy import, only when actually used
         self.model = YOLO(weights)
         self.min_confidence = min_confidence
+        self.nms_iou = nms_iou
+        self.device = device
 
-    def detect_image(self, image_bgr) -> list[tuple[Detection, tuple[int, int, int, int]]]:
-        result = self.model(image_bgr, verbose=False)[0]
-        out = []
-        for box in result.boxes:
-            name = result.names[int(box.cls)]
-            conf = float(box.conf)
-            if name not in self.COCO_TO_TYPE or conf < self.min_confidence:
+    def detect(self, frame: AuairFrame, image: Optional[np.ndarray] = None) -> list[Detection]:
+        if image is None:
+            raise ValueError("YoloDetector needs the frame image")
+        # Boxes are reported in the ORIGINAL frame size, even if the image is smaller.
+        sx = frame.image_width / image.shape[1]
+        sy = frame.image_height / image.shape[0]
+        result = self.model(image, conf=self.min_confidence, iou=self.nms_iou,
+                            device=self.device, verbose=False)[0]
+        items = []
+        for b in result.boxes:
+            label = result.names[int(b.cls)]
+            obj_type = map_coco(label)
+            if obj_type is None:
                 continue
-            x1, y1, x2, y2 = (int(v) for v in box.xyxy[0].tolist())
-            det = Detection(type=self.COCO_TO_TYPE[name], confidence=conf,
-                            box=Box(x=x1, y=y1, w=x2 - x1, h=y2 - y1))
-            out.append((det, (x1, y1, x2, y2)))
-        return out
+            x1, y1, x2, y2 = (float(v) for v in b.xyxy[0].tolist())
+            items.append((label, Detection(type=obj_type, confidence=float(b.conf),
+                                           box=Box(x=x1 * sx, y=y1 * sy,
+                                                   w=(x2 - x1) * sx, h=(y2 - y1) * sy))))
+        return drop_trailers_on_trucks(items)

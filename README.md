@@ -31,8 +31,8 @@ Surveillance", ICRA 2020. Licence: Creative Commons Attribution-NonCommercial-Sh
 | Phase | What | State |
 |---|---|---|
 | 0 | Git/GitHub setup, snapshot, remove the simulation | done |
-| 1 | Read AU-AIR frames and telemetry; ground-truth "detector"; colour | next |
-| 2 | Camera-pitch calibration; movement relative to the flight start point; new events and alerts | |
+| 1 | Read AU-AIR frames and telemetry; ground-truth "detector"; colour | done |
+| 2 | Camera-pitch calibration; movement relative to the flight start point; new events and alerts | next |
 | 3 | Stage A: full run using the dataset's labelled boxes | |
 | 4 | Stage B: the same pipeline with YOLO-nano on the raw frames (on the laptop GPU) | |
 | 5 | Compare Stage B with Stage A | |
@@ -51,13 +51,18 @@ python -m venv .venv
 .venv\Scripts\Activate.ps1
 ```
 ```powershell
-pip install -r requirements.txt
+pip install -r requirements-local.txt
 ```
 
-Then run the tests that still apply (camera maths, GPS conversion, colour):
+(`requirements-local.txt` is for your laptop: it adds OpenCV to read the AU-AIR
+images. The online dashboard only needs the lighter `requirements.txt`.)
+
+Then run the tests that apply so far: reading AU-AIR, class mapping, the Stage A edge,
+colour, camera maths and GPS conversion. They use a 2 MB sample of 100 real frames in
+`tests/fixtures/auair_mini/`, never the 2.3 GB dataset:
 
 ```powershell
-pytest tests/test_camera.py tests/test_georef.py tests/test_colour.py
+pytest tests/test_auair_source.py tests/test_class_mapping.py tests/test_edge_stage_a.py tests/test_colour.py tests/test_camera.py tests/test_georef.py
 ```
 
 (Plain `pytest` currently stops at `tests/test_formatting.py`: the log-line formatter still

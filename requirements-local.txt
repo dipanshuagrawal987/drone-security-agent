@@ -1,0 +1,9 @@
+# LOCAL ONLY (your laptop). Never needed by the deployed dashboard, which only
+# reads precomputed results. These read the AU-AIR images and (from Phase 4)
+# run YOLO on the GPU.
+#
+#   pip install -r requirements-local.txt
+#
+-r requirements.txt
+opencv-python-headless>=4.8,<5   # decode AU-AIR JPEGs straight from the zip, crop boxes for colour
+# Phase 4 (Stage B) adds the CUDA build of torch and ultralytics here.

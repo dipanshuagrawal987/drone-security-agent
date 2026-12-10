@@ -1,118 +1,138 @@
-"""Runs the edge module over a whole scenario.
+"""Runs the edge module over AU-AIR frames.
 
-For every frame it:
-  1. reads the telemetry and turns it into a TelemetryRow
-  2. runs the detector (structured or typed text)
-  3. turns each detection into an UploadRow (colour finalised: low
-     confidence -> "unknown")
-  4. checks the offline backup rule (restricted zone at night)
+For every processed frame it:
+  1. turns the frame's telemetry into a TelemetryRow (sent even when nothing is seen)
+  2. runs the detector: ground-truth boxes (Stage A) or YOLO (Stage B)
+  3. reads each box's colour from the real image (same method in both stages;
+     "unknown" when unsure)
+  4. optionally checks an offline backup rule (decided in Phase 2)
   5. hands everything to the uploader, which sends it now or queues it
 
-The edge does NO reasoning: no IDs, no zones in the upload, no events.
-It yields upload batches, one per simulated second (or one big batch when
-the link comes back after an outage).
+The edge does NO reasoning: no object IDs, no ground positions in the upload,
+no events. It only reports what it sensed, exactly like BUILD_SPEC 7.4.
 """
 from __future__ import annotations
 
-import json
-from dataclasses import dataclass
+import time
+from collections import Counter
+from dataclasses import dataclass, field
 from datetime import datetime
-from pathlib import Path
-from typing import Iterable, Iterator
+from typing import Iterable, Iterator, Optional, Protocol
 
+import numpy as np
 import psutil
 
-from src.cloud.georef import local_to_gps
-from src.config import DATA_DIR, get_settings
-from src.edge.backup_rule import BackupRule
-from src.edge.colour import finalise_colour
-from src.edge.detector import detect
+from src.config import get_settings
+from src.edge.auair_source import AuairDataset, AuairFrame
+from src.edge.colour import colour_for_box, road_reference
 from src.edge.uploader import Uploader
-from src.models import Batch, TelemetryRow, UploadRow
+from src.models import Batch, Detection, EdgeAlarm, TelemetryRow, UploadRow
+
+
+class Detector(Protocol):
+    name: str
+    needs_image: bool
+
+    def detect(self, frame: AuairFrame, image: Optional[np.ndarray] = None) -> list[Detection]: ...
 
 
 @dataclass
 class EdgeStats:
+    frames_seen: int = 0
     frames_processed: int = 0
-    heartbeats: int = 0
+    images_read: int = 0
     detections: int = 0
     rows_sent: int = 0
     rows_queued: int = 0
     max_queue_len: int = 0
     max_upload_delay_s: float = 0.0
     alarms: int = 0
+    colour_unknown: int = 0
+    no_white_balance: int = 0          # frames with no road-like reference (colour read as-is)
+    by_type: Counter = field(default_factory=Counter)
+    by_colour: Counter = field(default_factory=Counter)
+    seconds: float = 0.0
     peak_rss_mb: float = 0.0
 
-
-def _iter_frames(source: str | Path | Iterable[dict]) -> Iterator[dict]:
-    if isinstance(source, (str, Path)):
-        with open(source, "r", encoding="utf-8") as fh:
-            for line in fh:
-                if line.strip():
-                    yield json.loads(line)
-    else:
-        yield from source
+    @property
+    def frames_per_s(self) -> float:
+        return self.frames_processed / self.seconds if self.seconds else 0.0
 
 
-def _telemetry_row(frame: dict, settings: dict) -> TelemetryRow:
-    t = datetime.fromisoformat(frame["time"])
-    if "telemetry" in frame:
-        tel = frame["telemetry"]
-        return TelemetryRow(time=t, frame_no=frame.get("frame_no"), lat=tel["lat"], lon=tel["lon"],
-                            altitude_m=tel["altitude_m"], heading_deg=tel["heading_deg"],
-                            pitch_deg=tel["pitch_deg"], state=tel["state"],
-                            location_label=tel.get("location_label"))
-    # Typed text frame: no real pose. Put the drone over the stated location.
-    info = frame.get("telemetry_text") or {}
-    pos = info.get("position") or (0.0, 0.0)
-    lat, lon = local_to_gps(*pos)
-    zone = info.get("location_zone")
-    return TelemetryRow(time=t, frame_no=frame.get("frame_no"), lat=lat, lon=lon,
-                        altitude_m=float(settings["drone"]["altitude_m"]), heading_deg=0.0,
-                        pitch_deg=float(settings["drone"]["pitch_deg"]), state="hovering",
-                        location_label=zone, covered_zones_hint=[zone] if zone else [])
+def telemetry_row(frame: AuairFrame) -> TelemetryRow:
+    t = frame.telemetry
+    return TelemetryRow(time=frame.time, frame_no=frame.seq, lat=t.lat, lon=t.lon,
+                        altitude_m=t.altitude_m, heading_deg=t.heading_deg, pitch_deg=t.pitch_deg,
+                        state=t.state)
 
 
-def run_edge(source: str | Path | Iterable[dict], settings: dict | None = None,
-             outages: list[tuple[datetime, datetime]] | None = None,
-             alarm_path: Path | None = None, stats: EdgeStats | None = None) -> Iterator[Batch]:
-    """Process frames and yield the upload batches the cloud receives."""
+def run_edge(frames: Iterable[AuairFrame], detector: Detector, dataset: AuairDataset,
+             settings: dict | None = None, outages: list[tuple[datetime, datetime]] | None = None,
+             backup=None, stats: EdgeStats | None = None,
+             frame_step: int | None = None) -> Iterator[Batch]:
+    """Process frames and yield the upload batches the cloud receives.
+
+    dataset is where the images are read from (only when a frame has
+    detections, or when the detector itself needs the image).
+    backup, if given, is an object with .check(row) -> EdgeAlarm | None.
+    frame_step=N processes every Nth frame (default: settings edge.frame_step).
+    """
     s = settings or get_settings()
     stats = stats if stats is not None else EdgeStats()
+    step = max(1, int(frame_step or s["edge"]["frame_step"]))
+    cs = s["edge"]["colour"]
+    band, road_sat, road_share = (float(cs["road_band_frac"]), float(cs["road_max_saturation"]),
+                                  float(cs["road_min_share"]))
     uploader = Uploader(outages or [])
-    backup = BackupRule(s, alarm_path if alarm_path is not None else DATA_DIR / "edge_alarms.jsonl")
-    threshold = float(s["colour"]["confidence_threshold"])
     proc = psutil.Process()
+    t_start = time.perf_counter()
     last_t = None
 
-    for frame in _iter_frames(source):
-        tel = _telemetry_row(frame, s)
-        last_t = tel.time
-        if frame.get("kind") == "heartbeat":
-            stats.heartbeats += 1
-            for batch in uploader.submit(tel.time, [], [tel], []):
-                yield batch
+    for i, frame in enumerate(frames):
+        stats.frames_seen += 1
+        if i % step:
             continue
-
         stats.frames_processed += 1
-        rows, alarms = [], []
-        for i, det in enumerate(detect(frame)):
+        tel = telemetry_row(frame)
+        last_t = tel.time
+
+        image = reference = None
+        if detector.needs_image:
+            image = dataset.read_image(frame.image_name)
+            stats.images_read += 1
+        dets = detector.detect(frame, image)
+        if dets and image is None:
+            image = dataset.read_image(frame.image_name)
+            stats.images_read += 1
+        if image is not None:
+            reference = road_reference(image, band, road_sat, road_share)
+            stats.no_white_balance += reference is None
+
+        rows: list[UploadRow] = []
+        alarms: list[EdgeAlarm] = []
+        for j, det in enumerate(dets):
+            colour, colour_conf = colour_for_box(image, det.box, det.type, frame.image_width,
+                                                 frame.image_height, reference, s)
             stats.detections += 1
+            stats.by_type[det.type] += 1
+            stats.by_colour[colour] += 1
+            stats.colour_unknown += colour == "unknown"
             row = UploadRow(
-                row_id=f"{tel.frame_no}-{i}", time=tel.time, frame_no=tel.frame_no or 0,
-                object_type=det.type, colour=finalise_colour(det.colour, det.colour_confidence, threshold),
-                confidence=det.confidence, drone_lat=tel.lat, drone_lon=tel.lon,
-                altitude_m=tel.altitude_m, heading_deg=tel.heading_deg, pitch_deg=tel.pitch_deg,
-                box=det.box, landmark_position=det.landmark_position)
+                row_id=f"{frame.session}-{frame.seq}-{j}", time=frame.time, frame_no=frame.seq,
+                object_type=det.type, colour=colour, confidence=det.confidence,
+                drone_lat=tel.lat, drone_lon=tel.lon, altitude_m=tel.altitude_m,
+                heading_deg=tel.heading_deg, pitch_deg=tel.pitch_deg, box=det.box)
             rows.append(row)
-            alarm = backup.check(row)
-            if alarm:
-                alarms.append(alarm)
-                stats.alarms += 1
+            if backup is not None:
+                alarm = backup.check(row)
+                if alarm:
+                    alarms.append(alarm)
+                    stats.alarms += 1
+
         for batch in uploader.submit(tel.time, rows, [tel], alarms):
             stats.rows_sent += len(batch.rows)
             yield batch
-        if stats.frames_processed % 2000 == 0:
+        if stats.frames_processed % 500 == 0:
             stats.peak_rss_mb = max(stats.peak_rss_mb, proc.memory_info().rss / 1e6)
 
     if last_t is not None:
@@ -122,4 +142,5 @@ def run_edge(source: str | Path | Iterable[dict], settings: dict | None = None,
     stats.rows_queued = uploader.rows_queued_total
     stats.max_queue_len = uploader.max_queue_len
     stats.max_upload_delay_s = uploader.max_delay_s
+    stats.seconds = time.perf_counter() - t_start
     stats.peak_rss_mb = max(stats.peak_rss_mb, proc.memory_info().rss / 1e6)

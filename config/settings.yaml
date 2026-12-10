@@ -18,11 +18,37 @@ scenario:
     after: "00:55:00"         # leave for the dock after the hover that is running at this time
     until: "01:45:00"         # take off again at this time
 
-camera:
-  width: 1280
-  height: 720
-  hfov_deg: 80
+camera:                       # AU-AIR: Parrot Bebop 2, 1920x1080 frames
+  width: 1920
+  height: 1080
+  hfov_deg: 80                # PLACEHOLDER: tuned in Phase 2 (pitch calibration, BUILD_SPEC_V2 4.3)
   max_range_m: 150            # far footprint corners are clipped to this ground range
+
+# ---------------------------------------------------------------------------
+# AU-AIR real drone dataset (BUILD_SPEC_V2). Real footage of public roads.
+# The zips are read directly (never unzipped) and never committed.
+# ---------------------------------------------------------------------------
+auair:
+  data_zip: data/auair/auair2019data.zip               # 32,823 JPEGs under images/
+  annotations_zip: data/auair/auair2019annotations.zip # annotations.json
+  primary_session: "20190829091111"
+  secondary_session: "20190905142119"
+  # The camera gimbal pitch is NOT recorded in AU-AIR. This is a placeholder
+  # used until Phase 2 calibrates it per session (config/auair_sessions.yaml).
+  default_pitch_deg: 60
+  hovering_max_speed_mps: 0.5  # slower than this (horizontal) counts as hovering
+
+edge:
+  frame_step: 1               # process every Nth frame (1 = all, ~5 fps like a real edge)
+  colour:
+    min_box_px: 20            # boxes smaller than this on the short side -> colour "unknown"
+    road_band_frac: 0.15      # bottom share of the frame used as the road white-balance reference
+    road_max_saturation: 0.25 # only near-grey ("road-like") pixels in that band are used ...
+    road_min_share: 0.05      # ... and if fewer than this share look like road, no white balance
+    person_upper_frac: 0.5    # persons: only the upper part of the box (clothing) is used
+    vehicle_inner_frac: 0.6   # vehicles: only the central part of the box (cuts road/shadow at the edges;
+                              # on the primary session this raised confident colours from 6% to 33%)
+    max_crop_px: 64           # crops are shrunk to at most this size first (speed; colour is unchanged)
 
 drone:
   altitude_m: 40
