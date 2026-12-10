@@ -65,6 +65,7 @@ def precompute_ai(db, redo: bool = False) -> None:
     from src.agent.llm import get_llm
     from src.agent.summary import one_sentence_summary
     llm = get_llm()
+    llm.max_wait_s = 90.0           # a batch job may wait for the free-tier rate limit
     n = run_investigations(db, llm=llm, redo=redo)
     summ = one_sentence_summary(db, llm=llm, refresh=True)
     print(f"  AI:               {n} alert recommendation(s), summary ({summ['mode']}"

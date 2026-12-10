@@ -176,13 +176,22 @@ def investigate(db, alert: Alert, llm: Any = None, force_offline: bool = False) 
     return _fallback(alert, db)
 
 
-def run_investigations(db, llm: Any = None, force_offline: bool = False, redo: bool = False) -> int:
-    """Investigate every high/critical alert that has no recommendation yet. Returns how many."""
+def run_investigations(db, llm: Any = None, force_offline: bool = False, redo: bool = False,
+                       force: bool = False) -> int:
+    """Investigate every high/critical alert that has no recommendation yet. Returns how many.
+
+    redo=True also redoes the ones written in offline mode (e.g. after adding a Gemini key),
+    but keeps those the AI already wrote; force=True redoes all of them."""
     levels = db.settings["investigator"]["severities"]
     n = 0
     for a in db.alerts(severity=levels):
-        if a.recommendation and not redo:
-            continue
+        if a.recommendation and not force:
+            try:
+                ai_done = json.loads(a.recommendation).get("mode") == "AI agent"
+            except (ValueError, AttributeError):
+                ai_done = False
+            if not redo or ai_done:
+                continue
         result = investigate(db, a, llm=llm, force_offline=force_offline)
         db.set_recommendation(a.id, json.dumps(result))
         n += 1

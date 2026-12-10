@@ -61,6 +61,7 @@ class LLM:
         self.max_retries = int(g["max_retries"])
         self.per_minute = int(g["max_calls_per_minute"])
         self.cache_dir = Path(cache_dir or CACHE_DIR)
+        self._key_given = api_key is not None      # "" means: deliberately no key (offline)
         self.api_key = api_key if api_key is not None else _read_api_key()
         self._client = None
         self._calls: list[float] = []
@@ -68,10 +69,18 @@ class LLM:
         self.calls_made = 0
         self.cache_hits = 0
         self.last_error: str | None = None
+        # How long a call may wait for a free slot under the rate limit before giving up.
+        # Short for the live chatbot (nobody should wait); scripts/run_auair.py raises it
+        # for the batch precompute, which makes many calls in a row.
+        self.max_wait_s = 10.0
 
     # -- status ---------------------------------------------------------------------
     @property
     def available(self) -> bool:
+        # A key added later (e.g. in Streamlit Cloud's Secrets while the app is running)
+        # is picked up without a restart: look again whenever there is none yet.
+        if not self.api_key and not self._key_given:
+            self.api_key = _read_api_key()
         return bool(self.api_key)
 
     def _client_or_raise(self):
@@ -104,8 +113,8 @@ class LLM:
              "model": res.model}, default=str), encoding="utf-8")
 
     # -- rate limit -----------------------------------------------------------------
-    def _wait_for_slot(self, max_wait_s: float = 10.0) -> None:
-        deadline = time.time() + max_wait_s
+    def _wait_for_slot(self, max_wait_s: float | None = None) -> None:
+        deadline = time.time() + (self.max_wait_s if max_wait_s is None else max_wait_s)
         while True:
             with self._lock:
                 now = time.time()
@@ -189,6 +198,8 @@ class LLM:
                 except errors.APIError as exc:          # HTTP error from the API
                     last_exc = exc
                     code = getattr(exc, "code", None)
+                    if code == 429 and "per day" in str(exc).lower():
+                        break                           # daily free-tier quota used up: next model
                     if code == 429 or (code and code >= 500):
                         time.sleep(2 ** attempt)        # 1 s, 2 s, 4 s
                         continue

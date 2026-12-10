@@ -1113,3 +1113,23 @@ At the user's request ("deploy on streamlit as well"), the dashboard was deploye
   - Chatbot ("How accurate was YOLO…" answered from `comparison.json`)
   - frame lookup: "Show all truck events" with 3 thumbnails loaded at 320×180
   - no exceptions on any page
+
+## Gemini key added (10 December 2026)
+
+The user created a Gemini API key. They pasted it into the chat for the laptop's `.streamlit/secrets.toml`; Claude Code wrote it there.
+- The file is git-ignored. Before committing, a scan confirmed the key is in no committed file: not the code, not the 36 cached AI answers in `data/ai_cache/`, not the run databases.
+- The key was not entered into any website.
+
+**What changed:**
+- **AI output:** all 8 high/critical alert recommendations and all 4 flight summaries were regenerated with Gemini (`--refresh-ai` for both stages) and committed with the runs. The AI's recommendations were read before committing. They cite the footage gaps before an alert, the person's repeated visits and distances, and use only the fixed action menu.
+- **Free-tier limits found:** 20 requests per day per model (`generate_content_free_tier_requests`).
+  - The original fallback `gemini-flash-latest` does not exist (404).
+  - `gemini-2.5-flash` is retired for new keys (404).
+  - The fallback list is now `gemini-3.8-flash` → 3.7 → 3.6 → 3.5 Flash → 3.5 Flash-Lite.
+  - A "per day" 429 error now skips straight to the next model instead of retrying.
+  - The batch precompute waits up to 90 s for a rate-limit slot (the live chatbot keeps 10 s).
+  - `--refresh-ai` now redoes only the offline answers and keeps those the AI already wrote (`force=True` redoes all).
+- **Dashboard:** the AI client now looks for the key again whenever it has none, so a key added in Streamlit Cloud's Secrets is picked up without restarting the app.
+- **Known limit, added to the README:** the small free daily quota. When it runs out, the chatbot answers in offline mode and says so.
+
+**Tests:** all pass. Tests still never see a key (`conftest.py`).

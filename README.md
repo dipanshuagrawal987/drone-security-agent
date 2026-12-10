@@ -2,7 +2,7 @@
 
 A prototype for the FlytBase assignment, built on **real drone footage**.
 
-**Live dashboard: <https://drone-security-agent-auair.streamlit.app>** (Streamlit Community Cloud; offline mode until a Gemini key is added).
+**Live dashboard: <https://drone-security-agent-auair.streamlit.app>** (Streamlit Community Cloud). The alert recommendations and flight summaries were written by Gemini; the chatbot uses Gemini when the app has a key and daily quota left, and offline mode otherwise.
 
 - An **edge** program on the drone only *senses*: what objects are in each frame (type,
   colour, box), plus the drone's GPS, height and heading.
@@ -380,8 +380,11 @@ These are honest limits of the data and the method. Each is explained with numbe
 - **Replay, not live.** The recorded flight is processed as a whole. Movement uses a
   2-second smoothing window, so on a live drone each event would be known about 1 second
   after its timestamp.
-- **The AI paths were tested with a stand-in model,** not with real Gemini calls, because
-  no key was available during the build. Without a key everything runs in offline mode.
+- **The free Gemini tier is small: 20 requests per day per model.** One chatbot question
+  can take several requests (one per data look-up), so a busy day uses it up. The app then
+  tries the next model (3.8, 3.7, 3.6, 3.5 Flash, then 3.5 Flash-Lite) and, when all are
+  used up, answers in offline mode and says so. Quotas reset daily. Paid billing on the
+  Google account removes this limit.
 
 ---
 

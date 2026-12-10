@@ -128,7 +128,10 @@ gemini:
   # (Checked 2026-12-10: gemini-2.5-flash is deprecated; gemini-3.8-flash is the
   # current stable Flash model.) If the first ID is rejected, the fallbacks are tried.
   model_id: "gemini-3.8-flash"
-  fallback_model_ids: ["gemini-flash-latest", "gemini-3.6-flash"]
+  fallback_model_ids: ["gemini-3.7-flash", "gemini-3.6-flash", "gemini-3.5-flash", "gemini-3.5-flash-lite"]
+  # Checked with the key on 2026-12-10. The free tier allows only 20 requests per DAY per
+  # model; when a model's daily quota is used up (429) or it is overloaded (503), the next
+  # one is tried. gemini-2.5-flash is retired for new keys (404).
   max_calls_per_minute: 8
   temperature: 0.2
   max_retries: 3

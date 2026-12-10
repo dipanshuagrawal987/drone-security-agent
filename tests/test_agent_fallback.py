@@ -119,7 +119,9 @@ def test_investigator_offline_and_ai(fixture_db):
 
 def test_investigations_only_for_serious_alerts(fixture_db):
     assert run_investigations(fixture_db, llm=NoKey()) == 0             # already done when the run was made
-    assert run_investigations(fixture_db, llm=NoKey(), redo=True) == len(fixture_db.alerts(severity=["high", "critical"]))
+    n_serious = len(fixture_db.alerts(severity=["high", "critical"]))
+    assert run_investigations(fixture_db, llm=NoKey(), redo=True) == n_serious      # all offline so far: redone
+    assert run_investigations(fixture_db, llm=NoKey(), force=True) == n_serious
     low = [a for a in fixture_db.alerts() if a.severity not in ("high", "critical")]
     assert all(a.recommendation is None for a in low)
 
