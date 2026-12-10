@@ -331,16 +331,18 @@ uses only the saved results; it never needs the dataset, a GPU or YOLO.
 <https://drone-security-agent-auair.streamlit.app> (repository `main`,
 `src/app/streamlit_app.py`, Python 3.13, no secrets yet). The shorter names
 `drone-security-agent` and `drone-security-analyst` were already taken. The steps below are
-for redoing it, for example under another account. To add the Gemini key later, open the app on
-<https://share.streamlit.io>, choose **Settings → Secrets**, paste
-`GEMINI_API_KEY = "<your key>"` and save.
+for redoing it, for example under another account. The Gemini key was added on 10 December 2026. To change it, open
+<https://share.streamlit.io>, choose the app's **⋮ → Settings → Secrets**, edit the line
+`GEMINI_API_KEY = "<your key>"` and save. Then choose **⋮ → Reboot**, because the running
+app only reads its secrets when it starts.
 
 1. Go to <https://share.streamlit.io> and sign in with GitHub.
 2. Click **Create app**, pick the repository `dipanshuagrawal987/drone-security-agent`,
    branch `main`, main file `src/app/streamlit_app.py`. Under **Advanced settings**,
    choose Python **3.13**, the version everything was tested with.
 3. (Optional, for the AI) in **Advanced settings → Secrets**, paste
-   `GEMINI_API_KEY = "<your key>"`.
+   `GEMINI_API_KEY = "<your key>"`. If you add it later, reboot the app afterwards
+   (**⋮ → Reboot**).
 4. Click **Deploy**. After a few minutes you get a link to share.
 
 ## How updates reach the live app

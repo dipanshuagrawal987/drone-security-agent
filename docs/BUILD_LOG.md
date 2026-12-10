@@ -1133,3 +1133,13 @@ The user created a Gemini API key. They pasted it into the chat for the laptop's
 - **Known limit, added to the README:** the small free daily quota. When it runs out, the chatbot answers in offline mode and says so.
 
 **Tests:** all pass. Tests still never see a key (`conftest.py`).
+
+**Live app in AI mode (10 December 2026).**
+- **Key added:** the user pasted the key into the app's Secrets on Streamlit Cloud. Claude Code put the line on the clipboard and focused the box, then cleared the clipboard afterwards.
+- **Reboot needed:** the saved secret was checked by format and length only. The running app did not pick it up until it was rebooted (**⋮ → Reboot**): Streamlit reads secrets at start-up. The README says so.
+- **Checked after the reboot:**
+  - the Chatbot badge shows "AI agent (Gemini)"
+  - "Which person stood still the longest?" was answered correctly by Gemini, with the inferred and the observed stop kept apart
+  - no errors
+
+  The answer took about 40 s, because today's daily quota on the Flash models is used up and the app falls through to Flash-Lite. It is quicker once the quota resets.
