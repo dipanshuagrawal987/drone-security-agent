@@ -41,7 +41,7 @@ need the 2.3 GB dataset.
 Rebuild with `python scripts/make_auair_fixture.py`.
 
 **Source and licence.** Bozcan & Kayacan, "AU-AIR: A Multi-modal UAV Dataset for
-Low Altitude Traffic Surveillance", ICRA 2020. https://bozcani.github.io/AU-AIR-dataset.html
+Low Altitude Traffic Surveillance", ICRA 2020. https://arxiv.org/abs/2001.11737
 Licensed under Creative Commons Attribution-NonCommercial-ShareAlike
 (http://creativecommons.org/licenses/by-nc-sa/2.0/). These derived copies are
 shared under the same licence, for non-commercial use.

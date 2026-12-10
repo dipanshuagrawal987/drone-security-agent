@@ -41,7 +41,7 @@ CALC_STYLE = "background-color: rgba(70, 130, 220, 0.12); color: #1f4e8c"
 PUBLIC_ROADS_NOTE = ("Real drone footage of public roads (AU-AIR). No property layout is assumed; movement is "
                      "described relative to the flight start point.")
 CREDIT = ("Data: AU-AIR (Bozcan & Kayacan, ICRA 2020), CC BY-NC-SA. "
-          "[Dataset page](https://bozcani.github.io/AU-AIR-dataset.html)")
+          "[Paper](https://arxiv.org/abs/2001.11737)")
 
 st.markdown("""<style>
 .block-container {padding-top: 1.4rem;}

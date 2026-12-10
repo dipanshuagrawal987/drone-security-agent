@@ -32,6 +32,8 @@ ALLOWED_ACTIONS = ["re-check the area around the flight start point with the dro
                    "extend hover over the object", "notify owner", "notify security guard",
                    "review footage for a time window", "no action needed"]
 
+ACTIONS_TEXT = "; ".join(ALLOWED_ACTIONS)
+
 SYSTEM_PROMPT = f"""You are a security analyst investigating ONE alert raised by a drone patrol system.
 The data is real drone footage of public roads: there are no zones or property boundaries, and positions are
 relative to the flight start point (a stand-in for the drone's dock). Passers-by on a public road are normal.
@@ -40,7 +42,7 @@ gaps in the footage before the alert, other alerts around the same time). Use at
 Then reply with ONLY a JSON object, no other text:
 {{"assessment": "one or two sentences", "risk": "low|medium|high",
   "recommended_action": "a concrete instruction", "evidence": ["short bullet with a time", "..."]}}
-The recommended_action must combine only these actions: {"; ".join(ALLOWED_ACTIONS)}.
+The recommended_action must combine only these actions: {ACTIONS_TEXT}.
 Base everything on tool results. Mention times as HH:MM:SS. Say when something was inferred or not observed."""
 
 

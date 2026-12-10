@@ -1,5 +1,9 @@
 # Build log
 
+> **How to read this log (December 2026).** The project was built twice.
+> - **The current version** runs on real drone footage (AU-AIR) and follows `BUILD_SPEC_V2.md`. It is described in the sections **"V2 Phase 0" to "V2 Phase 8"** further down, which were written at the end of each phase. The final summary and the acceptance checklist are in **V2 Phase 8**, at the end.
+> - **The first sections**, "AI tool usage" to "Safety and housekeeping", describe the earlier simulated version (zones, a gate, a night scenario). That version was removed in V2 Phase 0 and is kept in git history at commit `bcc1cd3`. Those sections are history and no longer describe the code.
+
 This file records what was built in each phase, which files were touched, the test
 results, every place where the build differs from `BUILD_SPEC.md` (and why), and which
 parts were written by an AI tool. You can copy from the **AI tool usage** section into the
@@ -996,3 +1000,98 @@ Phase 6 was committed and pushed as `d625a5a`.
 ### AI usage
 
 All Phase 7 code, tests and this entry were written by Claude Code. The dashboard was checked by Claude Code driving it in the built-in browser.
+
+## V2 Phase 8: README and final pass (10 December 2026)
+
+Phase 7 was committed and pushed as `a224b33`.
+
+### What was done
+
+- **README rewritten end to end** for a non-developer:
+  - what the project does, with an up-to-date flow diagram (Mermaid, rendered by GitHub)
+  - the data and its credit
+  - the headline results
+  - every alert rule with its numbers
+  - one-time laptop setup
+  - redoing every step (tests, calibration, Stage A, Stage B, comparison, track plots, dashboard), with times and outputs
+  - the optional Gemini key
+  - putting the dashboard online (the Streamlit Cloud steps of V2 §12.5) and "How updates reach the live app"
+  - the known limits
+  - where things are
+  - the phase and commit history
+
+  The original V1 diagrams in `assets/` are kept and labelled as the earlier design.
+- **README steps followed as written** in PowerShell: activating the environment, `pytest`, `run_auair.py --compare` and `--refresh-ai`, and the dashboard. All worked. Stage A and Stage B were run with the same commands earlier in this session (Phases 3–5).
+  - A fallback was added for machines where PowerShell blocks the activation script.
+- **The dataset links were dead.** `bozcani.github.io/AU-AIR-dataset.html`, `bozcani.github.io/auairdataset` and `github.com/bozcani/auairdataset` all return 404 (checked 10 December 2026).
+  - The credit now points to the paper on arXiv (README, dashboard, fixture README, fixture script).
+  - The README gives the authors' published Google Drive links for the two zips, marked as not re-checked: Drive blocks automated access.
+  - The URL inside AU-AIR's own `annotations.json` is original data and was left unchanged.
+- **Python version for deployment: 3.13** (deviation V2-8-1).
+  - The spec says Python 3.11, but this machine only has Python 3.13, so 3.11 could not be tested.
+  - A scan found no Python-3.12-only syntax. The one borderline f-string, in the investigator, was rewritten anyway.
+  - The README tells the user to choose 3.13 on Streamlit Cloud, the tested version.
+- **Small fixes:** a stale settings comment (the edge alarm cooldown is per object type).
+
+### Acceptance checklist (BUILD_SPEC_V2 §11)
+
+| Item | Result |
+|---|---|
+| No simulated data or simulation code; the deletion list is in BUILD_LOG | **Pass.** `src/sim/`, the scenario data, the text parser, the benchmark, zones and the property map were all removed (V2 Phase 0 list). The last two replaced files went in Phase 7. `git ls-files` shows none of them. |
+| No zones, gates or property layout; movement relative to the flight start point; the public-roads note in the dashboard and README | **Pass.** The only remaining "zone" in code is a history sentence in `backup_rule.py`'s docstring. The note is in the dashboard sidebar and the README. |
+| Stage A and Stage B runs for the primary and secondary sessions | **Pass.** `data/runs/<session>/A_annotated` and `B_yolo` exist for both. |
+| `comparison.md` with precision/recall (overall, per type, per altitude band), downstream agreement, colour stability and position spread, each with a plain-English line | **Pass,** for both sessions. It also reports a centre-in-label rule (deviation V2-5-1). |
+| Two pages, session and stage selector, real timestamps, brief-style logs and alerts, frame lookup with thumbnails, CSV downloads | **Pass.** Checked in the browser (Phase 7) and by `test_dashboard.py`. |
+| The chatbot answers the suggested questions offline with a tool trace; with a Gemini key it uses the AI agent | **Offline: pass** (8 questions, on all four runs, plus tests). **AI mode: tested with a fake model only.** No key was available during the build, so a real Gemini call was never made. |
+| `pytest` passes; no test touches the 2.3 GB zip | **Pass.** 184 tests. A guard in `conftest.py` makes any test that opens the real zips fail. |
+| Git per §12: one commit per finished phase, pushed; no secrets, zips or `.venv`; repository under 100 MB; AU-AIR credited | **Pass.** Commits 5a49d73, 41712ef, 91da0b3, 39fbe09, dcbe6bd, c75c023, d625a5a and a224b33, plus this one. A safety check ran before each commit. The history is about 41 MB, and the largest tracked file is 1.6 MB. All required `.gitignore` entries are present. |
+
+### Deviations from BUILD_SPEC_V2, all phases (details in each phase)
+
+| ID | What | Why |
+|---|---|---|
+| V1-1 | AU-AIR `_xx_` segments are kept (not treated as duplicates) | they are continuation segments with new content |
+| V2-2-1 | Pitch range 10–90°, not 45–90° | the secondary camera is at about 25° |
+| V2-2-2 | Reprojection error in pixels, not spread in metres | the metres measure is biased towards steep pitch |
+| V2-2-3 | Field of view kept at 80° | it cannot be measured from this data |
+| V2-2-4 | Stop and trend thresholds grow with distance | far positions are less precise |
+| V2-2-5 | Grouping changes | link window 3 s, unknown colour counts as no evidence, physically possible moves only, and boxes not placed when cut off, too far or too wide |
+| V2-2-6 | After-hours window 09:15–09:20 (demo) | the spec's example covers neither session |
+| V2-2-7 | UNWATCHED_GAP from gaps between frames only | AU-AIR has no "looking elsewhere" signal |
+| V2-2-8 | Edge backup rule: a person within 15 m of the start point | approved by the user (no zones) |
+| V2-3-1 | Edge alarm cooldown per object type | colour flips gave 3 alarms for one person |
+| V2-3-2 | Thumbnail budget 10 MB per run | keeps both stages under the 60 MB limit |
+| V2-3-3 | Coverage frame gap 1 s | AU-AIR frames are 0.2 s apart |
+| V2-3-4 | Events from a replay of the whole flight | centred smoothing means about 1 s delay on a live drone |
+| V2-4-1 | YOLO26 nano | "the current Ultralytics release" in the spec |
+| V2-4-2 | Python 3.13 locally | CUDA torch supports it, and it is the installed version |
+| V2-4-3 | Input size 640 | sample check: larger sizes add little recall |
+| V2-4-4 | `opencv-python` 5.1 installed alongside `opencv-python-headless` | pulled in by ultralytics; results unchanged |
+| V2-5-1 | A centre-in-label match rule next to IoU ≥ 0.5 | AU-AIR's labels are loose |
+| V2-5-2 | "Any vehicle type" rows | COCO has no van class |
+| V2-5-3 | Object matching per visit | IDs are re-used by look-alikes |
+| V2-6-1 | Agent tests written in Phase 7 | the agents were rebuilt there |
+| V2-7-1 | An eighth suggested question (YOLO accuracy); times adapt to each flight | needed for `compare_stages`; the secondary flight is at 14:xx |
+| V2-7-2 | Sightings table shows the newest 5,000 rows (CSV has all) | keeps the page fast |
+| V2-7-3 | AI paths tested with a fake model; precomputed AI output in offline mode | no Gemini key was available |
+| V2-8-1 | Deploy on Python 3.13, not 3.11 | 3.11 could not be tested here |
+
+**User decisions recorded during the build:**
+- the repository is public
+- the edge backup rule (V2-2-8)
+- "seen again" kept as it is, with the limit explained (after Phase 3)
+- the two replaced files deleted (Phase 7)
+
+### What is left for the user
+
+1. **Optional:** add a Gemini key (README, "Use the AI"), then run `--refresh-ai` for both stages and let Claude Code commit the result.
+2. **Put the dashboard online** with the four steps in the README (Streamlit Community Cloud, Python 3.13).
+3. **If the Google Drive links for the dataset stop working,** the dataset must be found through the paper's authors. The committed results do not need it.
+
+### Tests
+
+There are 184 tests, all passing.
+
+### AI usage
+
+All V2 code, tests, runs, documents and this log were written by Claude Code (Anthropic), working from `BUILD_SPEC_V2.md`. It checked its own results against the real footage: overview images, horizon checks, event spot checks, YOLO-vs-label overlays and the dashboard in a browser. Decisions that were the user's (listed above) were asked for and recorded.

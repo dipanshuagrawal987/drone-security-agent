@@ -118,7 +118,7 @@ rules:
   protected_radius_m: 15      # CLOSE_APPROACH: within this distance of the flight start point
   repeat_gap_s: 60            # REPEAT_APPEARANCE: seen again after being out of view this long
   gap_alert_s: 20             # UNWATCHED_GAP: no frames for this long
-  edge_alarm_cooldown_s: 600  # the edge sends at most one alarm per object kind per window
+  edge_alarm_cooldown_s: 600  # the edge sends at most one alarm per object type per window
 
 display_names: {}             # optional friendly names, object_id -> name (e.g. car-white-1: "Delivery van")
 
