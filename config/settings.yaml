@@ -24,6 +24,15 @@ auair:
   default_pitch_deg: 60
   hovering_max_speed_mps: 0.5  # slower than this (horizontal) counts as hovering
 
+yolo:                         # Stage B detector (BUILD_SPEC_V2 4.2); local only, never in the dashboard
+  weights: models/yolo26n.pt  # current Ultralytics release (YOLO26), nano size, pre-trained on COCO;
+                              # downloaded on first use, never committed (*.pt is in .gitignore)
+  min_confidence: 0.30
+  nms_iou: 0.5
+  imgsz: 640                  # YOLO's input size (the 1920 px frame is shrunk to this)
+  batch_size: 8               # frames per GPU call; small enough for a 4 GB GPU
+  device: auto                # auto = GPU if CUDA is available, else CPU (and the run says so)
+
 edge:
   frame_step: 1               # process every Nth frame (1 = all, ~5 fps like a real edge)
   colour:

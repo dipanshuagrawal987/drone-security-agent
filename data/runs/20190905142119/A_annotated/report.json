@@ -4,6 +4,9 @@
   "stage_label": "A: annotated boxes",
   "role": "secondary",
   "detector": "ground_truth",
+  "detector_weights": null,
+  "detector_device": null,
+  "detector_settings": null,
   "data_start": "2019-09-05T14:22:21.800000",
   "data_end": "2019-09-05T14:33:28.200000",
   "frames_processed": 2962,
@@ -27,11 +30,11 @@
   "sightings": 9626,
   "objects": 79,
   "objects_by_type": {
-    "car": 45,
-    "van": 9,
-    "truck": 17,
     "person": 5,
-    "bike": 3
+    "truck": 17,
+    "car": 45,
+    "bike": 3,
+    "van": 9
   },
   "events": 1400,
   "events_by_type": {
@@ -59,10 +62,10 @@
     "new_ids": 79,
     "ids_reused": 562
   },
-  "edge_frames_per_s": 83.3,
+  "edge_frames_per_s": 87.7,
   "cloud_seconds": 1.2,
-  "total_seconds": 43.9,
-  "thumbnails": 785,
+  "total_seconds": 42.1,
+  "thumbnails": 810,
   "thumbs_mb": 10.01,
-  "thumbs_skipped_budget": 167
+  "thumbs_skipped_budget": 115
 }

@@ -88,52 +88,76 @@ def run_edge(frames: Iterable[AuairFrame], detector: Detector, dataset: AuairDat
     t_start = time.perf_counter()
     last_t = None
 
-    for i, frame in enumerate(frames):
-        stats.frames_seen += 1
-        if i % step:
-            continue
-        stats.frames_processed += 1
-        tel = telemetry_row(frame)
-        last_t = tel.time
+    batch_size = int(getattr(detector, "batch_size", 1)) if hasattr(detector, "detect_batch") else 1
 
-        image = reference = None
-        if detector.needs_image:
-            image = dataset.read_image(frame.image_name)
-            stats.images_read += 1
-        dets = detector.detect(frame, image)
-        if dets and image is None:
-            image = dataset.read_image(frame.image_name)
-            stats.images_read += 1
-        if image is not None:
-            reference = road_reference(image, band, road_sat, road_share)
-            stats.no_white_balance += reference is None
+    def detected(chunk):
+        """(frame, image, detections) for a chunk of frames; one detector call when it batches."""
+        images = []
+        for f in chunk:
+            if detector.needs_image:
+                images.append(dataset.read_image(f.image_name))
+                stats.images_read += 1
+            else:
+                images.append(None)
+        if batch_size > 1:
+            dets_list = detector.detect_batch(chunk, images)
+        else:
+            dets_list = [detector.detect(f, im) for f, im in zip(chunk, images)]
+        return zip(chunk, images, dets_list)
 
-        rows: list[UploadRow] = []
-        alarms: list[EdgeAlarm] = []
-        for j, det in enumerate(dets):
-            colour, colour_conf = colour_for_box(image, det.box, det.type, frame.image_width,
-                                                 frame.image_height, reference, s)
-            stats.detections += 1
-            stats.by_type[det.type] += 1
-            stats.by_colour[colour] += 1
-            stats.colour_unknown += colour == "unknown"
-            row = UploadRow(
-                row_id=f"{frame.session}-{frame.seq}-{j}", time=frame.time, frame_no=frame.seq,
-                object_type=det.type, colour=colour, confidence=det.confidence,
-                drone_lat=tel.lat, drone_lon=tel.lon, altitude_m=tel.altitude_m,
-                heading_deg=tel.heading_deg, pitch_deg=tel.pitch_deg, box=det.box)
-            rows.append(row)
-            if backup is not None:
-                alarm = backup.check(row)
-                if alarm:
-                    alarms.append(alarm)
-                    stats.alarms += 1
+    def chunks():
+        chunk = []
+        for i, f in enumerate(frames):
+            stats.frames_seen += 1
+            if i % step:
+                continue
+            chunk.append(f)
+            if len(chunk) >= batch_size:
+                yield chunk
+                chunk = []
+        if chunk:
+            yield chunk
 
-        for batch in uploader.submit(tel.time, rows, [tel], alarms):
-            stats.rows_sent += len(batch.rows)
-            yield batch
-        if stats.frames_processed % 500 == 0:
-            stats.peak_rss_mb = max(stats.peak_rss_mb, proc.memory_info().rss / 1e6)
+    for chunk in chunks():
+        for frame, image, dets in detected(chunk):
+            stats.frames_processed += 1
+            tel = telemetry_row(frame)
+            last_t = tel.time
+
+            reference = None
+            if dets and image is None:
+                image = dataset.read_image(frame.image_name)
+                stats.images_read += 1
+            if image is not None:
+                reference = road_reference(image, band, road_sat, road_share)
+                stats.no_white_balance += reference is None
+
+            rows: list[UploadRow] = []
+            alarms: list[EdgeAlarm] = []
+            for j, det in enumerate(dets):
+                colour, colour_conf = colour_for_box(image, det.box, det.type, frame.image_width,
+                                                     frame.image_height, reference, s)
+                stats.detections += 1
+                stats.by_type[det.type] += 1
+                stats.by_colour[colour] += 1
+                stats.colour_unknown += colour == "unknown"
+                row = UploadRow(
+                    row_id=f"{frame.session}-{frame.seq}-{j}", time=frame.time, frame_no=frame.seq,
+                    object_type=det.type, colour=colour, confidence=det.confidence,
+                    drone_lat=tel.lat, drone_lon=tel.lon, altitude_m=tel.altitude_m,
+                    heading_deg=tel.heading_deg, pitch_deg=tel.pitch_deg, box=det.box)
+                rows.append(row)
+                if backup is not None:
+                    alarm = backup.check(row)
+                    if alarm:
+                        alarms.append(alarm)
+                        stats.alarms += 1
+
+            for batch in uploader.submit(tel.time, rows, [tel], alarms):
+                stats.rows_sent += len(batch.rows)
+                yield batch
+            if stats.frames_processed % 500 == 0:
+                stats.peak_rss_mb = max(stats.peak_rss_mb, proc.memory_info().rss / 1e6)
 
     if last_t is not None:
         for batch in uploader.flush(last_t):

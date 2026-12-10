@@ -6135,5 +6135,207 @@
 "event APPEARED (van-grey-1)",
 "event MOVING_AWAY (van-grey-1)"
 ]
+},
+"2804": {
+"file": "f02804.jpg",
+"time": "2019-09-05T14:32:56.800000",
+"reasons": [
+"event MOVING_AWAY (van-unknown-2)"
+]
+},
+"2805": {
+"file": "f02805.jpg",
+"time": "2019-09-05T14:32:57",
+"reasons": [
+"event APPEARED (car-unknown-1)",
+"event APPROACHING (car-unknown-1)"
+]
+},
+"2807": {
+"file": "f02807.jpg",
+"time": "2019-09-05T14:32:57.400000",
+"reasons": [
+"event LEFT_VIEW (van-unknown-1)"
+]
+},
+"2810": {
+"file": "f02810.jpg",
+"time": "2019-09-05T14:32:58",
+"reasons": [
+"event APPEARED (car-grey-7)",
+"event APPROACHING (car-grey-7)",
+"event LEFT_VIEW (truck-grey-2)"
+]
+},
+"2812": {
+"file": "f02812.jpg",
+"time": "2019-09-05T14:32:58.400000",
+"reasons": [
+"event LEFT_VIEW (car-grey-7)"
+]
+},
+"2814": {
+"file": "f02814.jpg",
+"time": "2019-09-05T14:32:58.800000",
+"reasons": [
+"event LEFT_VIEW (van-grey-1)"
+]
+},
+"2816": {
+"file": "f02816.jpg",
+"time": "2019-09-05T14:32:59.200000",
+"reasons": [
+"event APPEARED (car-grey-13)",
+"event APPROACHING (car-grey-13)",
+"event MOVING_AWAY (car-grey-13)"
+]
+},
+"2823": {
+"file": "f02823.jpg",
+"time": "2019-09-05T14:33:00.600000",
+"reasons": [
+"event APPEARED (car-grey-2)",
+"event APPROACHING (car-grey-2)",
+"event MOVING_AWAY (car-grey-2)"
+]
+},
+"2828": {
+"file": "f02828.jpg",
+"time": "2019-09-05T14:33:01.600000",
+"reasons": [
+"event LEFT_VIEW (van-unknown-2)"
+]
+},
+"2843": {
+"file": "f02843.jpg",
+"time": "2019-09-05T14:33:04.600000",
+"reasons": [
+"event APPEARED (car-grey-5)"
+]
+},
+"2845": {
+"file": "f02845.jpg",
+"time": "2019-09-05T14:33:05",
+"reasons": [
+"event APPEARED (car-grey-6)",
+"event APPEARED (car-grey-8)",
+"event APPEARED (car-red-4)",
+"event APPEARED (car-unknown-2)",
+"event APPEARED (car-unknown-6)",
+"event APPROACHING (car-unknown-6)",
+"event APPEARED (car-unknown-7)",
+"event APPEARED (car-unknown-9)",
+"event MOVING_AWAY (car-unknown-9)",
+"event APPEARED (car-white-3)",
+"event MOVING_AWAY (car-white-3)",
+"event APPROACHING (car-white-3)",
+"event APPEARED (truck-grey-3)",
+"event APPROACHING (truck-grey-3)"
+]
+},
+"2847": {
+"file": "f02847.jpg",
+"time": "2019-09-05T14:33:05.400000",
+"reasons": [
+"event LEFT_VIEW (car-red-4)",
+"event LEFT_VIEW (car-unknown-2)"
+]
+},
+"2848": {
+"file": "f02848.jpg",
+"time": "2019-09-05T14:33:05.600000",
+"reasons": [
+"event LEFT_VIEW (car-grey-13)",
+"event MOVING_AWAY (car-grey-8)"
+]
+},
+"2857": {
+"file": "f02857.jpg",
+"time": "2019-09-05T14:33:07.400000",
+"reasons": [
+"event LEFT_VIEW (car-grey-2)"
+]
+},
+"2859": {
+"file": "f02859.jpg",
+"time": "2019-09-05T14:33:07.800000",
+"reasons": [
+"event LEFT_VIEW (car-grey-6)",
+"event LEFT_VIEW (car-unknown-1)",
+"event LEFT_VIEW (car-unknown-7)",
+"event LEFT_VIEW (car-unknown-9)"
+]
+},
+"2861": {
+"file": "f02861.jpg",
+"time": "2019-09-05T14:33:08.200000",
+"reasons": [
+"event LEFT_VIEW (car-unknown-6)"
+]
+},
+"2864": {
+"file": "f02864.jpg",
+"time": "2019-09-05T14:33:08.800000",
+"reasons": [
+"event APPEARED (car-unknown-5)"
+]
+},
+"2865": {
+"file": "f02865.jpg",
+"time": "2019-09-05T14:33:09",
+"reasons": [
+"event APPROACHING (car-grey-8)"
+]
+},
+"2869": {
+"file": "f02869.jpg",
+"time": "2019-09-05T14:33:09.800000",
+"reasons": [
+"event APPEARED (car-grey-11)",
+"event APPROACHING (car-grey-11)"
+]
+},
+"2877": {
+"file": "f02877.jpg",
+"time": "2019-09-05T14:33:11.400000",
+"reasons": [
+"event LEFT_VIEW (car-unknown-5)"
+]
+},
+"2878": {
+"file": "f02878.jpg",
+"time": "2019-09-05T14:33:11.600000",
+"reasons": [
+"event MOVING_AWAY (car-white-3)"
+]
+},
+"2884": {
+"file": "f02884.jpg",
+"time": "2019-09-05T14:33:12.800000",
+"reasons": [
+"event APPEARED (van-white-3)",
+"event APPROACHING (van-white-3)"
+]
+},
+"2890": {
+"file": "f02890.jpg",
+"time": "2019-09-05T14:33:14",
+"reasons": [
+"event MOVING_AWAY (car-grey-11)"
+]
+},
+"2893": {
+"file": "f02893.jpg",
+"time": "2019-09-05T14:33:14.600000",
+"reasons": [
+"event LEFT_VIEW (car-grey-8)"
+]
+},
+"2898": {
+"file": "f02898.jpg",
+"time": "2019-09-05T14:33:15.600000",
+"reasons": [
+"event MOVING_AWAY (van-white-3)"
+]
 }
 }

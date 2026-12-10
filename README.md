@@ -7,7 +7,7 @@ alerts using plain, predictable rules. An **AI agent** (Google Gemini, free tier
 questions about the flight and reviews serious alerts.
 
 > **Status: being rebuilt on real drone data (BUILD_SPEC_V2).**
-> Phases 0–3 are done. The earlier version, which ran on a *simulated* night at a
+> Phases 0–4 are done. The earlier version, which ran on a *simulated* night at a
 > property, has been removed from the working files. It is still preserved in git
 > history at commit `bcc1cd3` ("chore: snapshot before switching to AU-AIR real data").
 > Most of the pipeline, the agents and the dashboard are being rewritten in Phases 1–7,
@@ -34,8 +34,8 @@ Surveillance", ICRA 2020. Licence: Creative Commons Attribution-NonCommercial-Sh
 | 1 | Read AU-AIR frames and telemetry; ground-truth "detector"; colour | done |
 | 2 | Camera-pitch calibration; movement relative to the flight start point; new events and alerts | done |
 | 3 | Stage A: full run using the dataset's labelled boxes | done |
-| 4 | Stage B: the same pipeline with YOLO-nano on the raw frames (on the laptop GPU) | next |
-| 5 | Compare Stage B with Stage A | |
+| 4 | Stage B: the same pipeline with YOLO-nano on the raw frames (on the laptop GPU) | done |
+| 5 | Compare Stage B with Stage A | next |
 | 6 | Tests rewritten against small AU-AIR samples | |
 | 7 | Dashboard (Data log + Chatbot) and agents | |
 | 8 | Full README and build log | |
@@ -51,11 +51,19 @@ python -m venv .venv
 .venv\Scripts\Activate.ps1
 ```
 ```powershell
+pip install torch==2.14.1+cu130 torchvision --index-url https://download.pytorch.org/whl/cu130
+```
+```powershell
 pip install -r requirements-local.txt
 ```
 
+The first command installs PyTorch built for NVIDIA graphics cards (about 2 GB). It must
+come first, because the normal package index only has the version without GPU support.
+Without an NVIDIA card, skip it: YOLO then runs on the processor, more slowly.
+
 (`requirements-local.txt` is for your laptop: it adds OpenCV to read the AU-AIR
-images. The online dashboard only needs the lighter `requirements.txt`.)
+images, and PyTorch + Ultralytics to run YOLO. The online dashboard only needs the
+lighter `requirements.txt`.)
 
 Run all the automatic tests. They use a 2 MB sample of 100 real frames in
 `tests/fixtures/auair_mini/`, never the 2.3 GB dataset, and make no AI calls:
@@ -94,6 +102,16 @@ frames, detections, objects, events by type, alerts by rule and speed. Add `--lo
 also print the first 40 event-log lines and all alerts, or `--session 20190829091111` for
 one session only.
 
+```powershell
+python scripts/run_auair.py --stage B
+```
+
+is the same run with **YOLO26 nano** finding the objects in the raw frames instead of
+using the dataset's labels (it never looks at the labels). It runs on your NVIDIA GPU
+(about 3 minutes for both sessions) and writes `data/runs/<session>/B_yolo/`. The first
+run downloads the official model file `models/yolo26n.pt` (5 MB), which is never uploaded
+to GitHub.
+
 ## Where things are
 
 ```
@@ -106,7 +124,7 @@ src/agent/             Gemini wrapper, Q&A agent, alert investigator, summary (b
 src/app/               dashboard (being rewritten as two pages: Data log and Chatbot)
 scripts/               run_auair.py, calibrate_pitch.py, plot_tracks.py, make_auair_fixture.py
 data/runs/<session>/   calibration and track plots, and one folder per stage
-                       (A_annotated, later B_yolo) with the run's database and thumbnails (committed)
+                       (A_annotated, B_yolo) with the run's database and thumbnails (committed)
 tests/                 automatic tests
 assets/                architecture diagrams
 docs/BUILD_LOG.md      what was built in each phase, deviations, AI usage

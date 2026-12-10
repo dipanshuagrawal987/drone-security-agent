@@ -7,4 +7,10 @@
 -r requirements.txt
 opencv-python-headless>=4.8,<5   # decode AU-AIR JPEGs straight from the zip, crop boxes for colour
 matplotlib>=3.8,<4               # calibration and track plots (PNG files for the report)
-# Phase 4 (Stage B) adds the CUDA build of torch and ultralytics here.
+# Stage B (YOLO on the GPU). torch must be the CUDA build, which is not on the normal
+# package index, so install it FIRST with its own command (see the README):
+#   pip install torch==2.14.1+cu130 torchvision --index-url https://download.pytorch.org/whl/cu130
+# Without an NVIDIA GPU, plain "pip install torch torchvision" works too (YOLO then runs on the CPU).
+torch>=2.6
+torchvision>=0.21
+ultralytics==8.4.231             # YOLO26 nano (models/yolo26n.pt, downloaded on first use)

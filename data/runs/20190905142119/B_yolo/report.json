@@ -1,0 +1,74 @@
+{
+  "session": "20190905142119",
+  "stage": "B",
+  "stage_label": "B: YOLO detections",
+  "role": "secondary",
+  "detector": "yolo",
+  "detector_weights": "yolo26n.pt",
+  "detector_device": "GPU: NVIDIA GeForce RTX 3050 Laptop GPU",
+  "detector_settings": {
+    "min_confidence": 0.3,
+    "nms_iou": 0.5,
+    "imgsz": 640,
+    "batch_size": 8
+  },
+  "data_start": "2019-09-05T14:22:21.800000",
+  "data_end": "2019-09-05T14:33:28.200000",
+  "frames_processed": 2962,
+  "detections": 11873,
+  "detections_by_type": {
+    "car": 9239,
+    "truck": 2249,
+    "bus": 156,
+    "person": 225,
+    "bike": 4
+  },
+  "colour_unknown_share": 0.503,
+  "rows_uploaded": 11873,
+  "rows_not_placed": {
+    "cut_off_by_frame_edge": 128,
+    "beyond_max_range": 2012,
+    "too_wide_for_type": 158,
+    "above_horizon": 0
+  },
+  "sightings": 9232,
+  "objects": 45,
+  "objects_by_type": {
+    "car": 27,
+    "truck": 13,
+    "bus": 3,
+    "person": 2
+  },
+  "events": 850,
+  "events_by_type": {
+    "APPEARED": 259,
+    "STOPPED": 16,
+    "APPROACHING": 157,
+    "LEFT_VIEW": 259,
+    "MOVING_AWAY": 159
+  },
+  "alerts": 34,
+  "alerts_by_rule": {
+    "REPEAT_APPEARANCE": 34
+  },
+  "alerts_by_severity": {
+    "low": 34
+  },
+  "edge_alarms": 0,
+  "coverage_intervals": 190,
+  "frame_gaps": 15,
+  "longest_gap_s": 13.4,
+  "grouping": {
+    "colour_fixed": 388,
+    "unknown_joined": 3048,
+    "noise_dropped": 342,
+    "new_ids": 45,
+    "ids_reused": 290
+  },
+  "edge_frames_per_s": 55.3,
+  "cloud_seconds": 1.0,
+  "total_seconds": 60.2,
+  "thumbnails": 647,
+  "thumbs_mb": 7.92,
+  "thumbs_skipped_budget": 0
+}

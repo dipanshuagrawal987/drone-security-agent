@@ -744,3 +744,89 @@ There are 131 tests and all pass. `tests/test_pipeline.py` is new (6 tests). It 
 All Phase 3 code, tests, runs and this entry were written by Claude Code. The review
 findings came from Claude Code reading both event logs in full and checking alert
 thumbnails against the footage.
+
+**User decision after the Phase 3 review (10 December 2026):** keep REPEAT_APPEARANCE as
+it is ("Keep as is"). On the busy secondary session it mostly flags another vehicle of the
+same type and colour. This is a known limit of the type + colour identity, to be explained
+in the README and the dashboard.
+
+## V2 Phase 4: Stage B, YOLO on the GPU (10 December 2026)
+
+Phase 3 was committed and pushed as `39fbe09`.
+
+### Setup
+
+- **GPU:** NVIDIA GeForce RTX 3050 Laptop GPU (4 GB), driver 591.44 (CUDA 13.1). Python is 3.13.6.
+- **Installed into `.venv` only:**
+  - `torch 2.14.1+cu130` and `torchvision` (from the PyTorch CUDA 13.0 index, about 2 GB)
+  - `ultralytics 8.4.231`
+  `requirements-local.txt` and the README give the install order: CUDA torch first. `requirements.txt`, used by the dashboard, is unchanged.
+- **Model:** the Ultralytics docs (checked 10 December 2026) name **YOLO26** as the current release, so the detector uses **`yolo26n.pt`** (nano, pre-trained on COCO). It runs in its default mode with NMS, at IoU 0.5 and minimum confidence 0.30, as the spec asks.
+  - The weights (5.3 MB) were downloaded by ultralytics from its official GitHub release into `models/`, which git ignores (`*.pt`).
+  - There is no fine-tuning.
+- **OpenCV:** ultralytics also installs `opencv-python 5.1`, which shadows the project's `opencv-python-headless 4.14`. Stage A was re-run with it and gave identical detections, objects, events and alerts. Only the JPEG sizes of the thumbnails changed slightly.
+
+### What was built
+
+| File | What it does |
+|---|---|
+| `src/edge/detector.py` | `YoloDetector` finished, plus `yolo_from_settings()`. Device `auto`: uses the GPU when CUDA is available, otherwise the CPU, and says so in the run report. It reads only the image (frames come with `with_annotations=False`), maps COCO classes to our six types, and scales boxes back to the 1920 × 1080 frame. `detect_batch()` sends 8 frames per GPU call. |
+| `src/edge/edge_runner.py` | Sends frames to a detector in batches when it supports `detect_batch`. Stage A behaves as before. |
+| `src/cloud/pipeline.py`, `scripts/run_auair.py` | `--stage B` writes `data/runs/<session>/B_yolo/`. The report adds the detector, weights, device and settings. |
+| `config/settings.yaml` | New `yolo:` section: weights, min_confidence 0.30, nms_iou 0.5, imgsz 640, batch_size 8, device auto. |
+| `tests/test_yolo_detector.py` | 3 tests with a fake model (no GPU, weights or torch needed): class mapping and box scaling, an image is required, and the edge runner batches 20 frames as 8 + 8 + 4 and keeps time order. |
+
+### Input size check (sample: every 20th frame of both sessions, 279 frames)
+
+| imgsz | Speed (YOLO only) | IoU ≥ 0.5: recall / precision | Centre inside a labelled box: recall / precision |
+|---|---|---|---|
+| **640 (used)** | 200 frames/s | 0.14 / 0.27 | 0.32 / 0.60 |
+| 960 | 107 frames/s | 0.17 / 0.26 | 0.37 / 0.58 |
+| 1280 | 59 frames/s | 0.16 / 0.22 | 0.39 / 0.52 |
+
+640 is kept. It is the model's standard size, the fastest, and has the best precision; larger sizes add little recall.
+
+**Finding: AU-AIR's labelled boxes are loose.** Drawing YOLO's boxes and the labels on the same frames shows that the labels are often about twice the size of the object, especially in the oblique secondary view. YOLO's boxes are tight. A correct YOLO detection therefore often overlaps its label by less than IoU 0.5: the median best overlap is 0.2. The spec's IoU ≥ 0.5 measure understates YOLO, so Phase 5 will report it as required and also report the centre-inside-box match, with the reason.
+
+Two consequences:
+1. **Stage A positions are slightly biased.** The bottom of a loose label lies below where the object touches the ground, so Stage A places objects slightly closer to the drone than Stage B does. The pitch calibration (Phase 2) was fitted on these loose boxes.
+2. **The "too wide for its type" check** removed 785 Stage A rows in the secondary but only 158 Stage B rows.
+
+### Results (Stage B, YOLO26 nano on the raw frames)
+
+| | 20190829091111 (primary) | 20190905142119 (secondary) |
+|---|---|---|
+| Frames processed | 2,592 | 2,962 |
+| YOLO detections | 503 (car 470, person 31, truck 2); Stage A had 6,300 labels | 11,873 (car 9,239, truck 2,249, person 225, bus 156, bike 4); Stage A had 17,528 |
+| Not placed | 4 cut off | 128 cut off, 2,012 too far, 158 too wide |
+| Objects (IDs) | 7 (car 6, person 1) | 45 (car 27, truck 13, bus 3, person 2) |
+| Events | 56: APPEARED 23, LEFT_VIEW 23, STOPPED 6, APPROACHING 2, MOVING_AWAY 2 | 850: APPEARED 259, LEFT_VIEW 259, MOVING_AWAY 159, APPROACHING 157, STOPPED 16 |
+| Alerts | 19: CLOSE_APPROACH 6, AFTER_HOURS_ACTIVITY 6, UNWATCHED_GAP 3, REPEAT_APPEARANCE 3, EDGE_BACKUP 1 | 34: REPEAT_APPEARANCE 34 |
+| Thumbnails | 157 (1.3 MB) | 647 (7.9 MB) |
+| **Speed on the GPU** | edge **60.5 frames/s** (image decode + YOLO + colour), total 45 s | edge **55.3 frames/s**, total 60 s |
+
+- **Real time:** the edge runs at 55–60 frames/s, more than 10 times faster than the footage's 5 frames/s. YOLO alone runs at about 200 frames/s in batches of 8.
+- **Size:** `data/runs/` is 28 MB with both stages, under the 60 MB limit.
+
+What the numbers and thumbnails show:
+- **Straight-down view (primary):** YOLO finds very little. A COCO model is trained on side views, so cars from directly above and people seen from above are mostly missed (503 detections against 6,300 labels).
+- **Oblique view (secondary):** it is much better (11,873 against 17,528).
+- **No vans:** COCO has no "van" class, so vans come out as "car" or "truck".
+- **False trucks:** roadside billboards ("TIL SALG" signs) are sometimes detected as a truck or car.
+- **Colours:** a dark car once got a "white" ID (car-white-2).
+Phase 5 measures all of this properly.
+
+### Deviations (V2-4-x)
+
+1. **YOLO26 nano (`yolo26n.pt`)**, as "the current Ultralytics release" per the spec, checked in the docs.
+2. **Python 3.13** in `.venv`, instead of the 3.11 assumed in BUILD_SPEC Section 0. CUDA torch 2.14.1 supports it.
+3. **Input size 640** (the default), chosen after the sample check above.
+4. **`opencv-python` 5.1 installed by ultralytics** alongside the pinned `opencv-python-headless` 4.14. Results did not change.
+
+### Tests
+
+There are 134 tests and all pass, including the 3 new `test_yolo_detector.py` tests. No test needs the GPU, the weights or the 2.3 GB dataset.
+
+### AI usage
+
+All Phase 4 code, tests, runs and this entry were written by Claude Code. The loose-label finding came from Claude Code drawing YOLO and labelled boxes on the same frames.

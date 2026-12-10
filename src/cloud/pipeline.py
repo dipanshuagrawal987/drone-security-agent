@@ -47,7 +47,8 @@ def make_detector(stage: str, settings: dict):
         from src.edge.detector import GroundTruthDetector
         return GroundTruthDetector()
     if stage == "B":
-        raise NotImplementedError("Stage B (YOLO) is built in Phase 4.")
+        from src.edge.detector import yolo_from_settings
+        return yolo_from_settings(settings)
     raise ValueError(f"unknown stage {stage!r}; use A or B")
 
 
@@ -118,6 +119,10 @@ def run_session(session: str, stage: str = "A", settings: dict | None = None,
         "stage_label": STAGE_LABELS[stage],
         "role": sc.get("role"),
         "detector": det.name,
+        "detector_weights": getattr(det, "weights", None),
+        "detector_device": getattr(det, "device_note", None),
+        "detector_settings": ({"min_confidence": det.min_confidence, "nms_iou": det.nms_iou, "imgsz": det.imgsz,
+                               "batch_size": det.batch_size} if det.name == "yolo" else None),
         "data_start": frames[0].time.isoformat() if frames else None,
         "data_end": frames[-1].time.isoformat() if frames else None,
         "frames_processed": edge.frames_processed,

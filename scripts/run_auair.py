@@ -2,7 +2,7 @@
 
     python scripts/run_auair.py --session 20190829091111 --stage A   # the dataset's labelled boxes
     python scripts/run_auair.py --stage A                            # primary + secondary sessions
-    python scripts/run_auair.py --session 20190829091111 --stage B   # YOLO (Phase 4)
+    python scripts/run_auair.py --session 20190829091111 --stage B   # YOLO26 nano on the raw frames (GPU)
     python scripts/run_auair.py --session 20190829091111 --compare   # Stage B vs A (Phase 5)
 
 Each run writes data/runs/<session>/<A_annotated|B_yolo>/ (database, drone
@@ -51,8 +51,10 @@ def print_report(r: dict) -> None:
     if "thumbnails" in r:
         print(f"  thumbnails:       {r['thumbnails']} ({r['thumbs_mb']} MB"
               + (f"; {r['thumbs_skipped_budget']} skipped, size budget reached)" if r['thumbs_skipped_budget'] else ")"))
-    print(f"  speed:            edge {r['edge_frames_per_s']} frames/s, cloud {r['cloud_seconds']} s, "
-          f"total {r['total_seconds']} s")
+    if r.get("detector_device"):
+        print(f"  detector:         {r['detector']} {r['detector_weights']} on {r['detector_device']}")
+    print(f"  speed:            edge {r['edge_frames_per_s']} frames/s (reading images, detecting, colour), "
+          f"cloud {r['cloud_seconds']} s, total {r['total_seconds']} s")
 
 
 def main() -> None:

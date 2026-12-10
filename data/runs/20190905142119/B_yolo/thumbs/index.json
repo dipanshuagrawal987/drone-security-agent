@@ -1,0 +1,4894 @@
+{
+"0": {
+"file": "f00000.jpg",
+"time": "2019-09-05T14:22:21.800000",
+"reasons": [
+"event APPEARED (car-blue-1)",
+"event APPEARED (truck-unknown-1)",
+"event STOPPED (truck-unknown-1)",
+"every 5 s"
+]
+},
+"2": {
+"file": "f00002.jpg",
+"time": "2019-09-05T14:22:22.200000",
+"reasons": [
+"event APPEARED (truck-unknown-2)",
+"event APPROACHING (truck-unknown-2)"
+]
+},
+"3": {
+"file": "f00003.jpg",
+"time": "2019-09-05T14:22:22.400000",
+"reasons": [
+"event LEFT_VIEW (car-blue-1)",
+"event APPEARED (car-white-1)"
+]
+},
+"5": {
+"file": "f00005.jpg",
+"time": "2019-09-05T14:22:22.800000",
+"reasons": [
+"event APPEARED (car-unknown-1)"
+]
+},
+"10": {
+"file": "f00010.jpg",
+"time": "2019-09-05T14:22:23.800000",
+"reasons": [
+"event APPROACHING (car-white-1)"
+]
+},
+"14": {
+"file": "f00014.jpg",
+"time": "2019-09-05T14:22:24.600000",
+"reasons": [
+"event APPEARED (truck-unknown-3)"
+]
+},
+"20": {
+"file": "f00020.jpg",
+"time": "2019-09-05T14:22:25.800000",
+"reasons": [
+"event LEFT_VIEW (truck-unknown-2)"
+]
+},
+"22": {
+"file": "f00022.jpg",
+"time": "2019-09-05T14:22:26.200000",
+"reasons": [
+"event APPEARED (car-grey-1)"
+]
+},
+"23": {
+"file": "f00023.jpg",
+"time": "2019-09-05T14:22:26.400000",
+"reasons": [
+"event APPROACHING (car-grey-1)",
+"event MOVING_AWAY (truck-unknown-3)"
+]
+},
+"24": {
+"file": "f00024.jpg",
+"time": "2019-09-05T14:22:26.600000",
+"reasons": [
+"event APPEARED (car-unknown-2)"
+]
+},
+"25": {
+"file": "f00025.jpg",
+"time": "2019-09-05T14:22:26.800000",
+"reasons": [
+"every 5 s"
+]
+},
+"30": {
+"file": "f00030.jpg",
+"time": "2019-09-05T14:22:27.800000",
+"reasons": [
+"event MOVING_AWAY (car-white-1)"
+]
+},
+"34": {
+"file": "f00034.jpg",
+"time": "2019-09-05T14:22:28.600000",
+"reasons": [
+"event APPEARED (bus-blue-1)",
+"event MOVING_AWAY (bus-blue-1)",
+"event APPEARED (car-grey-2)",
+"event LEFT_VIEW (car-unknown-2)"
+]
+},
+"39": {
+"file": "f00039.jpg",
+"time": "2019-09-05T14:22:29.600000",
+"reasons": [
+"event APPEARED (car-unknown-3)"
+]
+},
+"41": {
+"file": "f00041.jpg",
+"time": "2019-09-05T14:22:30",
+"reasons": [
+"event LEFT_VIEW (car-grey-2)",
+"event MOVING_AWAY (car-unknown-3)"
+]
+},
+"49": {
+"file": "f00049.jpg",
+"time": "2019-09-05T14:22:31.600000",
+"reasons": [
+"event LEFT_VIEW (car-unknown-1)"
+]
+},
+"50": {
+"file": "f00050.jpg",
+"time": "2019-09-05T14:22:31.800000",
+"reasons": [
+"every 5 s"
+]
+},
+"52": {
+"file": "f00052.jpg",
+"time": "2019-09-05T14:22:32.200000",
+"reasons": [
+"event LEFT_VIEW (bus-blue-1)"
+]
+},
+"71": {
+"file": "f00071.jpg",
+"time": "2019-09-05T14:22:36",
+"reasons": [
+"event STOPPED (car-white-1)"
+]
+},
+"75": {
+"file": "f00075.jpg",
+"time": "2019-09-05T14:22:36.800000",
+"reasons": [
+"every 5 s"
+]
+},
+"89": {
+"file": "f00089.jpg",
+"time": "2019-09-05T14:22:39.600000",
+"reasons": [
+"event APPEARED (car-blue-1)",
+"event APPROACHING (car-blue-1)"
+]
+},
+"91": {
+"file": "f00091.jpg",
+"time": "2019-09-05T14:22:40",
+"reasons": [
+"event LEFT_VIEW (car-grey-1)"
+]
+},
+"93": {
+"file": "f00093.jpg",
+"time": "2019-09-05T14:22:40.400000",
+"reasons": [
+"event LEFT_VIEW (car-blue-1)"
+]
+},
+"96": {
+"file": "f00096.jpg",
+"time": "2019-09-05T14:22:41",
+"reasons": [
+"event APPEARED (car-blue-2)"
+]
+},
+"97": {
+"file": "f00097.jpg",
+"time": "2019-09-05T14:22:41.200000",
+"reasons": [
+"event APPEARED (car-blue-3)"
+]
+},
+"98": {
+"file": "f00098.jpg",
+"time": "2019-09-05T14:22:41.400000",
+"reasons": [
+"event LEFT_VIEW (car-blue-2)"
+]
+},
+"99": {
+"file": "f00099.jpg",
+"time": "2019-09-05T14:22:41.600000",
+"reasons": [
+"event MOVING_AWAY (car-blue-3)"
+]
+},
+"100": {
+"file": "f00100.jpg",
+"time": "2019-09-05T14:22:41.800000",
+"reasons": [
+"every 5 s"
+]
+},
+"105": {
+"file": "f00105.jpg",
+"time": "2019-09-05T14:22:42.800000",
+"reasons": [
+"event LEFT_VIEW (truck-unknown-3)"
+]
+},
+"107": {
+"file": "f00107.jpg",
+"time": "2019-09-05T14:22:43.200000",
+"reasons": [
+"event LEFT_VIEW (car-unknown-3)"
+]
+},
+"125": {
+"file": "f00125.jpg",
+"time": "2019-09-05T14:22:46.800000",
+"reasons": [
+"every 5 s"
+]
+},
+"137": {
+"file": "f00137.jpg",
+"time": "2019-09-05T14:22:49.200000",
+"reasons": [
+"event LEFT_VIEW (car-white-1)"
+]
+},
+"149": {
+"file": "f00149.jpg",
+"time": "2019-09-05T14:22:51.800000",
+"reasons": [
+"event APPEARED (car-blue-1)",
+"event MOVING_AWAY (car-blue-1)",
+"event APPROACHING (car-blue-1)",
+"event LEFT_VIEW (car-blue-3)",
+"every 5 s"
+]
+},
+"153": {
+"file": "f00153.jpg",
+"time": "2019-09-05T14:22:52.600000",
+"reasons": [
+"event APPEARED (car-white-2)"
+]
+},
+"155": {
+"file": "f00155.jpg",
+"time": "2019-09-05T14:22:53",
+"reasons": [
+"event MOVING_AWAY (car-white-2)"
+]
+},
+"161": {
+"file": "f00161.jpg",
+"time": "2019-09-05T14:22:54.200000",
+"reasons": [
+"event APPEARED (car-white-3)",
+"event APPROACHING (car-white-3)"
+]
+},
+"170": {
+"file": "f00170.jpg",
+"time": "2019-09-05T14:22:56.200000",
+"reasons": [
+"event APPEARED (car-red-1)",
+"event APPROACHING (car-red-1)"
+]
+},
+"173": {
+"file": "f00173.jpg",
+"time": "2019-09-05T14:22:56.800000",
+"reasons": [
+"every 5 s"
+]
+},
+"184": {
+"file": "f00184.jpg",
+"time": "2019-09-05T14:22:59",
+"reasons": [
+"event LEFT_VIEW (truck-unknown-1)"
+]
+},
+"185": {
+"file": "f00185.jpg",
+"time": "2019-09-05T14:22:59.200000",
+"reasons": [
+"event APPEARED (car-unknown-2)",
+"event APPROACHING (car-unknown-2)"
+]
+},
+"186": {
+"file": "f00186.jpg",
+"time": "2019-09-05T14:22:59.400000",
+"reasons": [
+"event MOVING_AWAY (car-red-1)",
+"event MOVING_AWAY (car-unknown-2)"
+]
+},
+"187": {
+"file": "f00187.jpg",
+"time": "2019-09-05T14:22:59.600000",
+"reasons": [
+"event MOVING_AWAY (car-white-3)"
+]
+},
+"188": {
+"file": "f00188.jpg",
+"time": "2019-09-05T14:22:59.800000",
+"reasons": [
+"event APPEARED (car-red-2)",
+"event APPROACHING (car-red-2)",
+"event APPEARED (car-unknown-1)",
+"event APPROACHING (car-unknown-1)"
+]
+},
+"194": {
+"file": "f00194.jpg",
+"time": "2019-09-05T14:23:01",
+"reasons": [
+"event APPEARED (car-unknown-3)",
+"event APPROACHING (car-unknown-3)"
+]
+},
+"198": {
+"file": "f00198.jpg",
+"time": "2019-09-05T14:23:01.800000",
+"reasons": [
+"every 5 s"
+]
+},
+"200": {
+"file": "f00200.jpg",
+"time": "2019-09-05T14:23:02.200000",
+"reasons": [
+"event APPEARED (car-unknown-4)"
+]
+},
+"201": {
+"file": "f00201.jpg",
+"time": "2019-09-05T14:23:02.400000",
+"reasons": [
+"event MOVING_AWAY (car-unknown-4)"
+]
+},
+"202": {
+"file": "f00202.jpg",
+"time": "2019-09-05T14:23:02.600000",
+"reasons": [
+"event APPROACHING (car-white-2)"
+]
+},
+"203": {
+"file": "f00203.jpg",
+"time": "2019-09-05T14:23:02.800000",
+"reasons": [
+"event APPEARED (truck-blue-1)",
+"event MOVING_AWAY (truck-blue-1)"
+]
+},
+"211": {
+"file": "f00211.jpg",
+"time": "2019-09-05T14:23:04.400000",
+"reasons": [
+"event LEFT_VIEW (car-red-1)"
+]
+},
+"215": {
+"file": "f00215.jpg",
+"time": "2019-09-05T14:23:05.200000",
+"reasons": [
+"event APPEARED (car-blue-2)",
+"event MOVING_AWAY (car-blue-2)",
+"event APPEARED (car-red-3)",
+"event APPEARED (car-unknown-5)",
+"event MOVING_AWAY (car-unknown-5)",
+"event APPEARED (car-unknown-6)",
+"event APPEARED (car-white-1)",
+"event MOVING_AWAY (car-white-1)",
+"event APPEARED (truck-blue-2)",
+"event APPEARED (truck-white-1)"
+]
+},
+"217": {
+"file": "f00217.jpg",
+"time": "2019-09-05T14:23:05.600000",
+"reasons": [
+"event LEFT_VIEW (car-blue-2)",
+"event LEFT_VIEW (car-red-3)",
+"event LEFT_VIEW (car-unknown-6)",
+"event LEFT_VIEW (car-white-1)",
+"event LEFT_VIEW (truck-blue-2)",
+"event LEFT_VIEW (truck-white-1)"
+]
+},
+"218": {
+"file": "f00218.jpg",
+"time": "2019-09-05T14:23:05.800000",
+"reasons": [
+"event MOVING_AWAY (car-blue-1)",
+"event LEFT_VIEW (car-unknown-3)",
+"event APPEARED (truck-white-2)",
+"event STOPPED (truck-white-2)"
+]
+},
+"219": {
+"file": "f00219.jpg",
+"time": "2019-09-05T14:23:06",
+"reasons": [
+"event APPEARED (car-grey-1)",
+"event MOVING_AWAY (car-grey-1)",
+"event MOVING_AWAY (car-unknown-1)",
+"event APPEARED (truck-blue-3)"
+]
+},
+"220": {
+"file": "f00220.jpg",
+"time": "2019-09-05T14:23:06.200000",
+"reasons": [
+"event APPEARED (truck-unknown-2)"
+]
+},
+"221": {
+"file": "f00221.jpg",
+"time": "2019-09-05T14:23:06.400000",
+"reasons": [
+"event LEFT_VIEW (truck-blue-3)"
+]
+},
+"222": {
+"file": "f00222.jpg",
+"time": "2019-09-05T14:23:06.600000",
+"reasons": [
+"event APPEARED (car-red-4)",
+"event APPROACHING (car-red-4)",
+"event APPEARED (car-red-5)",
+"event APPROACHING (car-red-5)"
+]
+},
+"223": {
+"file": "f00223.jpg",
+"time": "2019-09-05T14:23:06.800000",
+"reasons": [
+"every 5 s"
+]
+},
+"228": {
+"file": "f00228.jpg",
+"time": "2019-09-05T14:23:07.800000",
+"reasons": [
+"event APPEARED (car-grey-3)",
+"event APPROACHING (car-grey-3)",
+"event LEFT_VIEW (car-white-3)"
+]
+},
+"234": {
+"file": "f00234.jpg",
+"time": "2019-09-05T14:23:09",
+"reasons": [
+"event APPEARED (car-grey-2)",
+"event APPROACHING (car-grey-2)"
+]
+},
+"235": {
+"file": "f00235.jpg",
+"time": "2019-09-05T14:23:09.200000",
+"reasons": [
+"event MOVING_AWAY (car-red-2)"
+]
+},
+"236": {
+"file": "f00236.jpg",
+"time": "2019-09-05T14:23:09.400000",
+"reasons": [
+"event MOVING_AWAY (car-grey-2)",
+"event LEFT_VIEW (truck-blue-1)"
+]
+},
+"239": {
+"file": "f00239.jpg",
+"time": "2019-09-05T14:23:10",
+"reasons": [
+"event LEFT_VIEW (car-white-2)"
+]
+},
+"240": {
+"file": "f00240.jpg",
+"time": "2019-09-05T14:23:10.200000",
+"reasons": [
+"event APPROACHING (car-unknown-2)",
+"event LEFT_VIEW (truck-unknown-2)"
+]
+},
+"244": {
+"file": "f00244.jpg",
+"time": "2019-09-05T14:23:11",
+"reasons": [
+"event LEFT_VIEW (car-grey-1)"
+]
+},
+"248": {
+"file": "f00248.jpg",
+"time": "2019-09-05T14:23:11.800000",
+"reasons": [
+"every 5 s"
+]
+},
+"255": {
+"file": "f00255.jpg",
+"time": "2019-09-05T14:23:13.200000",
+"reasons": [
+"event APPROACHING (car-unknown-4)"
+]
+},
+"257": {
+"file": "f00257.jpg",
+"time": "2019-09-05T14:23:13.600000",
+"reasons": [
+"event LEFT_VIEW (car-red-5)"
+]
+},
+"260": {
+"file": "f00260.jpg",
+"time": "2019-09-05T14:23:14.200000",
+"reasons": [
+"event LEFT_VIEW (car-red-4)"
+]
+},
+"266": {
+"file": "f00266.jpg",
+"time": "2019-09-05T14:23:15.400000",
+"reasons": [
+"event LEFT_VIEW (car-unknown-1)"
+]
+},
+"272": {
+"file": "f00272.jpg",
+"time": "2019-09-05T14:23:16.600000",
+"reasons": [
+"event APPROACHING (car-unknown-5)"
+]
+},
+"273": {
+"file": "f00273.jpg",
+"time": "2019-09-05T14:23:16.800000",
+"reasons": [
+"event LEFT_VIEW (car-red-2)",
+"every 5 s"
+]
+},
+"284": {
+"file": "f00284.jpg",
+"time": "2019-09-05T14:23:19",
+"reasons": [
+"event LEFT_VIEW (car-grey-3)",
+"event MOVING_AWAY (car-unknown-4)"
+]
+},
+"288": {
+"file": "f00288.jpg",
+"time": "2019-09-05T14:23:19.800000",
+"reasons": [
+"event LEFT_VIEW (car-grey-2)"
+]
+},
+"289": {
+"file": "f00289.jpg",
+"time": "2019-09-05T14:23:20",
+"reasons": [
+"event APPEARED (car-white-2)"
+]
+},
+"294": {
+"file": "f00294.jpg",
+"time": "2019-09-05T14:23:21",
+"reasons": [
+"event APPEARED (car-grey-1)",
+"event APPROACHING (car-grey-1)"
+]
+},
+"297": {
+"file": "f00297.jpg",
+"time": "2019-09-05T14:23:21.600000",
+"reasons": [
+"event APPEARED (car-blue-2)",
+"event APPROACHING (car-blue-2)",
+"event LEFT_VIEW (car-unknown-2)",
+"event APPEARED (person-light-1)"
+]
+},
+"298": {
+"file": "f00298.jpg",
+"time": "2019-09-05T14:23:21.800000",
+"reasons": [
+"every 5 s"
+]
+},
+"299": {
+"file": "f00299.jpg",
+"time": "2019-09-05T14:23:22",
+"reasons": [
+"event APPEARED (car-unknown-3)",
+"event MOVING_AWAY (car-unknown-3)"
+]
+},
+"300": {
+"file": "f00300.jpg",
+"time": "2019-09-05T14:23:22.200000",
+"reasons": [
+"event LEFT_VIEW (car-blue-1)"
+]
+},
+"301": {
+"file": "f00301.jpg",
+"time": "2019-09-05T14:23:22.400000",
+"reasons": [
+"event STOPPED (truck-white-2)"
+]
+},
+"302": {
+"file": "f00302.jpg",
+"time": "2019-09-05T14:23:22.600000",
+"reasons": [
+"event APPEARED (car-unknown-6)",
+"event APPROACHING (car-unknown-6)"
+]
+},
+"314": {
+"file": "f00314.jpg",
+"time": "2019-09-05T14:23:25",
+"reasons": [
+"event APPEARED (truck-white-1)",
+"event APPROACHING (truck-white-1)"
+]
+},
+"315": {
+"file": "f00315.jpg",
+"time": "2019-09-05T14:23:25.200000",
+"reasons": [
+"event LEFT_VIEW (car-blue-2)"
+]
+},
+"316": {
+"file": "f00316.jpg",
+"time": "2019-09-05T14:23:25.400000",
+"reasons": [
+"event MOVING_AWAY (truck-white-1)"
+]
+},
+"322": {
+"file": "f00322.jpg",
+"time": "2019-09-05T14:23:26.600000",
+"reasons": [
+"event APPEARED (car-unknown-1)",
+"event APPROACHING (car-unknown-1)"
+]
+},
+"323": {
+"file": "f00323.jpg",
+"time": "2019-09-05T14:23:26.800000",
+"reasons": [
+"every 5 s"
+]
+},
+"328": {
+"file": "f00328.jpg",
+"time": "2019-09-05T14:23:27.800000",
+"reasons": [
+"event APPROACHING (car-unknown-3)"
+]
+},
+"330": {
+"file": "f00330.jpg",
+"time": "2019-09-05T14:23:28.200000",
+"reasons": [
+"event MOVING_AWAY (car-white-2)"
+]
+},
+"332": {
+"file": "f00332.jpg",
+"time": "2019-09-05T14:23:28.600000",
+"reasons": [
+"event MOVING_AWAY (car-unknown-6)"
+]
+},
+"337": {
+"file": "f00337.jpg",
+"time": "2019-09-05T14:23:29.600000",
+"reasons": [
+"event APPEARED (car-grey-3)",
+"event LEFT_VIEW (car-unknown-4)"
+]
+},
+"338": {
+"file": "f00338.jpg",
+"time": "2019-09-05T14:23:29.800000",
+"reasons": [
+"event APPEARED (car-grey-5)"
+]
+},
+"339": {
+"file": "f00339.jpg",
+"time": "2019-09-05T14:23:30",
+"reasons": [
+"event APPEARED (car-grey-2)",
+"event APPROACHING (car-grey-2)",
+"event APPEARED (car-grey-4)",
+"event APPROACHING (car-grey-4)"
+]
+},
+"341": {
+"file": "f00341.jpg",
+"time": "2019-09-05T14:23:30.400000",
+"reasons": [
+"event MOVING_AWAY (car-grey-2)"
+]
+},
+"342": {
+"file": "f00342.jpg",
+"time": "2019-09-05T14:23:30.600000",
+"reasons": [
+"event LEFT_VIEW (car-grey-1)"
+]
+},
+"345": {
+"file": "f00345.jpg",
+"time": "2019-09-05T14:23:31.200000",
+"reasons": [
+"event LEFT_VIEW (car-grey-5)"
+]
+},
+"348": {
+"file": "f00348.jpg",
+"time": "2019-09-05T14:23:31.800000",
+"reasons": [
+"event LEFT_VIEW (person-light-1)",
+"event LEFT_VIEW (truck-white-1)",
+"every 5 s"
+]
+},
+"357": {
+"file": "f00357.jpg",
+"time": "2019-09-05T14:23:33.600000",
+"reasons": [
+"event APPEARED (car-grey-6)",
+"event APPROACHING (car-grey-6)"
+]
+},
+"358": {
+"file": "f00358.jpg",
+"time": "2019-09-05T14:23:33.800000",
+"reasons": [
+"event MOVING_AWAY (car-unknown-5)"
+]
+},
+"359": {
+"file": "f00359.jpg",
+"time": "2019-09-05T14:23:34",
+"reasons": [
+"event LEFT_VIEW (car-unknown-3)"
+]
+},
+"372": {
+"file": "f00372.jpg",
+"time": "2019-09-05T14:23:36.800000",
+"reasons": [
+"every 5 s"
+]
+},
+"377": {
+"file": "f00377.jpg",
+"time": "2019-09-05T14:23:37.800000",
+"reasons": [
+"event MOVING_AWAY (car-grey-3)"
+]
+},
+"378": {
+"file": "f00378.jpg",
+"time": "2019-09-05T14:23:38",
+"reasons": [
+"event LEFT_VIEW (car-white-2)"
+]
+},
+"379": {
+"file": "f00379.jpg",
+"time": "2019-09-05T14:23:38.200000",
+"reasons": [
+"event LEFT_VIEW (car-unknown-1)"
+]
+},
+"381": {
+"file": "f00381.jpg",
+"time": "2019-09-05T14:23:38.600000",
+"reasons": [
+"event LEFT_VIEW (car-unknown-6)"
+]
+},
+"391": {
+"file": "f00391.jpg",
+"time": "2019-09-05T14:23:40.600000",
+"reasons": [
+"event LEFT_VIEW (car-grey-6)"
+]
+},
+"396": {
+"file": "f00396.jpg",
+"time": "2019-09-05T14:23:41.600000",
+"reasons": [
+"event LEFT_VIEW (truck-white-2)"
+]
+},
+"397": {
+"file": "f00397.jpg",
+"time": "2019-09-05T14:23:41.800000",
+"reasons": [
+"event LEFT_VIEW (car-unknown-5)",
+"every 5 s"
+]
+},
+"400": {
+"file": "f00400.jpg",
+"time": "2019-09-05T14:23:42.600000",
+"reasons": [
+"event APPEARED (car-grey-5)",
+"event MOVING_AWAY (car-grey-5)",
+"event APPROACHING (car-grey-5)"
+]
+},
+"401": {
+"file": "f00401.jpg",
+"time": "2019-09-05T14:23:42.800000",
+"reasons": [
+"event LEFT_VIEW (car-grey-2)"
+]
+},
+"411": {
+"file": "f00411.jpg",
+"time": "2019-09-05T14:23:44.800000",
+"reasons": [
+"event LEFT_VIEW (car-grey-4)"
+]
+},
+"413": {
+"file": "f00413.jpg",
+"time": "2019-09-05T14:23:45.200000",
+"reasons": [
+"event LEFT_VIEW (car-grey-3)"
+]
+},
+"421": {
+"file": "f00421.jpg",
+"time": "2019-09-05T14:23:46.800000",
+"reasons": [
+"every 5 s"
+]
+},
+"436": {
+"file": "f00436.jpg",
+"time": "2019-09-05T14:23:49.800000",
+"reasons": [
+"event APPEARED (car-white-2)",
+"event APPROACHING (car-white-2)"
+]
+},
+"437": {
+"file": "f00437.jpg",
+"time": "2019-09-05T14:23:50",
+"reasons": [
+"event APPEARED (car-unknown-1)",
+"event MOVING_AWAY (car-unknown-1)"
+]
+},
+"446": {
+"file": "f00446.jpg",
+"time": "2019-09-05T14:23:51.800000",
+"reasons": [
+"every 5 s"
+]
+},
+"448": {
+"file": "f00448.jpg",
+"time": "2019-09-05T14:23:52.200000",
+"reasons": [
+"event APPEARED (truck-unknown-2)",
+"event MOVING_AWAY (truck-unknown-2)"
+]
+},
+"450": {
+"file": "f00450.jpg",
+"time": "2019-09-05T14:23:52.600000",
+"reasons": [
+"event LEFT_VIEW (car-white-2)"
+]
+},
+"455": {
+"file": "f00455.jpg",
+"time": "2019-09-05T14:23:53.600000",
+"reasons": [
+"event LEFT_VIEW (truck-unknown-2)"
+]
+},
+"456": {
+"file": "f00456.jpg",
+"time": "2019-09-05T14:23:53.800000",
+"reasons": [
+"event MOVING_AWAY (car-grey-5)"
+]
+},
+"462": {
+"file": "f00462.jpg",
+"time": "2019-09-05T14:23:55",
+"reasons": [
+"event APPEARED (truck-unknown-1)"
+]
+},
+"471": {
+"file": "f00471.jpg",
+"time": "2019-09-05T14:23:56.800000",
+"reasons": [
+"every 5 s"
+]
+},
+"473": {
+"file": "f00473.jpg",
+"time": "2019-09-05T14:23:57.200000",
+"reasons": [
+"event LEFT_VIEW (car-unknown-1)"
+]
+},
+"477": {
+"file": "f00477.jpg",
+"time": "2019-09-05T14:23:58",
+"reasons": [
+"event APPEARED (car-unknown-5)",
+"event APPROACHING (car-unknown-5)",
+"event LEFT_VIEW (truck-unknown-1)"
+]
+},
+"491": {
+"file": "f00491.jpg",
+"time": "2019-09-05T14:24:00.800000",
+"reasons": [
+"event APPEARED (car-white-3)",
+"event APPROACHING (car-white-3)"
+]
+},
+"496": {
+"file": "f00496.jpg",
+"time": "2019-09-05T14:24:01.800000",
+"reasons": [
+"every 5 s"
+]
+},
+"499": {
+"file": "f00499.jpg",
+"time": "2019-09-05T14:24:02.400000",
+"reasons": [
+"event APPEARED (truck-white-2)",
+"event MOVING_AWAY (truck-white-2)"
+]
+},
+"502": {
+"file": "f00502.jpg",
+"time": "2019-09-05T14:24:03",
+"reasons": [
+"event LEFT_VIEW (car-unknown-5)"
+]
+},
+"516": {
+"file": "f00516.jpg",
+"time": "2019-09-05T14:24:05.800000",
+"reasons": [
+"event LEFT_VIEW (car-white-3)"
+]
+},
+"521": {
+"file": "f00521.jpg",
+"time": "2019-09-05T14:24:06.800000",
+"reasons": [
+"every 5 s"
+]
+},
+"524": {
+"file": "f00524.jpg",
+"time": "2019-09-05T14:24:07.400000",
+"reasons": [
+"event APPEARED (car-white-2)",
+"event MOVING_AWAY (car-white-2)"
+]
+},
+"535": {
+"file": "f00535.jpg",
+"time": "2019-09-05T14:24:09.800000",
+"reasons": [
+"event APPROACHING (car-grey-5)"
+]
+},
+"545": {
+"file": "f00545.jpg",
+"time": "2019-09-05T14:24:11.800000",
+"reasons": [
+"every 5 s"
+]
+},
+"569": {
+"file": "f00569.jpg",
+"time": "2019-09-05T14:24:16.600000",
+"reasons": [
+"event MOVING_AWAY (car-grey-5)"
+]
+},
+"570": {
+"file": "f00570.jpg",
+"time": "2019-09-05T14:24:16.800000",
+"reasons": [
+"every 5 s"
+]
+},
+"577": {
+"file": "f00577.jpg",
+"time": "2019-09-05T14:24:18.200000",
+"reasons": [
+"event APPROACHING (car-white-2)",
+"event APPROACHING (truck-white-2)"
+]
+},
+"580": {
+"file": "f00580.jpg",
+"time": "2019-09-05T14:24:18.800000",
+"reasons": [
+"event APPEARED (truck-unknown-1)",
+"event APPEARED (truck-unknown-2)"
+]
+},
+"582": {
+"file": "f00582.jpg",
+"time": "2019-09-05T14:24:19.200000",
+"reasons": [
+"event LEFT_VIEW (truck-unknown-2)"
+]
+},
+"583": {
+"file": "f00583.jpg",
+"time": "2019-09-05T14:24:19.400000",
+"reasons": [
+"event LEFT_VIEW (truck-unknown-1)"
+]
+},
+"584": {
+"file": "f00584.jpg",
+"time": "2019-09-05T14:24:19.600000",
+"reasons": [
+"event APPEARED (truck-white-1)",
+"event APPROACHING (truck-white-1)"
+]
+},
+"588": {
+"file": "f00588.jpg",
+"time": "2019-09-05T14:24:20.400000",
+"reasons": [
+"alert REPEAT_APPEARANCE (truck-unknown-3)",
+"event APPEARED (truck-unknown-3)",
+"event APPROACHING (truck-unknown-3)"
+]
+},
+"589": {
+"file": "f00589.jpg",
+"time": "2019-09-05T14:24:20.600000",
+"reasons": [
+"event APPEARED (truck-red-1)"
+]
+},
+"592": {
+"file": "f00592.jpg",
+"time": "2019-09-05T14:24:21.200000",
+"reasons": [
+"event APPEARED (truck-unknown-4)",
+"event APPROACHING (truck-unknown-4)"
+]
+},
+"594": {
+"file": "f00594.jpg",
+"time": "2019-09-05T14:24:21.600000",
+"reasons": [
+"event APPEARED (car-grey-6)",
+"event MOVING_AWAY (car-grey-6)",
+"event APPROACHING (car-grey-6)",
+"event APPEARED (truck-red-2)"
+]
+},
+"595": {
+"file": "f00595.jpg",
+"time": "2019-09-05T14:24:21.800000",
+"reasons": [
+"every 5 s"
+]
+},
+"598": {
+"file": "f00598.jpg",
+"time": "2019-09-05T14:24:22.400000",
+"reasons": [
+"event APPEARED (car-white-3)"
+]
+},
+"602": {
+"file": "f00602.jpg",
+"time": "2019-09-05T14:24:23.200000",
+"reasons": [
+"event MOVING_AWAY (truck-unknown-3)"
+]
+},
+"605": {
+"file": "f00605.jpg",
+"time": "2019-09-05T14:24:23.800000",
+"reasons": [
+"event LEFT_VIEW (truck-red-1)"
+]
+},
+"607": {
+"file": "f00607.jpg",
+"time": "2019-09-05T14:24:24.200000",
+"reasons": [
+"event APPEARED (car-grey-2)",
+"event APPROACHING (car-grey-2)"
+]
+},
+"611": {
+"file": "f00611.jpg",
+"time": "2019-09-05T14:24:25",
+"reasons": [
+"event LEFT_VIEW (car-grey-2)"
+]
+},
+"614": {
+"file": "f00614.jpg",
+"time": "2019-09-05T14:24:25.600000",
+"reasons": [
+"event STOPPED (truck-white-1)"
+]
+},
+"615": {
+"file": "f00615.jpg",
+"time": "2019-09-05T14:24:25.800000",
+"reasons": [
+"event LEFT_VIEW (truck-red-2)",
+"event MOVING_AWAY (truck-unknown-4)"
+]
+},
+"619": {
+"file": "f00619.jpg",
+"time": "2019-09-05T14:24:26.600000",
+"reasons": [
+"event MOVING_AWAY (car-white-2)",
+"event LEFT_VIEW (car-white-3)"
+]
+},
+"620": {
+"file": "f00620.jpg",
+"time": "2019-09-05T14:24:26.800000",
+"reasons": [
+"every 5 s"
+]
+},
+"628": {
+"file": "f00628.jpg",
+"time": "2019-09-05T14:24:28.400000",
+"reasons": [
+"event LEFT_VIEW (car-grey-5)"
+]
+},
+"635": {
+"file": "f00635.jpg",
+"time": "2019-09-05T14:24:29.800000",
+"reasons": [
+"event APPEARED (car-unknown-5)"
+]
+},
+"637": {
+"file": "f00637.jpg",
+"time": "2019-09-05T14:24:30.200000",
+"reasons": [
+"event APPEARED (car-grey-4)",
+"event MOVING_AWAY (car-grey-4)"
+]
+},
+"641": {
+"file": "f00641.jpg",
+"time": "2019-09-05T14:24:31",
+"reasons": [
+"event LEFT_VIEW (truck-white-2)"
+]
+},
+"643": {
+"file": "f00643.jpg",
+"time": "2019-09-05T14:24:31.400000",
+"reasons": [
+"event APPROACHING (truck-unknown-3)"
+]
+},
+"644": {
+"file": "f00644.jpg",
+"time": "2019-09-05T14:24:31.600000",
+"reasons": [
+"alert REPEAT_APPEARANCE (car-grey-1)",
+"event APPEARED (car-grey-1)",
+"event MOVING_AWAY (car-grey-1)",
+"event APPROACHING (car-grey-1)"
+]
+},
+"645": {
+"file": "f00645.jpg",
+"time": "2019-09-05T14:24:31.800000",
+"reasons": [
+"every 5 s"
+]
+},
+"654": {
+"file": "f00654.jpg",
+"time": "2019-09-05T14:24:33.600000",
+"reasons": [
+"alert REPEAT_APPEARANCE (car-unknown-3)",
+"event APPEARED (car-unknown-3)"
+]
+},
+"655": {
+"file": "f00655.jpg",
+"time": "2019-09-05T14:24:33.800000",
+"reasons": [
+"alert REPEAT_APPEARANCE (car-unknown-2)",
+"event APPEARED (car-unknown-2)",
+"event MOVING_AWAY (car-unknown-2)"
+]
+},
+"656": {
+"file": "f00656.jpg",
+"time": "2019-09-05T14:24:34",
+"reasons": [
+"event MOVING_AWAY (car-unknown-3)"
+]
+},
+"661": {
+"file": "f00661.jpg",
+"time": "2019-09-05T14:24:35",
+"reasons": [
+"event MOVING_AWAY (car-grey-6)"
+]
+},
+"662": {
+"file": "f00662.jpg",
+"time": "2019-09-05T14:24:35.200000",
+"reasons": [
+"event APPROACHING (car-grey-4)"
+]
+},
+"663": {
+"file": "f00663.jpg",
+"time": "2019-09-05T14:24:35.400000",
+"reasons": [
+"event LEFT_VIEW (car-white-2)"
+]
+},
+"665": {
+"file": "f00665.jpg",
+"time": "2019-09-05T14:24:35.800000",
+"reasons": [
+"event LEFT_VIEW (truck-unknown-4)"
+]
+},
+"666": {
+"file": "f00666.jpg",
+"time": "2019-09-05T14:24:36",
+"reasons": [
+"event LEFT_VIEW (car-unknown-2)"
+]
+},
+"669": {
+"file": "f00669.jpg",
+"time": "2019-09-05T14:24:36.600000",
+"reasons": [
+"event LEFT_VIEW (car-unknown-5)"
+]
+},
+"670": {
+"file": "f00670.jpg",
+"time": "2019-09-05T14:24:36.800000",
+"reasons": [
+"event APPEARED (truck-unknown-2)",
+"event APPROACHING (truck-unknown-2)",
+"every 5 s"
+]
+},
+"672": {
+"file": "f00672.jpg",
+"time": "2019-09-05T14:24:37.200000",
+"reasons": [
+"alert REPEAT_APPEARANCE (car-unknown-4)",
+"event APPEARED (car-unknown-4)",
+"event APPROACHING (car-unknown-4)"
+]
+},
+"680": {
+"file": "f00680.jpg",
+"time": "2019-09-05T14:24:38.800000",
+"reasons": [
+"event LEFT_VIEW (truck-unknown-2)"
+]
+},
+"683": {
+"file": "f00683.jpg",
+"time": "2019-09-05T14:24:39.400000",
+"reasons": [
+"event APPEARED (car-grey-2)"
+]
+},
+"686": {
+"file": "f00686.jpg",
+"time": "2019-09-05T14:24:40",
+"reasons": [
+"event APPEARED (car-grey-5)",
+"event APPROACHING (car-grey-5)"
+]
+},
+"692": {
+"file": "f00692.jpg",
+"time": "2019-09-05T14:24:41.200000",
+"reasons": [
+"event LEFT_VIEW (car-unknown-3)"
+]
+},
+"695": {
+"file": "f00695.jpg",
+"time": "2019-09-05T14:24:41.800000",
+"reasons": [
+"every 5 s"
+]
+},
+"701": {
+"file": "f00701.jpg",
+"time": "2019-09-05T14:24:43",
+"reasons": [
+"event MOVING_AWAY (car-grey-1)",
+"event MOVING_AWAY (car-grey-2)"
+]
+},
+"716": {
+"file": "f00716.jpg",
+"time": "2019-09-05T14:24:46",
+"reasons": [
+"alert REPEAT_APPEARANCE (car-grey-3)",
+"event APPEARED (car-grey-3)"
+]
+},
+"718": {
+"file": "f00718.jpg",
+"time": "2019-09-05T14:24:46.400000",
+"reasons": [
+"event APPROACHING (car-grey-2)"
+]
+},
+"719": {
+"file": "f00719.jpg",
+"time": "2019-09-05T14:24:46.600000",
+"reasons": [
+"event STOPPED (truck-white-1)"
+]
+},
+"720": {
+"file": "f00720.jpg",
+"time": "2019-09-05T14:24:46.800000",
+"reasons": [
+"event APPEARED (car-unknown-1)",
+"every 5 s"
+]
+},
+"721": {
+"file": "f00721.jpg",
+"time": "2019-09-05T14:24:47",
+"reasons": [
+"event LEFT_VIEW (car-unknown-4)"
+]
+},
+"722": {
+"file": "f00722.jpg",
+"time": "2019-09-05T14:24:47.200000",
+"reasons": [
+"event LEFT_VIEW (truck-unknown-3)"
+]
+},
+"723": {
+"file": "f00723.jpg",
+"time": "2019-09-05T14:24:47.400000",
+"reasons": [
+"alert REPEAT_APPEARANCE (car-blue-1)",
+"event APPEARED (car-blue-1)"
+]
+},
+"724": {
+"file": "f00724.jpg",
+"time": "2019-09-05T14:24:47.600000",
+"reasons": [
+"event APPROACHING (car-grey-6)"
+]
+},
+"726": {
+"file": "f00726.jpg",
+"time": "2019-09-05T14:24:48",
+"reasons": [
+"event LEFT_VIEW (car-grey-3)"
+]
+},
+"731": {
+"file": "f00731.jpg",
+"time": "2019-09-05T14:24:49",
+"reasons": [
+"alert REPEAT_APPEARANCE (car-unknown-6)",
+"event APPEARED (car-unknown-6)",
+"event APPROACHING (car-unknown-6)"
+]
+},
+"736": {
+"file": "f00736.jpg",
+"time": "2019-09-05T14:24:50",
+"reasons": [
+"event LEFT_VIEW (car-blue-1)"
+]
+},
+"741": {
+"file": "f00741.jpg",
+"time": "2019-09-05T14:24:51",
+"reasons": [
+"event LEFT_VIEW (car-grey-5)"
+]
+},
+"742": {
+"file": "f00742.jpg",
+"time": "2019-09-05T14:24:51.200000",
+"reasons": [
+"event APPROACHING (car-grey-1)"
+]
+},
+"745": {
+"file": "f00745.jpg",
+"time": "2019-09-05T14:24:51.800000",
+"reasons": [
+"every 5 s"
+]
+},
+"755": {
+"file": "f00755.jpg",
+"time": "2019-09-05T14:24:53.800000",
+"reasons": [
+"event LEFT_VIEW (car-grey-4)"
+]
+},
+"763": {
+"file": "f00763.jpg",
+"time": "2019-09-05T14:24:55.400000",
+"reasons": [
+"event LEFT_VIEW (car-grey-2)",
+"event APPROACHING (car-unknown-1)"
+]
+},
+"770": {
+"file": "f00770.jpg",
+"time": "2019-09-05T14:24:56.800000",
+"reasons": [
+"every 5 s"
+]
+},
+"773": {
+"file": "f00773.jpg",
+"time": "2019-09-05T14:24:57.400000",
+"reasons": [
+"event LEFT_VIEW (car-grey-6)"
+]
+},
+"775": {
+"file": "f00775.jpg",
+"time": "2019-09-05T14:24:58",
+"reasons": [
+"event APPEARED (car-white-3)",
+"event MOVING_AWAY (car-white-3)"
+]
+},
+"776": {
+"file": "f00776.jpg",
+"time": "2019-09-05T14:24:58.200000",
+"reasons": [
+"event APPEARED (car-unknown-3)"
+]
+},
+"778": {
+"file": "f00778.jpg",
+"time": "2019-09-05T14:24:58.600000",
+"reasons": [
+"event LEFT_VIEW (car-white-3)"
+]
+},
+"779": {
+"file": "f00779.jpg",
+"time": "2019-09-05T14:24:58.800000",
+"reasons": [
+"event LEFT_VIEW (car-unknown-3)"
+]
+},
+"783": {
+"file": "f00783.jpg",
+"time": "2019-09-05T14:24:59.600000",
+"reasons": [
+"event LEFT_VIEW (car-unknown-6)"
+]
+},
+"794": {
+"file": "f00794.jpg",
+"time": "2019-09-05T14:25:01.800000",
+"reasons": [
+"every 5 s"
+]
+},
+"798": {
+"file": "f00798.jpg",
+"time": "2019-09-05T14:25:02.600000",
+"reasons": [
+"event LEFT_VIEW (car-grey-1)"
+]
+},
+"801": {
+"file": "f00801.jpg",
+"time": "2019-09-05T14:25:03.200000",
+"reasons": [
+"event APPEARED (truck-white-2)",
+"event MOVING_AWAY (truck-white-2)"
+]
+},
+"803": {
+"file": "f00803.jpg",
+"time": "2019-09-05T14:25:03.600000",
+"reasons": [
+"event APPEARED (car-unknown-5)",
+"event MOVING_AWAY (car-unknown-5)"
+]
+},
+"813": {
+"file": "f00813.jpg",
+"time": "2019-09-05T14:25:05.600000",
+"reasons": [
+"event LEFT_VIEW (car-unknown-1)",
+"event APPEARED (car-white-2)",
+"event APPROACHING (car-white-2)",
+"event MOVING_AWAY (car-white-2)"
+]
+},
+"819": {
+"file": "f00819.jpg",
+"time": "2019-09-05T14:25:06.800000",
+"reasons": [
+"every 5 s"
+]
+},
+"830": {
+"file": "f00830.jpg",
+"time": "2019-09-05T14:25:09",
+"reasons": [
+"event APPROACHING (truck-white-2)"
+]
+},
+"843": {
+"file": "f00843.jpg",
+"time": "2019-09-05T14:25:11.600000",
+"reasons": [
+"event APPEARED (car-grey-6)",
+"event MOVING_AWAY (car-grey-6)"
+]
+},
+"844": {
+"file": "f00844.jpg",
+"time": "2019-09-05T14:25:11.800000",
+"reasons": [
+"event APPROACHING (car-grey-6)",
+"event APPEARED (car-unknown-2)",
+"event APPROACHING (car-unknown-2)",
+"event MOVING_AWAY (car-unknown-2)",
+"every 5 s"
+]
+},
+"845": {
+"file": "f00845.jpg",
+"time": "2019-09-05T14:25:12",
+"reasons": [
+"event MOVING_AWAY (truck-white-2)"
+]
+},
+"847": {
+"file": "f00847.jpg",
+"time": "2019-09-05T14:25:12.400000",
+"reasons": [
+"event LEFT_VIEW (car-unknown-5)",
+"event APPROACHING (truck-white-1)"
+]
+},
+"852": {
+"file": "f00852.jpg",
+"time": "2019-09-05T14:25:13.400000",
+"reasons": [
+"event LEFT_VIEW (car-white-2)"
+]
+},
+"854": {
+"file": "f00854.jpg",
+"time": "2019-09-05T14:25:13.800000",
+"reasons": [
+"alert REPEAT_APPEARANCE (car-blue-3)",
+"event APPEARED (car-blue-3)",
+"event APPROACHING (car-blue-3)"
+]
+},
+"855": {
+"file": "f00855.jpg",
+"time": "2019-09-05T14:25:14",
+"reasons": [
+"event APPEARED (car-grey-3)",
+"event APPROACHING (car-grey-3)"
+]
+},
+"856": {
+"file": "f00856.jpg",
+"time": "2019-09-05T14:25:14.200000",
+"reasons": [
+"event APPEARED (car-grey-1)",
+"event MOVING_AWAY (car-grey-1)",
+"event APPROACHING (car-grey-1)",
+"event STOPPED (truck-white-2)"
+]
+},
+"857": {
+"file": "f00857.jpg",
+"time": "2019-09-05T14:25:14.400000",
+"reasons": [
+"event LEFT_VIEW (car-grey-3)"
+]
+},
+"859": {
+"file": "f00859.jpg",
+"time": "2019-09-05T14:25:14.800000",
+"reasons": [
+"event APPEARED (car-white-3)"
+]
+},
+"860": {
+"file": "f00860.jpg",
+"time": "2019-09-05T14:25:15",
+"reasons": [
+"event APPEARED (car-grey-2)",
+"event MOVING_AWAY (car-grey-2)"
+]
+},
+"863": {
+"file": "f00863.jpg",
+"time": "2019-09-05T14:25:15.600000",
+"reasons": [
+"event LEFT_VIEW (car-white-3)"
+]
+},
+"869": {
+"file": "f00869.jpg",
+"time": "2019-09-05T14:25:16.800000",
+"reasons": [
+"every 5 s"
+]
+},
+"870": {
+"file": "f00870.jpg",
+"time": "2019-09-05T14:25:17",
+"reasons": [
+"event LEFT_VIEW (car-grey-2)"
+]
+},
+"874": {
+"file": "f00874.jpg",
+"time": "2019-09-05T14:25:17.800000",
+"reasons": [
+"event MOVING_AWAY (car-grey-6)"
+]
+},
+"880": {
+"file": "f00880.jpg",
+"time": "2019-09-05T14:25:19",
+"reasons": [
+"event APPROACHING (car-unknown-2)"
+]
+},
+"881": {
+"file": "f00881.jpg",
+"time": "2019-09-05T14:25:19.200000",
+"reasons": [
+"event APPEARED (car-unknown-4)",
+"event MOVING_AWAY (car-unknown-4)"
+]
+},
+"894": {
+"file": "f00894.jpg",
+"time": "2019-09-05T14:25:21.800000",
+"reasons": [
+"every 5 s"
+]
+},
+"896": {
+"file": "f00896.jpg",
+"time": "2019-09-05T14:25:22.200000",
+"reasons": [
+"event LEFT_VIEW (car-unknown-2)"
+]
+},
+"898": {
+"file": "f00898.jpg",
+"time": "2019-09-05T14:25:22.600000",
+"reasons": [
+"alert REPEAT_APPEARANCE (car-red-4)",
+"event APPEARED (car-red-4)",
+"event MOVING_AWAY (car-red-4)"
+]
+},
+"900": {
+"file": "f00900.jpg",
+"time": "2019-09-05T14:25:23",
+"reasons": [
+"event APPEARED (truck-unknown-2)",
+"event MOVING_AWAY (truck-unknown-2)"
+]
+},
+"906": {
+"file": "f00906.jpg",
+"time": "2019-09-05T14:25:24.200000",
+"reasons": [
+"event LEFT_VIEW (truck-unknown-2)"
+]
+},
+"909": {
+"file": "f00909.jpg",
+"time": "2019-09-05T14:25:24.800000",
+"reasons": [
+"alert REPEAT_APPEARANCE (car-white-1)",
+"event LEFT_VIEW (car-blue-3)",
+"event APPEARED (car-white-1)",
+"event APPROACHING (car-white-1)"
+]
+},
+"912": {
+"file": "f00912.jpg",
+"time": "2019-09-05T14:25:25.400000",
+"reasons": [
+"event MOVING_AWAY (car-white-1)"
+]
+},
+"913": {
+"file": "f00913.jpg",
+"time": "2019-09-05T14:25:25.600000",
+"reasons": [
+"event LEFT_VIEW (truck-white-1)"
+]
+},
+"919": {
+"file": "f00919.jpg",
+"time": "2019-09-05T14:25:26.800000",
+"reasons": [
+"every 5 s"
+]
+},
+"925": {
+"file": "f00925.jpg",
+"time": "2019-09-05T14:25:28",
+"reasons": [
+"event APPEARED (car-blue-1)",
+"event APPROACHING (car-blue-1)"
+]
+},
+"933": {
+"file": "f00933.jpg",
+"time": "2019-09-05T14:25:29.600000",
+"reasons": [
+"event LEFT_VIEW (car-grey-6)"
+]
+},
+"941": {
+"file": "f00941.jpg",
+"time": "2019-09-05T14:25:31.200000",
+"reasons": [
+"alert REPEAT_APPEARANCE (person-light-1)",
+"event APPROACHING (car-red-4)",
+"event APPEARED (person-light-1)"
+]
+},
+"943": {
+"file": "f00943.jpg",
+"time": "2019-09-05T14:25:31.600000",
+"reasons": [
+"event LEFT_VIEW (person-light-1)"
+]
+},
+"944": {
+"file": "f00944.jpg",
+"time": "2019-09-05T14:25:31.800000",
+"reasons": [
+"every 5 s"
+]
+},
+"946": {
+"file": "f00946.jpg",
+"time": "2019-09-05T14:25:32.200000",
+"reasons": [
+"event APPEARED (person-light-2)"
+]
+},
+"955": {
+"file": "f00955.jpg",
+"time": "2019-09-05T14:25:34",
+"reasons": [
+"event LEFT_VIEW (person-light-2)"
+]
+},
+"963": {
+"file": "f00963.jpg",
+"time": "2019-09-05T14:25:35.600000",
+"reasons": [
+"event LEFT_VIEW (car-grey-1)"
+]
+},
+"968": {
+"file": "f00968.jpg",
+"time": "2019-09-05T14:25:36.600000",
+"reasons": [
+"event APPEARED (truck-yellow-1)"
+]
+},
+"969": {
+"file": "f00969.jpg",
+"time": "2019-09-05T14:25:36.800000",
+"reasons": [
+"every 5 s"
+]
+},
+"970": {
+"file": "f00970.jpg",
+"time": "2019-09-05T14:25:37",
+"reasons": [
+"event APPROACHING (car-white-1)"
+]
+},
+"977": {
+"file": "f00977.jpg",
+"time": "2019-09-05T14:25:38.400000",
+"reasons": [
+"event LEFT_VIEW (car-unknown-4)"
+]
+},
+"980": {
+"file": "f00980.jpg",
+"time": "2019-09-05T14:25:39",
+"reasons": [
+"event MOVING_AWAY (truck-yellow-1)"
+]
+},
+"982": {
+"file": "f00982.jpg",
+"time": "2019-09-05T14:25:39.400000",
+"reasons": [
+"event APPEARED (bus-yellow-1)"
+]
+},
+"983": {
+"file": "f00983.jpg",
+"time": "2019-09-05T14:25:39.600000",
+"reasons": [
+"event APPEARED (car-blue-3)",
+"event MOVING_AWAY (car-blue-3)",
+"event APPROACHING (car-blue-3)"
+]
+},
+"985": {
+"file": "f00985.jpg",
+"time": "2019-09-05T14:25:40",
+"reasons": [
+"event LEFT_VIEW (bus-yellow-1)"
+]
+},
+"994": {
+"file": "f00994.jpg",
+"time": "2019-09-05T14:25:41.800000",
+"reasons": [
+"event LEFT_VIEW (car-white-1)",
+"every 5 s"
+]
+},
+"998": {
+"file": "f00998.jpg",
+"time": "2019-09-05T14:25:42.600000",
+"reasons": [
+"event APPEARED (car-grey-6)",
+"event APPROACHING (car-grey-6)"
+]
+},
+"999": {
+"file": "f00999.jpg",
+"time": "2019-09-05T14:25:42.800000",
+"reasons": [
+"event MOVING_AWAY (car-red-4)"
+]
+},
+"1001": {
+"file": "f01001.jpg",
+"time": "2019-09-05T14:25:43.200000",
+"reasons": [
+"event APPEARED (truck-white-1)"
+]
+},
+"1003": {
+"file": "f01003.jpg",
+"time": "2019-09-05T14:25:43.600000",
+"reasons": [
+"event LEFT_VIEW (car-blue-3)"
+]
+},
+"1011": {
+"file": "f01011.jpg",
+"time": "2019-09-05T14:25:45.200000",
+"reasons": [
+"event APPEARED (car-unknown-2)"
+]
+},
+"1014": {
+"file": "f01014.jpg",
+"time": "2019-09-05T14:25:45.800000",
+"reasons": [
+"event LEFT_VIEW (car-blue-1)"
+]
+},
+"1016": {
+"file": "f01016.jpg",
+"time": "2019-09-05T14:25:46.200000",
+"reasons": [
+"event MOVING_AWAY (car-unknown-2)",
+"event APPEARED (car-unknown-5)",
+"event APPROACHING (car-unknown-5)"
+]
+},
+"1019": {
+"file": "f01019.jpg",
+"time": "2019-09-05T14:25:46.800000",
+"reasons": [
+"every 5 s"
+]
+},
+"1022": {
+"file": "f01022.jpg",
+"time": "2019-09-05T14:25:47.400000",
+"reasons": [
+"event APPEARED (car-grey-2)"
+]
+},
+"1026": {
+"file": "f01026.jpg",
+"time": "2019-09-05T14:25:48.200000",
+"reasons": [
+"event LEFT_VIEW (truck-white-1)"
+]
+},
+"1031": {
+"file": "f01031.jpg",
+"time": "2019-09-05T14:25:49.200000",
+"reasons": [
+"alert REPEAT_APPEARANCE (car-red-5)",
+"event LEFT_VIEW (car-grey-6)",
+"event APPEARED (car-red-5)"
+]
+},
+"1033": {
+"file": "f01033.jpg",
+"time": "2019-09-05T14:25:49.600000",
+"reasons": [
+"event MOVING_AWAY (car-unknown-5)"
+]
+},
+"1034": {
+"file": "f01034.jpg",
+"time": "2019-09-05T14:25:49.800000",
+"reasons": [
+"event MOVING_AWAY (car-red-5)"
+]
+},
+"1036": {
+"file": "f01036.jpg",
+"time": "2019-09-05T14:25:50.200000",
+"reasons": [
+"event APPEARED (car-unknown-1)"
+]
+},
+"1044": {
+"file": "f01044.jpg",
+"time": "2019-09-05T14:25:51.800000",
+"reasons": [
+"event LEFT_VIEW (car-grey-2)",
+"every 5 s"
+]
+},
+"1052": {
+"file": "f01052.jpg",
+"time": "2019-09-05T14:25:53.400000",
+"reasons": [
+"event STOPPED (truck-white-2)"
+]
+},
+"1055": {
+"file": "f01055.jpg",
+"time": "2019-09-05T14:25:54",
+"reasons": [
+"event APPROACHING (truck-yellow-1)"
+]
+},
+"1059": {
+"file": "f01059.jpg",
+"time": "2019-09-05T14:25:54.800000",
+"reasons": [
+"event APPEARED (car-white-3)",
+"event APPROACHING (car-white-3)",
+"event MOVING_AWAY (car-white-3)"
+]
+},
+"1060": {
+"file": "f01060.jpg",
+"time": "2019-09-05T14:25:55",
+"reasons": [
+"event APPEARED (car-grey-3)"
+]
+},
+"1062": {
+"file": "f01062.jpg",
+"time": "2019-09-05T14:25:55.400000",
+"reasons": [
+"event LEFT_VIEW (car-red-4)",
+"event APPEARED (car-unknown-3)",
+"event APPROACHING (car-unknown-3)"
+]
+},
+"1064": {
+"file": "f01064.jpg",
+"time": "2019-09-05T14:25:55.800000",
+"reasons": [
+"event MOVING_AWAY (car-unknown-1)"
+]
+},
+"1069": {
+"file": "f01069.jpg",
+"time": "2019-09-05T14:25:56.800000",
+"reasons": [
+"every 5 s"
+]
+},
+"1070": {
+"file": "f01070.jpg",
+"time": "2019-09-05T14:25:57",
+"reasons": [
+"event APPEARED (car-unknown-6)",
+"event MOVING_AWAY (car-unknown-6)",
+"event APPROACHING (car-unknown-6)"
+]
+},
+"1074": {
+"file": "f01074.jpg",
+"time": "2019-09-05T14:25:57.800000",
+"reasons": [
+"event APPEARED (bus-yellow-1)",
+"event MOVING_AWAY (bus-yellow-1)",
+"event LEFT_VIEW (car-white-3)"
+]
+},
+"1083": {
+"file": "f01083.jpg",
+"time": "2019-09-05T14:25:59.600000",
+"reasons": [
+"event APPEARED (car-unknown-4)",
+"event APPROACHING (car-unknown-4)"
+]
+},
+"1087": {
+"file": "f01087.jpg",
+"time": "2019-09-05T14:26:00.400000",
+"reasons": [
+"event LEFT_VIEW (bus-yellow-1)",
+"event LEFT_VIEW (car-unknown-2)"
+]
+},
+"1094": {
+"file": "f01094.jpg",
+"time": "2019-09-05T14:26:01.800000",
+"reasons": [
+"every 5 s"
+]
+},
+"1095": {
+"file": "f01095.jpg",
+"time": "2019-09-05T14:26:02",
+"reasons": [
+"event LEFT_VIEW (truck-yellow-1)"
+]
+},
+"1099": {
+"file": "f01099.jpg",
+"time": "2019-09-05T14:26:02.800000",
+"reasons": [
+"event MOVING_AWAY (car-unknown-4)"
+]
+},
+"1104": {
+"file": "f01104.jpg",
+"time": "2019-09-05T14:26:03.800000",
+"reasons": [
+"event LEFT_VIEW (car-red-5)"
+]
+},
+"1106": {
+"file": "f01106.jpg",
+"time": "2019-09-05T14:26:04.200000",
+"reasons": [
+"event LEFT_VIEW (car-unknown-1)",
+"event LEFT_VIEW (truck-white-2)"
+]
+},
+"1107": {
+"file": "f01107.jpg",
+"time": "2019-09-05T14:26:04.400000",
+"reasons": [
+"event LEFT_VIEW (car-unknown-3)"
+]
+},
+"1113": {
+"file": "f01113.jpg",
+"time": "2019-09-05T14:26:05.600000",
+"reasons": [
+"event LEFT_VIEW (car-unknown-5)"
+]
+},
+"1114": {
+"file": "f01114.jpg",
+"time": "2019-09-05T14:26:05.800000",
+"reasons": [
+"event APPROACHING (car-unknown-4)"
+]
+},
+"1117": {
+"file": "f01117.jpg",
+"time": "2019-09-05T14:26:06.400000",
+"reasons": [
+"event APPEARED (truck-white-1)",
+"event MOVING_AWAY (truck-white-1)"
+]
+},
+"1119": {
+"file": "f01119.jpg",
+"time": "2019-09-05T14:26:06.800000",
+"reasons": [
+"every 5 s"
+]
+},
+"1122": {
+"file": "f01122.jpg",
+"time": "2019-09-05T14:26:07.400000",
+"reasons": [
+"event MOVING_AWAY (car-grey-3)"
+]
+},
+"1144": {
+"file": "f01144.jpg",
+"time": "2019-09-05T14:26:11.800000",
+"reasons": [
+"every 5 s"
+]
+},
+"1150": {
+"file": "f01150.jpg",
+"time": "2019-09-05T14:26:13",
+"reasons": [
+"event LEFT_VIEW (truck-white-1)"
+]
+},
+"1154": {
+"file": "f01154.jpg",
+"time": "2019-09-05T14:26:13.800000",
+"reasons": [
+"event APPEARED (car-grey-2)",
+"event APPROACHING (car-grey-2)"
+]
+},
+"1156": {
+"file": "f01156.jpg",
+"time": "2019-09-05T14:26:14.200000",
+"reasons": [
+"event LEFT_VIEW (car-grey-3)"
+]
+},
+"1162": {
+"file": "f01162.jpg",
+"time": "2019-09-05T14:26:15.400000",
+"reasons": [
+"event LEFT_VIEW (car-unknown-6)"
+]
+},
+"1169": {
+"file": "f01169.jpg",
+"time": "2019-09-05T14:26:16.800000",
+"reasons": [
+"every 5 s"
+]
+},
+"1170": {
+"file": "f01170.jpg",
+"time": "2019-09-05T14:26:17",
+"reasons": [
+"event LEFT_VIEW (car-grey-2)"
+]
+},
+"1173": {
+"file": "f01173.jpg",
+"time": "2019-09-05T14:26:17.600000",
+"reasons": [
+"event LEFT_VIEW (car-unknown-4)"
+]
+},
+"1194": {
+"file": "f01194.jpg",
+"time": "2019-09-05T14:26:21.800000",
+"reasons": [
+"every 5 s"
+]
+},
+"1204": {
+"file": "f01204.jpg",
+"time": "2019-09-05T14:26:26.800000",
+"reasons": [
+"every 5 s"
+]
+},
+"1215": {
+"file": "f01215.jpg",
+"time": "2019-09-05T14:26:33.400000",
+"reasons": [
+"every 5 s"
+]
+},
+"1219": {
+"file": "f01219.jpg",
+"time": "2019-09-05T14:26:34.200000",
+"reasons": [
+"event APPEARED (car-blue-1)",
+"event MOVING_AWAY (car-blue-1)"
+]
+},
+"1222": {
+"file": "f01222.jpg",
+"time": "2019-09-05T14:26:34.800000",
+"reasons": [
+"event LEFT_VIEW (car-blue-1)"
+]
+},
+"1240": {
+"file": "f01240.jpg",
+"time": "2019-09-05T14:26:38.400000",
+"reasons": [
+"every 5 s"
+]
+},
+"1251": {
+"file": "f01251.jpg",
+"time": "2019-09-05T14:26:40.600000",
+"reasons": [
+"event APPEARED (car-unknown-1)",
+"event APPROACHING (car-unknown-1)"
+]
+},
+"1252": {
+"file": "f01252.jpg",
+"time": "2019-09-05T14:26:40.800000",
+"reasons": [
+"event APPEARED (car-white-1)",
+"event MOVING_AWAY (car-white-1)"
+]
+},
+"1254": {
+"file": "f01254.jpg",
+"time": "2019-09-05T14:26:41.200000",
+"reasons": [
+"event LEFT_VIEW (car-white-1)"
+]
+},
+"1262": {
+"file": "f01262.jpg",
+"time": "2019-09-05T14:26:42.800000",
+"reasons": [
+"event LEFT_VIEW (car-unknown-1)"
+]
+},
+"1265": {
+"file": "f01265.jpg",
+"time": "2019-09-05T14:26:43.600000",
+"reasons": [
+"every 5 s"
+]
+},
+"1277": {
+"file": "f01277.jpg",
+"time": "2019-09-05T14:26:50.400000",
+"reasons": [
+"event APPEARED (car-unknown-4)",
+"event MOVING_AWAY (car-unknown-4)",
+"every 5 s"
+]
+},
+"1302": {
+"file": "f01302.jpg",
+"time": "2019-09-05T14:26:55.400000",
+"reasons": [
+"event LEFT_VIEW (car-unknown-4)",
+"every 5 s"
+]
+},
+"1320": {
+"file": "f01320.jpg",
+"time": "2019-09-05T14:26:59",
+"reasons": [
+"event APPEARED (car-unknown-6)",
+"event MOVING_AWAY (car-unknown-6)"
+]
+},
+"1327": {
+"file": "f01327.jpg",
+"time": "2019-09-05T14:27:00.400000",
+"reasons": [
+"every 5 s"
+]
+},
+"1344": {
+"file": "f01344.jpg",
+"time": "2019-09-05T14:27:08.200000",
+"reasons": [
+"every 5 s"
+]
+},
+"1355": {
+"file": "f01355.jpg",
+"time": "2019-09-05T14:27:10.400000",
+"reasons": [
+"event LEFT_VIEW (car-unknown-6)"
+]
+},
+"1369": {
+"file": "f01369.jpg",
+"time": "2019-09-05T14:27:13.200000",
+"reasons": [
+"every 5 s"
+]
+},
+"1388": {
+"file": "f01388.jpg",
+"time": "2019-09-05T14:27:22.400000",
+"reasons": [
+"every 5 s"
+]
+},
+"1390": {
+"file": "f01390.jpg",
+"time": "2019-09-05T14:27:27.600000",
+"reasons": [
+"every 5 s"
+]
+},
+"1411": {
+"file": "f01411.jpg",
+"time": "2019-09-05T14:27:32.600000",
+"reasons": [
+"every 5 s"
+]
+},
+"1436": {
+"file": "f01436.jpg",
+"time": "2019-09-05T14:27:37.600000",
+"reasons": [
+"every 5 s"
+]
+},
+"1461": {
+"file": "f01461.jpg",
+"time": "2019-09-05T14:27:42.600000",
+"reasons": [
+"every 5 s"
+]
+},
+"1475": {
+"file": "f01475.jpg",
+"time": "2019-09-05T14:27:59.200000",
+"reasons": [
+"every 5 s"
+]
+},
+"1497": {
+"file": "f01497.jpg",
+"time": "2019-09-05T14:28:11.600000",
+"reasons": [
+"every 5 s"
+]
+},
+"1522": {
+"file": "f01522.jpg",
+"time": "2019-09-05T14:28:16.600000",
+"reasons": [
+"every 5 s"
+]
+},
+"1527": {
+"file": "f01527.jpg",
+"time": "2019-09-05T14:28:17.600000",
+"reasons": [
+"alert REPEAT_APPEARANCE (car-unknown-1)",
+"event APPEARED (car-unknown-1)"
+]
+},
+"1537": {
+"file": "f01537.jpg",
+"time": "2019-09-05T14:28:19.600000",
+"reasons": [
+"event LEFT_VIEW (car-unknown-1)"
+]
+},
+"1547": {
+"file": "f01547.jpg",
+"time": "2019-09-05T14:28:21.600000",
+"reasons": [
+"every 5 s"
+]
+},
+"1555": {
+"file": "f01555.jpg",
+"time": "2019-09-05T14:28:26.600000",
+"reasons": [
+"every 5 s"
+]
+},
+"1574": {
+"file": "f01574.jpg",
+"time": "2019-09-05T14:28:31.600000",
+"reasons": [
+"every 5 s"
+]
+},
+"1599": {
+"file": "f01599.jpg",
+"time": "2019-09-05T14:28:36.600000",
+"reasons": [
+"every 5 s"
+]
+},
+"1623": {
+"file": "f01623.jpg",
+"time": "2019-09-05T14:28:41.600000",
+"reasons": [
+"every 5 s"
+]
+},
+"1643": {
+"file": "f01643.jpg",
+"time": "2019-09-05T14:28:47.600000",
+"reasons": [
+"every 5 s"
+]
+},
+"1662": {
+"file": "f01662.jpg",
+"time": "2019-09-05T14:28:56.600000",
+"reasons": [
+"every 5 s"
+]
+},
+"1681": {
+"file": "f01681.jpg",
+"time": "2019-09-05T14:29:01.600000",
+"reasons": [
+"every 5 s"
+]
+},
+"1687": {
+"file": "f01687.jpg",
+"time": "2019-09-05T14:29:09.200000",
+"reasons": [
+"every 5 s"
+]
+},
+"1700": {
+"file": "f01700.jpg",
+"time": "2019-09-05T14:29:14.400000",
+"reasons": [
+"every 5 s"
+]
+},
+"1701": {
+"file": "f01701.jpg",
+"time": "2019-09-05T14:29:14.600000",
+"reasons": [
+"event APPEARED (car-white-1)"
+]
+},
+"1703": {
+"file": "f01703.jpg",
+"time": "2019-09-05T14:29:15",
+"reasons": [
+"event LEFT_VIEW (car-white-1)"
+]
+},
+"1704": {
+"file": "f01704.jpg",
+"time": "2019-09-05T14:29:15.200000",
+"reasons": [
+"event APPEARED (car-unknown-6)",
+"event APPROACHING (car-unknown-6)"
+]
+},
+"1721": {
+"file": "f01721.jpg",
+"time": "2019-09-05T14:29:18.600000",
+"reasons": [
+"event MOVING_AWAY (car-unknown-6)"
+]
+},
+"1722": {
+"file": "f01722.jpg",
+"time": "2019-09-05T14:29:18.800000",
+"reasons": [
+"event APPEARED (car-unknown-4)"
+]
+},
+"1725": {
+"file": "f01725.jpg",
+"time": "2019-09-05T14:29:19.400000",
+"reasons": [
+"every 5 s"
+]
+},
+"1731": {
+"file": "f01731.jpg",
+"time": "2019-09-05T14:29:20.600000",
+"reasons": [
+"alert REPEAT_APPEARANCE (car-unknown-5)",
+"event APPEARED (car-unknown-5)",
+"event APPROACHING (car-unknown-5)"
+]
+},
+"1732": {
+"file": "f01732.jpg",
+"time": "2019-09-05T14:29:20.800000",
+"reasons": [
+"alert REPEAT_APPEARANCE (truck-white-2)",
+"event APPEARED (truck-white-2)",
+"event APPROACHING (truck-white-2)",
+"event MOVING_AWAY (truck-white-2)"
+]
+},
+"1734": {
+"file": "f01734.jpg",
+"time": "2019-09-05T14:29:21.200000",
+"reasons": [
+"event APPEARED (car-unknown-3)",
+"event MOVING_AWAY (car-unknown-3)"
+]
+},
+"1742": {
+"file": "f01742.jpg",
+"time": "2019-09-05T14:29:22.800000",
+"reasons": [
+"event APPROACHING (car-unknown-4)"
+]
+},
+"1743": {
+"file": "f01743.jpg",
+"time": "2019-09-05T14:29:23",
+"reasons": [
+"event APPEARED (car-unknown-1)"
+]
+},
+"1745": {
+"file": "f01745.jpg",
+"time": "2019-09-05T14:29:23.400000",
+"reasons": [
+"event LEFT_VIEW (car-unknown-1)",
+"event LEFT_VIEW (car-unknown-3)"
+]
+},
+"1746": {
+"file": "f01746.jpg",
+"time": "2019-09-05T14:29:23.600000",
+"reasons": [
+"event APPEARED (car-blue-1)",
+"event APPROACHING (car-blue-1)",
+"event APPEARED (car-unknown-2)",
+"event APPROACHING (car-unknown-2)"
+]
+},
+"1748": {
+"file": "f01748.jpg",
+"time": "2019-09-05T14:29:24",
+"reasons": [
+"event LEFT_VIEW (car-unknown-2)",
+"event APPEARED (car-unknown-7)",
+"event APPROACHING (car-unknown-7)"
+]
+},
+"1750": {
+"file": "f01750.jpg",
+"time": "2019-09-05T14:29:24.400000",
+"reasons": [
+"alert REPEAT_APPEARANCE (truck-white-1)",
+"event APPEARED (truck-white-1)",
+"every 5 s"
+]
+},
+"1758": {
+"file": "f01758.jpg",
+"time": "2019-09-05T14:29:26",
+"reasons": [
+"event APPEARED (car-white-1)",
+"event APPROACHING (car-white-1)",
+"event MOVING_AWAY (car-white-1)"
+]
+},
+"1760": {
+"file": "f01760.jpg",
+"time": "2019-09-05T14:29:26.400000",
+"reasons": [
+"alert REPEAT_APPEARANCE (car-white-2)",
+"event APPEARED (car-white-2)",
+"event APPROACHING (car-white-2)"
+]
+},
+"1763": {
+"file": "f01763.jpg",
+"time": "2019-09-05T14:29:27",
+"reasons": [
+"event LEFT_VIEW (car-unknown-5)"
+]
+},
+"1767": {
+"file": "f01767.jpg",
+"time": "2019-09-05T14:29:27.800000",
+"reasons": [
+"event APPEARED (car-unknown-8)"
+]
+},
+"1771": {
+"file": "f01771.jpg",
+"time": "2019-09-05T14:29:28.600000",
+"reasons": [
+"event LEFT_VIEW (car-unknown-8)",
+"event LEFT_VIEW (truck-white-2)"
+]
+},
+"1772": {
+"file": "f01772.jpg",
+"time": "2019-09-05T14:29:28.800000",
+"reasons": [
+"event LEFT_VIEW (car-white-2)"
+]
+},
+"1774": {
+"file": "f01774.jpg",
+"time": "2019-09-05T14:29:29.200000",
+"reasons": [
+"event APPROACHING (car-unknown-6)",
+"event LEFT_VIEW (truck-white-1)"
+]
+},
+"1775": {
+"file": "f01775.jpg",
+"time": "2019-09-05T14:29:29.400000",
+"reasons": [
+"alert REPEAT_APPEARANCE (truck-unknown-2)",
+"event APPEARED (truck-unknown-2)",
+"event APPROACHING (truck-unknown-2)",
+"every 5 s"
+]
+},
+"1776": {
+"file": "f01776.jpg",
+"time": "2019-09-05T14:29:29.600000",
+"reasons": [
+"event MOVING_AWAY (car-unknown-4)"
+]
+},
+"1784": {
+"file": "f01784.jpg",
+"time": "2019-09-05T14:29:31.200000",
+"reasons": [
+"event APPEARED (car-grey-1)"
+]
+},
+"1785": {
+"file": "f01785.jpg",
+"time": "2019-09-05T14:29:31.400000",
+"reasons": [
+"event MOVING_AWAY (car-unknown-7)"
+]
+},
+"1795": {
+"file": "f01795.jpg",
+"time": "2019-09-05T14:29:33.400000",
+"reasons": [
+"event LEFT_VIEW (car-grey-1)"
+]
+},
+"1796": {
+"file": "f01796.jpg",
+"time": "2019-09-05T14:29:33.600000",
+"reasons": [
+"event APPEARED (truck-grey-1)"
+]
+},
+"1797": {
+"file": "f01797.jpg",
+"time": "2019-09-05T14:29:33.800000",
+"reasons": [
+"event LEFT_VIEW (car-white-1)"
+]
+},
+"1798": {
+"file": "f01798.jpg",
+"time": "2019-09-05T14:29:34",
+"reasons": [
+"event LEFT_VIEW (truck-grey-1)"
+]
+},
+"1799": {
+"file": "f01799.jpg",
+"time": "2019-09-05T14:29:34.200000",
+"reasons": [
+"event LEFT_VIEW (car-unknown-6)"
+]
+},
+"1800": {
+"file": "f01800.jpg",
+"time": "2019-09-05T14:29:34.400000",
+"reasons": [
+"event APPROACHING (car-unknown-7)",
+"every 5 s"
+]
+},
+"1802": {
+"file": "f01802.jpg",
+"time": "2019-09-05T14:29:34.800000",
+"reasons": [
+"event LEFT_VIEW (car-blue-1)"
+]
+},
+"1808": {
+"file": "f01808.jpg",
+"time": "2019-09-05T14:29:36",
+"reasons": [
+"event APPEARED (car-blue-3)",
+"event MOVING_AWAY (car-blue-3)",
+"event APPROACHING (car-blue-3)"
+]
+},
+"1819": {
+"file": "f01819.jpg",
+"time": "2019-09-05T14:29:38.200000",
+"reasons": [
+"alert REPEAT_APPEARANCE (car-red-3)",
+"event APPEARED (car-red-3)",
+"event MOVING_AWAY (car-red-3)",
+"event APPROACHING (car-red-3)"
+]
+},
+"1825": {
+"file": "f01825.jpg",
+"time": "2019-09-05T14:29:39.400000",
+"reasons": [
+"event LEFT_VIEW (truck-unknown-2)",
+"every 5 s"
+]
+},
+"1827": {
+"file": "f01827.jpg",
+"time": "2019-09-05T14:29:39.800000",
+"reasons": [
+"event LEFT_VIEW (car-blue-3)"
+]
+},
+"1838": {
+"file": "f01838.jpg",
+"time": "2019-09-05T14:29:42",
+"reasons": [
+"event LEFT_VIEW (car-red-3)"
+]
+},
+"1850": {
+"file": "f01850.jpg",
+"time": "2019-09-05T14:29:44.400000",
+"reasons": [
+"every 5 s"
+]
+},
+"1852": {
+"file": "f01852.jpg",
+"time": "2019-09-05T14:29:44.800000",
+"reasons": [
+"event APPEARED (car-blue-1)"
+]
+},
+"1854": {
+"file": "f01854.jpg",
+"time": "2019-09-05T14:29:45.200000",
+"reasons": [
+"event APPEARED (truck-white-2)",
+"event APPROACHING (truck-white-2)"
+]
+},
+"1860": {
+"file": "f01860.jpg",
+"time": "2019-09-05T14:29:46.400000",
+"reasons": [
+"event APPEARED (car-unknown-6)"
+]
+},
+"1861": {
+"file": "f01861.jpg",
+"time": "2019-09-05T14:29:46.600000",
+"reasons": [
+"event MOVING_AWAY (car-unknown-7)"
+]
+},
+"1862": {
+"file": "f01862.jpg",
+"time": "2019-09-05T14:29:46.800000",
+"reasons": [
+"event MOVING_AWAY (car-blue-1)"
+]
+},
+"1864": {
+"file": "f01864.jpg",
+"time": "2019-09-05T14:29:47.200000",
+"reasons": [
+"alert REPEAT_APPEARANCE (car-grey-6)",
+"event APPEARED (car-grey-6)",
+"event MOVING_AWAY (car-grey-6)",
+"event APPROACHING (car-grey-6)"
+]
+},
+"1865": {
+"file": "f01865.jpg",
+"time": "2019-09-05T14:29:47.400000",
+"reasons": [
+"event APPROACHING (car-unknown-4)"
+]
+},
+"1867": {
+"file": "f01867.jpg",
+"time": "2019-09-05T14:29:47.800000",
+"reasons": [
+"event STOPPED (truck-white-2)"
+]
+},
+"1869": {
+"file": "f01869.jpg",
+"time": "2019-09-05T14:29:48.200000",
+"reasons": [
+"event STOPPED (car-grey-6)"
+]
+},
+"1870": {
+"file": "f01870.jpg",
+"time": "2019-09-05T14:29:48.400000",
+"reasons": [
+"event APPEARED (car-unknown-8)",
+"event APPROACHING (car-unknown-8)"
+]
+},
+"1872": {
+"file": "f01872.jpg",
+"time": "2019-09-05T14:29:48.800000",
+"reasons": [
+"event APPEARED (truck-grey-1)",
+"event APPROACHING (truck-grey-1)"
+]
+},
+"1875": {
+"file": "f01875.jpg",
+"time": "2019-09-05T14:29:49.400000",
+"reasons": [
+"every 5 s"
+]
+},
+"1894": {
+"file": "f01894.jpg",
+"time": "2019-09-05T14:29:53.200000",
+"reasons": [
+"event LEFT_VIEW (car-unknown-6)",
+"event APPROACHING (car-unknown-7)"
+]
+},
+"1900": {
+"file": "f01900.jpg",
+"time": "2019-09-05T14:29:54.400000",
+"reasons": [
+"event APPEARED (car-grey-1)",
+"event APPEARED (car-grey-3)",
+"event APPROACHING (car-grey-3)",
+"every 5 s"
+]
+},
+"1908": {
+"file": "f01908.jpg",
+"time": "2019-09-05T14:29:56",
+"reasons": [
+"alert REPEAT_APPEARANCE (car-blue-2)",
+"event APPEARED (car-blue-2)",
+"event MOVING_AWAY (car-blue-2)"
+]
+},
+"1918": {
+"file": "f01918.jpg",
+"time": "2019-09-05T14:29:58",
+"reasons": [
+"event APPEARED (car-unknown-2)",
+"event MOVING_AWAY (car-unknown-2)",
+"event LEFT_VIEW (truck-grey-1)"
+]
+},
+"1920": {
+"file": "f01920.jpg",
+"time": "2019-09-05T14:29:58.400000",
+"reasons": [
+"event APPROACHING (car-blue-1)"
+]
+},
+"1923": {
+"file": "f01923.jpg",
+"time": "2019-09-05T14:29:59",
+"reasons": [
+"alert REPEAT_APPEARANCE (car-grey-5)",
+"event APPEARED (car-grey-5)",
+"event MOVING_AWAY (car-grey-5)"
+]
+},
+"1925": {
+"file": "f01925.jpg",
+"time": "2019-09-05T14:29:59.400000",
+"reasons": [
+"every 5 s"
+]
+},
+"1927": {
+"file": "f01927.jpg",
+"time": "2019-09-05T14:29:59.800000",
+"reasons": [
+"event APPEARED (truck-white-1)",
+"event APPROACHING (truck-white-1)"
+]
+},
+"1928": {
+"file": "f01928.jpg",
+"time": "2019-09-05T14:30:00",
+"reasons": [
+"event APPEARED (car-white-2)",
+"event MOVING_AWAY (car-white-2)"
+]
+},
+"1929": {
+"file": "f01929.jpg",
+"time": "2019-09-05T14:30:00.200000",
+"reasons": [
+"event LEFT_VIEW (car-grey-5)",
+"event MOVING_AWAY (car-unknown-4)",
+"event LEFT_VIEW (truck-white-1)"
+]
+},
+"1934": {
+"file": "f01934.jpg",
+"time": "2019-09-05T14:30:01.200000",
+"reasons": [
+"alert REPEAT_APPEARANCE (car-white-3)",
+"event APPEARED (car-white-3)",
+"event APPROACHING (car-white-3)"
+]
+},
+"1935": {
+"file": "f01935.jpg",
+"time": "2019-09-05T14:30:01.400000",
+"reasons": [
+"event MOVING_AWAY (car-unknown-8)"
+]
+},
+"1937": {
+"file": "f01937.jpg",
+"time": "2019-09-05T14:30:01.800000",
+"reasons": [
+"event LEFT_VIEW (car-grey-1)"
+]
+},
+"1941": {
+"file": "f01941.jpg",
+"time": "2019-09-05T14:30:02.600000",
+"reasons": [
+"event LEFT_VIEW (car-blue-2)"
+]
+},
+"1946": {
+"file": "f01946.jpg",
+"time": "2019-09-05T14:30:03.600000",
+"reasons": [
+"event LEFT_VIEW (car-grey-3)"
+]
+},
+"1950": {
+"file": "f01950.jpg",
+"time": "2019-09-05T14:30:04.400000",
+"reasons": [
+"event APPROACHING (car-unknown-2)",
+"every 5 s"
+]
+},
+"1959": {
+"file": "f01959.jpg",
+"time": "2019-09-05T14:30:06.200000",
+"reasons": [
+"event APPEARED (car-unknown-5)"
+]
+},
+"1961": {
+"file": "f01961.jpg",
+"time": "2019-09-05T14:30:06.600000",
+"reasons": [
+"event MOVING_AWAY (car-unknown-7)"
+]
+},
+"1965": {
+"file": "f01965.jpg",
+"time": "2019-09-05T14:30:07.400000",
+"reasons": [
+"event LEFT_VIEW (car-grey-6)",
+"event MOVING_AWAY (car-unknown-2)"
+]
+},
+"1970": {
+"file": "f01970.jpg",
+"time": "2019-09-05T14:30:08.400000",
+"reasons": [
+"event LEFT_VIEW (car-unknown-5)",
+"event LEFT_VIEW (car-white-2)"
+]
+},
+"1975": {
+"file": "f01975.jpg",
+"time": "2019-09-05T14:30:09.400000",
+"reasons": [
+"every 5 s"
+]
+},
+"1983": {
+"file": "f01983.jpg",
+"time": "2019-09-05T14:30:11",
+"reasons": [
+"event LEFT_VIEW (car-white-3)"
+]
+},
+"1999": {
+"file": "f01999.jpg",
+"time": "2019-09-05T14:30:14.200000",
+"reasons": [
+"event APPROACHING (car-unknown-2)"
+]
+},
+"2000": {
+"file": "f02000.jpg",
+"time": "2019-09-05T14:30:14.400000",
+"reasons": [
+"event APPEARED (truck-white-1)",
+"event MOVING_AWAY (truck-white-1)",
+"every 5 s"
+]
+},
+"2002": {
+"file": "f02002.jpg",
+"time": "2019-09-05T14:30:14.800000",
+"reasons": [
+"event LEFT_VIEW (car-unknown-4)"
+]
+},
+"2004": {
+"file": "f02004.jpg",
+"time": "2019-09-05T14:30:15.200000",
+"reasons": [
+"event MOVING_AWAY (car-blue-1)",
+"event LEFT_VIEW (car-unknown-8)"
+]
+},
+"2006": {
+"file": "f02006.jpg",
+"time": "2019-09-05T14:30:15.600000",
+"reasons": [
+"alert REPEAT_APPEARANCE (truck-blue-1)",
+"event APPEARED (truck-blue-1)"
+]
+},
+"2009": {
+"file": "f02009.jpg",
+"time": "2019-09-05T14:30:16.200000",
+"reasons": [
+"event LEFT_VIEW (truck-blue-1)"
+]
+},
+"2010": {
+"file": "f02010.jpg",
+"time": "2019-09-05T14:30:16.400000",
+"reasons": [
+"event APPEARED (car-blue-2)",
+"event APPROACHING (car-blue-2)"
+]
+},
+"2020": {
+"file": "f02020.jpg",
+"time": "2019-09-05T14:30:18.400000",
+"reasons": [
+"event LEFT_VIEW (truck-white-2)"
+]
+},
+"2022": {
+"file": "f02022.jpg",
+"time": "2019-09-05T14:30:18.800000",
+"reasons": [
+"event APPROACHING (car-unknown-7)"
+]
+},
+"2025": {
+"file": "f02025.jpg",
+"time": "2019-09-05T14:30:19.400000",
+"reasons": [
+"event LEFT_VIEW (truck-white-1)",
+"every 5 s"
+]
+},
+"2026": {
+"file": "f02026.jpg",
+"time": "2019-09-05T14:30:19.600000",
+"reasons": [
+"event APPEARED (car-blue-3)"
+]
+},
+"2028": {
+"file": "f02028.jpg",
+"time": "2019-09-05T14:30:20",
+"reasons": [
+"event LEFT_VIEW (car-blue-1)",
+"event LEFT_VIEW (car-blue-3)"
+]
+},
+"2029": {
+"file": "f02029.jpg",
+"time": "2019-09-05T14:30:20.200000",
+"reasons": [
+"event LEFT_VIEW (car-blue-2)"
+]
+},
+"2038": {
+"file": "f02038.jpg",
+"time": "2019-09-05T14:30:22",
+"reasons": [
+"alert REPEAT_APPEARANCE (person-light-2)",
+"event APPEARED (car-white-2)",
+"event APPROACHING (car-white-2)",
+"event APPEARED (person-light-2)",
+"event MOVING_AWAY (person-light-2)"
+]
+},
+"2048": {
+"file": "f02048.jpg",
+"time": "2019-09-05T14:30:24",
+"reasons": [
+"event LEFT_VIEW (person-light-2)"
+]
+},
+"2050": {
+"file": "f02050.jpg",
+"time": "2019-09-05T14:30:24.400000",
+"reasons": [
+"every 5 s"
+]
+},
+"2053": {
+"file": "f02053.jpg",
+"time": "2019-09-05T14:30:25.200000",
+"reasons": [
+"event APPEARED (car-grey-6)",
+"event MOVING_AWAY (car-grey-6)"
+]
+},
+"2057": {
+"file": "f02057.jpg",
+"time": "2019-09-05T14:30:26",
+"reasons": [
+"event APPEARED (car-unknown-8)",
+"event APPROACHING (car-unknown-8)",
+"event MOVING_AWAY (car-unknown-8)"
+]
+},
+"2058": {
+"file": "f02058.jpg",
+"time": "2019-09-05T14:30:26.200000",
+"reasons": [
+"event APPEARED (car-unknown-6)"
+]
+},
+"2060": {
+"file": "f02060.jpg",
+"time": "2019-09-05T14:30:26.600000",
+"reasons": [
+"event APPEARED (car-grey-1)",
+"event MOVING_AWAY (car-unknown-2)"
+]
+},
+"2062": {
+"file": "f02062.jpg",
+"time": "2019-09-05T14:30:27",
+"reasons": [
+"event MOVING_AWAY (car-unknown-7)"
+]
+},
+"2064": {
+"file": "f02064.jpg",
+"time": "2019-09-05T14:30:27.400000",
+"reasons": [
+"event APPEARED (car-grey-3)"
+]
+},
+"2065": {
+"file": "f02065.jpg",
+"time": "2019-09-05T14:30:27.600000",
+"reasons": [
+"event MOVING_AWAY (car-unknown-6)"
+]
+},
+"2066": {
+"file": "f02066.jpg",
+"time": "2019-09-05T14:30:27.800000",
+"reasons": [
+"event MOVING_AWAY (car-grey-3)"
+]
+},
+"2068": {
+"file": "f02068.jpg",
+"time": "2019-09-05T14:30:28.200000",
+"reasons": [
+"event APPEARED (truck-unknown-3)",
+"event MOVING_AWAY (truck-unknown-3)"
+]
+},
+"2069": {
+"file": "f02069.jpg",
+"time": "2019-09-05T14:30:28.400000",
+"reasons": [
+"event LEFT_VIEW (car-grey-1)"
+]
+},
+"2074": {
+"file": "f02074.jpg",
+"time": "2019-09-05T14:30:29.400000",
+"reasons": [
+"event APPEARED (car-grey-5)",
+"every 5 s"
+]
+},
+"2076": {
+"file": "f02076.jpg",
+"time": "2019-09-05T14:30:29.800000",
+"reasons": [
+"event APPEARED (car-unknown-4)"
+]
+},
+"2077": {
+"file": "f02077.jpg",
+"time": "2019-09-05T14:30:30",
+"reasons": [
+"event APPROACHING (car-grey-6)",
+"event LEFT_VIEW (car-unknown-7)"
+]
+},
+"2080": {
+"file": "f02080.jpg",
+"time": "2019-09-05T14:30:30.600000",
+"reasons": [
+"event APPROACHING (car-unknown-6)"
+]
+},
+"2099": {
+"file": "f02099.jpg",
+"time": "2019-09-05T14:30:34.400000",
+"reasons": [
+"every 5 s"
+]
+},
+"2102": {
+"file": "f02102.jpg",
+"time": "2019-09-05T14:30:35",
+"reasons": [
+"event LEFT_VIEW (car-grey-5)",
+"event LEFT_VIEW (car-unknown-6)",
+"event LEFT_VIEW (car-unknown-8)"
+]
+},
+"2103": {
+"file": "f02103.jpg",
+"time": "2019-09-05T14:30:35.200000",
+"reasons": [
+"event APPROACHING (car-unknown-2)",
+"event APPEARED (truck-white-2)",
+"event APPROACHING (truck-white-2)",
+"event MOVING_AWAY (truck-white-2)"
+]
+},
+"2104": {
+"file": "f02104.jpg",
+"time": "2019-09-05T14:30:35.400000",
+"reasons": [
+"alert REPEAT_APPEARANCE (car-grey-4)",
+"event APPEARED (car-grey-4)",
+"event MOVING_AWAY (car-grey-4)"
+]
+},
+"2110": {
+"file": "f02110.jpg",
+"time": "2019-09-05T14:30:36.600000",
+"reasons": [
+"alert REPEAT_APPEARANCE (car-grey-2)",
+"event APPEARED (car-grey-2)",
+"event MOVING_AWAY (car-grey-2)",
+"event MOVING_AWAY (car-white-2)"
+]
+},
+"2111": {
+"file": "f02111.jpg",
+"time": "2019-09-05T14:30:36.800000",
+"reasons": [
+"event LEFT_VIEW (car-grey-4)"
+]
+},
+"2113": {
+"file": "f02113.jpg",
+"time": "2019-09-05T14:30:37.200000",
+"reasons": [
+"event LEFT_VIEW (car-grey-2)"
+]
+},
+"2118": {
+"file": "f02118.jpg",
+"time": "2019-09-05T14:30:38.200000",
+"reasons": [
+"event LEFT_VIEW (car-grey-3)",
+"event LEFT_VIEW (car-unknown-4)"
+]
+},
+"2124": {
+"file": "f02124.jpg",
+"time": "2019-09-05T14:30:39.400000",
+"reasons": [
+"every 5 s"
+]
+},
+"2131": {
+"file": "f02131.jpg",
+"time": "2019-09-05T14:30:40.800000",
+"reasons": [
+"event LEFT_VIEW (car-grey-6)",
+"event LEFT_VIEW (truck-white-2)"
+]
+},
+"2135": {
+"file": "f02135.jpg",
+"time": "2019-09-05T14:30:41.800000",
+"reasons": [
+"event LEFT_VIEW (car-unknown-2)"
+]
+},
+"2145": {
+"file": "f02145.jpg",
+"time": "2019-09-05T14:30:43.800000",
+"reasons": [
+"event LEFT_VIEW (truck-unknown-3)"
+]
+},
+"2148": {
+"file": "f02148.jpg",
+"time": "2019-09-05T14:30:44.400000",
+"reasons": [
+"every 5 s"
+]
+},
+"2158": {
+"file": "f02158.jpg",
+"time": "2019-09-05T14:30:46.400000",
+"reasons": [
+"event LEFT_VIEW (car-white-2)"
+]
+},
+"2173": {
+"file": "f02173.jpg",
+"time": "2019-09-05T14:30:49.400000",
+"reasons": [
+"every 5 s"
+]
+},
+"2189": {
+"file": "f02189.jpg",
+"time": "2019-09-05T14:30:52.600000",
+"reasons": [
+"event APPEARED (car-blue-1)",
+"event APPROACHING (car-blue-1)",
+"event MOVING_AWAY (car-blue-1)"
+]
+},
+"2191": {
+"file": "f02191.jpg",
+"time": "2019-09-05T14:30:53",
+"reasons": [
+"event APPEARED (car-grey-2)"
+]
+},
+"2192": {
+"file": "f02192.jpg",
+"time": "2019-09-05T14:30:53.200000",
+"reasons": [
+"event APPEARED (car-white-1)",
+"event APPROACHING (car-white-1)"
+]
+},
+"2193": {
+"file": "f02193.jpg",
+"time": "2019-09-05T14:30:53.400000",
+"reasons": [
+"event LEFT_VIEW (car-grey-2)"
+]
+},
+"2194": {
+"file": "f02194.jpg",
+"time": "2019-09-05T14:30:53.600000",
+"reasons": [
+"event APPEARED (car-white-3)",
+"event MOVING_AWAY (car-white-3)",
+"event STOPPED (car-white-3)"
+]
+},
+"2197": {
+"file": "f02197.jpg",
+"time": "2019-09-05T14:30:54.200000",
+"reasons": [
+"event APPEARED (car-grey-5)",
+"event APPROACHING (car-grey-5)"
+]
+},
+"2198": {
+"file": "f02198.jpg",
+"time": "2019-09-05T14:30:54.400000",
+"reasons": [
+"every 5 s"
+]
+},
+"2200": {
+"file": "f02200.jpg",
+"time": "2019-09-05T14:30:54.800000",
+"reasons": [
+"event APPEARED (car-unknown-7)",
+"event APPROACHING (car-unknown-7)",
+"event MOVING_AWAY (car-unknown-7)"
+]
+},
+"2205": {
+"file": "f02205.jpg",
+"time": "2019-09-05T14:30:55.800000",
+"reasons": [
+"event APPEARED (truck-white-2)",
+"event STOPPED (truck-white-2)"
+]
+},
+"2211": {
+"file": "f02211.jpg",
+"time": "2019-09-05T14:30:57",
+"reasons": [
+"event APPEARED (car-unknown-2)",
+"event MOVING_AWAY (car-unknown-2)"
+]
+},
+"2212": {
+"file": "f02212.jpg",
+"time": "2019-09-05T14:30:57.200000",
+"reasons": [
+"event APPEARED (car-unknown-4)",
+"event APPROACHING (car-unknown-4)",
+"event MOVING_AWAY (car-unknown-4)"
+]
+},
+"2223": {
+"file": "f02223.jpg",
+"time": "2019-09-05T14:30:59.400000",
+"reasons": [
+"event MOVING_AWAY (car-grey-5)",
+"every 5 s"
+]
+},
+"2227": {
+"file": "f02227.jpg",
+"time": "2019-09-05T14:31:00.200000",
+"reasons": [
+"event LEFT_VIEW (car-blue-1)"
+]
+},
+"2228": {
+"file": "f02228.jpg",
+"time": "2019-09-05T14:31:00.400000",
+"reasons": [
+"alert REPEAT_APPEARANCE (truck-unknown-4)",
+"event APPEARED (truck-unknown-4)",
+"event APPROACHING (truck-unknown-4)"
+]
+},
+"2232": {
+"file": "f02232.jpg",
+"time": "2019-09-05T14:31:01.200000",
+"reasons": [
+"event APPEARED (car-red-3)",
+"event MOVING_AWAY (car-red-3)"
+]
+},
+"2244": {
+"file": "f02244.jpg",
+"time": "2019-09-05T14:31:03.600000",
+"reasons": [
+"event APPEARED (car-grey-4)",
+"event APPROACHING (car-grey-4)"
+]
+},
+"2248": {
+"file": "f02248.jpg",
+"time": "2019-09-05T14:31:04.400000",
+"reasons": [
+"every 5 s"
+]
+},
+"2249": {
+"file": "f02249.jpg",
+"time": "2019-09-05T14:31:04.600000",
+"reasons": [
+"event LEFT_VIEW (car-unknown-7)"
+]
+},
+"2252": {
+"file": "f02252.jpg",
+"time": "2019-09-05T14:31:05.200000",
+"reasons": [
+"event MOVING_AWAY (car-white-1)"
+]
+},
+"2254": {
+"file": "f02254.jpg",
+"time": "2019-09-05T14:31:05.600000",
+"reasons": [
+"event APPEARED (car-unknown-5)",
+"event MOVING_AWAY (car-unknown-5)"
+]
+},
+"2257": {
+"file": "f02257.jpg",
+"time": "2019-09-05T14:31:06.200000",
+"reasons": [
+"event LEFT_VIEW (car-grey-5)"
+]
+},
+"2262": {
+"file": "f02262.jpg",
+"time": "2019-09-05T14:31:07.200000",
+"reasons": [
+"alert REPEAT_APPEARANCE (truck-blue-2)",
+"event APPEARED (truck-blue-2)"
+]
+},
+"2264": {
+"file": "f02264.jpg",
+"time": "2019-09-05T14:31:07.600000",
+"reasons": [
+"event LEFT_VIEW (car-unknown-2)"
+]
+},
+"2270": {
+"file": "f02270.jpg",
+"time": "2019-09-05T14:31:08.800000",
+"reasons": [
+"alert REPEAT_APPEARANCE (truck-grey-1)",
+"event APPEARED (truck-grey-1)"
+]
+},
+"2273": {
+"file": "f02273.jpg",
+"time": "2019-09-05T14:31:09.400000",
+"reasons": [
+"every 5 s"
+]
+},
+"2274": {
+"file": "f02274.jpg",
+"time": "2019-09-05T14:31:09.600000",
+"reasons": [
+"event LEFT_VIEW (truck-unknown-4)"
+]
+},
+"2275": {
+"file": "f02275.jpg",
+"time": "2019-09-05T14:31:09.800000",
+"reasons": [
+"event LEFT_VIEW (car-red-3)"
+]
+},
+"2276": {
+"file": "f02276.jpg",
+"time": "2019-09-05T14:31:10",
+"reasons": [
+"event APPEARED (car-grey-2)",
+"event APPROACHING (car-grey-2)"
+]
+},
+"2283": {
+"file": "f02283.jpg",
+"time": "2019-09-05T14:31:11.400000",
+"reasons": [
+"event LEFT_VIEW (truck-grey-1)"
+]
+},
+"2284": {
+"file": "f02284.jpg",
+"time": "2019-09-05T14:31:11.600000",
+"reasons": [
+"event LEFT_VIEW (car-grey-4)"
+]
+},
+"2287": {
+"file": "f02287.jpg",
+"time": "2019-09-05T14:31:12.200000",
+"reasons": [
+"event LEFT_VIEW (truck-blue-2)"
+]
+},
+"2290": {
+"file": "f02290.jpg",
+"time": "2019-09-05T14:31:13",
+"reasons": [
+"event LEFT_VIEW (truck-white-2)"
+]
+},
+"2297": {
+"file": "f02297.jpg",
+"time": "2019-09-05T14:31:14.400000",
+"reasons": [
+"every 5 s"
+]
+},
+"2298": {
+"file": "f02298.jpg",
+"time": "2019-09-05T14:31:14.600000",
+"reasons": [
+"event APPEARED (car-unknown-6)"
+]
+},
+"2299": {
+"file": "f02299.jpg",
+"time": "2019-09-05T14:31:14.800000",
+"reasons": [
+"event MOVING_AWAY (car-unknown-6)",
+"event APPROACHING (car-white-3)"
+]
+},
+"2309": {
+"file": "f02309.jpg",
+"time": "2019-09-05T14:31:16.800000",
+"reasons": [
+"event MOVING_AWAY (car-grey-2)"
+]
+},
+"2310": {
+"file": "f02310.jpg",
+"time": "2019-09-05T14:31:17",
+"reasons": [
+"event APPEARED (car-grey-3)",
+"event APPROACHING (car-grey-3)"
+]
+},
+"2313": {
+"file": "f02313.jpg",
+"time": "2019-09-05T14:31:17.600000",
+"reasons": [
+"event APPROACHING (car-unknown-5)"
+]
+},
+"2315": {
+"file": "f02315.jpg",
+"time": "2019-09-05T14:31:18",
+"reasons": [
+"event APPEARED (car-blue-3)",
+"event MOVING_AWAY (car-blue-3)"
+]
+},
+"2317": {
+"file": "f02317.jpg",
+"time": "2019-09-05T14:31:18.400000",
+"reasons": [
+"event LEFT_VIEW (car-blue-3)",
+"event LEFT_VIEW (car-unknown-4)"
+]
+},
+"2319": {
+"file": "f02319.jpg",
+"time": "2019-09-05T14:31:18.800000",
+"reasons": [
+"event APPEARED (car-unknown-8)",
+"event APPROACHING (car-unknown-8)"
+]
+},
+"2320": {
+"file": "f02320.jpg",
+"time": "2019-09-05T14:31:19",
+"reasons": [
+"event APPEARED (car-blue-2)"
+]
+},
+"2322": {
+"file": "f02322.jpg",
+"time": "2019-09-05T14:31:19.400000",
+"reasons": [
+"every 5 s"
+]
+},
+"2323": {
+"file": "f02323.jpg",
+"time": "2019-09-05T14:31:19.600000",
+"reasons": [
+"event APPEARED (car-blue-1)",
+"event APPROACHING (car-blue-1)",
+"event APPEARED (car-grey-5)",
+"event APPROACHING (car-grey-5)",
+"event APPROACHING (car-white-1)"
+]
+},
+"2324": {
+"file": "f02324.jpg",
+"time": "2019-09-05T14:31:19.800000",
+"reasons": [
+"event STOPPED (car-grey-5)"
+]
+},
+"2325": {
+"file": "f02325.jpg",
+"time": "2019-09-05T14:31:20",
+"reasons": [
+"event LEFT_VIEW (car-white-3)"
+]
+},
+"2334": {
+"file": "f02334.jpg",
+"time": "2019-09-05T14:31:21.800000",
+"reasons": [
+"event LEFT_VIEW (car-blue-1)"
+]
+},
+"2336": {
+"file": "f02336.jpg",
+"time": "2019-09-05T14:31:22.200000",
+"reasons": [
+"event APPEARED (truck-unknown-3)",
+"event STOPPED (truck-unknown-3)"
+]
+},
+"2337": {
+"file": "f02337.jpg",
+"time": "2019-09-05T14:31:22.400000",
+"reasons": [
+"event APPEARED (car-grey-4)",
+"event MOVING_AWAY (car-grey-4)"
+]
+},
+"2343": {
+"file": "f02343.jpg",
+"time": "2019-09-05T14:31:23.800000",
+"reasons": [
+"event APPEARED (car-grey-6)",
+"event MOVING_AWAY (car-grey-6)"
+]
+},
+"2346": {
+"file": "f02346.jpg",
+"time": "2019-09-05T14:31:24.400000",
+"reasons": [
+"every 5 s"
+]
+},
+"2347": {
+"file": "f02347.jpg",
+"time": "2019-09-05T14:31:24.600000",
+"reasons": [
+"event LEFT_VIEW (car-grey-2)"
+]
+},
+"2352": {
+"file": "f02352.jpg",
+"time": "2019-09-05T14:31:25.600000",
+"reasons": [
+"event MOVING_AWAY (car-blue-2)",
+"event LEFT_VIEW (car-grey-3)"
+]
+},
+"2353": {
+"file": "f02353.jpg",
+"time": "2019-09-05T14:31:25.800000",
+"reasons": [
+"event APPROACHING (car-grey-6)"
+]
+},
+"2354": {
+"file": "f02354.jpg",
+"time": "2019-09-05T14:31:26",
+"reasons": [
+"event LEFT_VIEW (car-unknown-6)"
+]
+},
+"2359": {
+"file": "f02359.jpg",
+"time": "2019-09-05T14:31:27",
+"reasons": [
+"event LEFT_VIEW (car-grey-4)"
+]
+},
+"2363": {
+"file": "f02363.jpg",
+"time": "2019-09-05T14:31:27.800000",
+"reasons": [
+"event MOVING_AWAY (car-unknown-5)"
+]
+},
+"2371": {
+"file": "f02371.jpg",
+"time": "2019-09-05T14:31:29.400000",
+"reasons": [
+"every 5 s"
+]
+},
+"2374": {
+"file": "f02374.jpg",
+"time": "2019-09-05T14:31:30",
+"reasons": [
+"event LEFT_VIEW (car-white-1)"
+]
+},
+"2386": {
+"file": "f02386.jpg",
+"time": "2019-09-05T14:31:32.600000",
+"reasons": [
+"event MOVING_AWAY (car-unknown-8)"
+]
+},
+"2390": {
+"file": "f02390.jpg",
+"time": "2019-09-05T14:31:33.400000",
+"reasons": [
+"event APPEARED (truck-grey-1)"
+]
+},
+"2392": {
+"file": "f02392.jpg",
+"time": "2019-09-05T14:31:33.800000",
+"reasons": [
+"event LEFT_VIEW (truck-grey-1)"
+]
+},
+"2395": {
+"file": "f02395.jpg",
+"time": "2019-09-05T14:31:34.400000",
+"reasons": [
+"every 5 s"
+]
+},
+"2402": {
+"file": "f02402.jpg",
+"time": "2019-09-05T14:31:35.800000",
+"reasons": [
+"event APPROACHING (car-unknown-5)"
+]
+},
+"2408": {
+"file": "f02408.jpg",
+"time": "2019-09-05T14:31:37",
+"reasons": [
+"event LEFT_VIEW (car-blue-2)"
+]
+},
+"2420": {
+"file": "f02420.jpg",
+"time": "2019-09-05T14:31:39.400000",
+"reasons": [
+"event MOVING_AWAY (car-grey-6)",
+"every 5 s"
+]
+},
+"2422": {
+"file": "f02422.jpg",
+"time": "2019-09-05T14:31:39.800000",
+"reasons": [
+"event LEFT_VIEW (car-unknown-5)"
+]
+},
+"2424": {
+"file": "f02424.jpg",
+"time": "2019-09-05T14:31:40.200000",
+"reasons": [
+"event APPEARED (car-grey-2)",
+"event APPROACHING (car-grey-2)",
+"event MOVING_AWAY (car-grey-2)"
+]
+},
+"2429": {
+"file": "f02429.jpg",
+"time": "2019-09-05T14:31:41.200000",
+"reasons": [
+"event LEFT_VIEW (car-grey-5)"
+]
+},
+"2430": {
+"file": "f02430.jpg",
+"time": "2019-09-05T14:31:41.400000",
+"reasons": [
+"event APPEARED (car-unknown-6)",
+"event APPROACHING (car-unknown-6)"
+]
+},
+"2434": {
+"file": "f02434.jpg",
+"time": "2019-09-05T14:31:42.200000",
+"reasons": [
+"event LEFT_VIEW (car-unknown-6)"
+]
+},
+"2440": {
+"file": "f02440.jpg",
+"time": "2019-09-05T14:31:43.400000",
+"reasons": [
+"event LEFT_VIEW (truck-unknown-3)"
+]
+},
+"2442": {
+"file": "f02442.jpg",
+"time": "2019-09-05T14:31:43.800000",
+"reasons": [
+"event LEFT_VIEW (car-grey-2)"
+]
+},
+"2445": {
+"file": "f02445.jpg",
+"time": "2019-09-05T14:31:44.400000",
+"reasons": [
+"event LEFT_VIEW (car-unknown-8)",
+"every 5 s"
+]
+},
+"2449": {
+"file": "f02449.jpg",
+"time": "2019-09-05T14:31:45.200000",
+"reasons": [
+"event APPEARED (car-grey-1)",
+"event MOVING_AWAY (car-grey-1)"
+]
+},
+"2466": {
+"file": "f02466.jpg",
+"time": "2019-09-05T14:31:48.800000",
+"reasons": [
+"event APPEARED (truck-unknown-2)"
+]
+},
+"2469": {
+"file": "f02469.jpg",
+"time": "2019-09-05T14:31:49.400000",
+"reasons": [
+"every 5 s"
+]
+},
+"2470": {
+"file": "f02470.jpg",
+"time": "2019-09-05T14:31:49.600000",
+"reasons": [
+"event APPEARED (truck-grey-1)"
+]
+},
+"2471": {
+"file": "f02471.jpg",
+"time": "2019-09-05T14:31:49.800000",
+"reasons": [
+"event MOVING_AWAY (truck-grey-1)"
+]
+},
+"2472": {
+"file": "f02472.jpg",
+"time": "2019-09-05T14:31:50",
+"reasons": [
+"event LEFT_VIEW (truck-unknown-2)"
+]
+},
+"2488": {
+"file": "f02488.jpg",
+"time": "2019-09-05T14:31:53.200000",
+"reasons": [
+"event LEFT_VIEW (car-grey-1)"
+]
+},
+"2491": {
+"file": "f02491.jpg",
+"time": "2019-09-05T14:31:53.800000",
+"reasons": [
+"event LEFT_VIEW (car-grey-6)"
+]
+},
+"2494": {
+"file": "f02494.jpg",
+"time": "2019-09-05T14:31:54.400000",
+"reasons": [
+"every 5 s"
+]
+},
+"2503": {
+"file": "f02503.jpg",
+"time": "2019-09-05T14:31:56.200000",
+"reasons": [
+"event APPEARED (car-blue-1)",
+"event MOVING_AWAY (car-blue-1)"
+]
+},
+"2518": {
+"file": "f02518.jpg",
+"time": "2019-09-05T14:31:59.200000",
+"reasons": [
+"event APPEARED (car-grey-5)",
+"event APPROACHING (car-grey-5)"
+]
+},
+"2519": {
+"file": "f02519.jpg",
+"time": "2019-09-05T14:31:59.400000",
+"reasons": [
+"every 5 s"
+]
+},
+"2520": {
+"file": "f02520.jpg",
+"time": "2019-09-05T14:31:59.600000",
+"reasons": [
+"event APPEARED (car-grey-2)",
+"event APPROACHING (car-grey-2)"
+]
+},
+"2522": {
+"file": "f02522.jpg",
+"time": "2019-09-05T14:32:00",
+"reasons": [
+"event APPEARED (person-light-1)",
+"event APPROACHING (truck-grey-1)"
+]
+},
+"2530": {
+"file": "f02530.jpg",
+"time": "2019-09-05T14:32:01.600000",
+"reasons": [
+"event LEFT_VIEW (person-light-1)"
+]
+},
+"2531": {
+"file": "f02531.jpg",
+"time": "2019-09-05T14:32:01.800000",
+"reasons": [
+"event APPEARED (car-unknown-6)"
+]
+},
+"2532": {
+"file": "f02532.jpg",
+"time": "2019-09-05T14:32:02",
+"reasons": [
+"event MOVING_AWAY (car-unknown-6)"
+]
+},
+"2537": {
+"file": "f02537.jpg",
+"time": "2019-09-05T14:32:03",
+"reasons": [
+"event APPEARED (person-light-2)",
+"event APPROACHING (person-light-2)"
+]
+},
+"2540": {
+"file": "f02540.jpg",
+"time": "2019-09-05T14:32:03.600000",
+"reasons": [
+"event APPEARED (car-blue-2)",
+"event APPEARED (car-unknown-8)",
+"event APPROACHING (car-unknown-8)"
+]
+},
+"2542": {
+"file": "f02542.jpg",
+"time": "2019-09-05T14:32:04",
+"reasons": [
+"event LEFT_VIEW (car-blue-1)"
+]
+},
+"2543": {
+"file": "f02543.jpg",
+"time": "2019-09-05T14:32:04.200000",
+"reasons": [
+"event LEFT_VIEW (car-blue-2)"
+]
+},
+"2544": {
+"file": "f02544.jpg",
+"time": "2019-09-05T14:32:04.400000",
+"reasons": [
+"every 5 s"
+]
+},
+"2553": {
+"file": "f02553.jpg",
+"time": "2019-09-05T14:32:06.200000",
+"reasons": [
+"event APPROACHING (car-unknown-6)",
+"event APPEARED (truck-unknown-2)",
+"event MOVING_AWAY (truck-unknown-2)"
+]
+},
+"2555": {
+"file": "f02555.jpg",
+"time": "2019-09-05T14:32:06.600000",
+"reasons": [
+"event LEFT_VIEW (truck-unknown-2)"
+]
+},
+"2558": {
+"file": "f02558.jpg",
+"time": "2019-09-05T14:32:07.200000",
+"reasons": [
+"event APPEARED (truck-unknown-4)"
+]
+},
+"2560": {
+"file": "f02560.jpg",
+"time": "2019-09-05T14:32:07.600000",
+"reasons": [
+"event MOVING_AWAY (truck-grey-1)"
+]
+},
+"2567": {
+"file": "f02567.jpg",
+"time": "2019-09-05T14:32:09",
+"reasons": [
+"event APPEARED (car-unknown-5)"
+]
+},
+"2568": {
+"file": "f02568.jpg",
+"time": "2019-09-05T14:32:09.200000",
+"reasons": [
+"event LEFT_VIEW (car-grey-5)",
+"event MOVING_AWAY (car-unknown-5)"
+]
+},
+"2569": {
+"file": "f02569.jpg",
+"time": "2019-09-05T14:32:09.400000",
+"reasons": [
+"every 5 s"
+]
+},
+"2574": {
+"file": "f02574.jpg",
+"time": "2019-09-05T14:32:10.400000",
+"reasons": [
+"event LEFT_VIEW (car-unknown-8)"
+]
+},
+"2575": {
+"file": "f02575.jpg",
+"time": "2019-09-05T14:32:10.600000",
+"reasons": [
+"event LEFT_VIEW (truck-grey-1)"
+]
+},
+"2589": {
+"file": "f02589.jpg",
+"time": "2019-09-05T14:32:13.400000",
+"reasons": [
+"event LEFT_VIEW (car-grey-2)"
+]
+},
+"2590": {
+"file": "f02590.jpg",
+"time": "2019-09-05T14:32:13.600000",
+"reasons": [
+"event APPEARED (car-unknown-1)"
+]
+},
+"2591": {
+"file": "f02591.jpg",
+"time": "2019-09-05T14:32:13.800000",
+"reasons": [
+"event APPEARED (bus-unknown-1)"
+]
+},
+"2594": {
+"file": "f02594.jpg",
+"time": "2019-09-05T14:32:14.400000",
+"reasons": [
+"event LEFT_VIEW (bus-unknown-1)",
+"every 5 s"
+]
+},
+"2609": {
+"file": "f02609.jpg",
+"time": "2019-09-05T14:32:17.400000",
+"reasons": [
+"event APPEARED (car-grey-6)",
+"event APPROACHING (car-grey-6)",
+"event STOPPED (car-unknown-5)",
+"event APPEARED (truck-white-1)",
+"event APPROACHING (truck-white-1)",
+"event MOVING_AWAY (truck-white-1)"
+]
+},
+"2610": {
+"file": "f02610.jpg",
+"time": "2019-09-05T14:32:17.600000",
+"reasons": [
+"event LEFT_VIEW (truck-unknown-4)"
+]
+},
+"2618": {
+"file": "f02618.jpg",
+"time": "2019-09-05T14:32:19.400000",
+"reasons": [
+"event APPEARED (car-white-3)",
+"event MOVING_AWAY (car-white-3)",
+"every 5 s"
+]
+},
+"2620": {
+"file": "f02620.jpg",
+"time": "2019-09-05T14:32:19.800000",
+"reasons": [
+"event APPEARED (car-white-2)",
+"event APPROACHING (car-white-2)"
+]
+},
+"2635": {
+"file": "f02635.jpg",
+"time": "2019-09-05T14:32:22.800000",
+"reasons": [
+"event LEFT_VIEW (truck-white-1)"
+]
+},
+"2637": {
+"file": "f02637.jpg",
+"time": "2019-09-05T14:32:23.200000",
+"reasons": [
+"event APPROACHING (car-white-3)"
+]
+},
+"2640": {
+"file": "f02640.jpg",
+"time": "2019-09-05T14:32:23.800000",
+"reasons": [
+"event MOVING_AWAY (car-unknown-1)"
+]
+},
+"2643": {
+"file": "f02643.jpg",
+"time": "2019-09-05T14:32:24.400000",
+"reasons": [
+"every 5 s"
+]
+},
+"2645": {
+"file": "f02645.jpg",
+"time": "2019-09-05T14:32:24.800000",
+"reasons": [
+"event LEFT_VIEW (car-grey-6)"
+]
+},
+"2657": {
+"file": "f02657.jpg",
+"time": "2019-09-05T14:32:27.200000",
+"reasons": [
+"event MOVING_AWAY (car-unknown-6)"
+]
+},
+"2668": {
+"file": "f02668.jpg",
+"time": "2019-09-05T14:32:29.400000",
+"reasons": [
+"event APPEARED (car-unknown-3)",
+"event APPROACHING (car-unknown-3)",
+"event APPEARED (car-unknown-8)",
+"event MOVING_AWAY (car-unknown-8)",
+"every 5 s"
+]
+},
+"2671": {
+"file": "f02671.jpg",
+"time": "2019-09-05T14:32:30",
+"reasons": [
+"event APPEARED (truck-white-2)",
+"event APPROACHING (truck-white-2)"
+]
+},
+"2680": {
+"file": "f02680.jpg",
+"time": "2019-09-05T14:32:31.800000",
+"reasons": [
+"event LEFT_VIEW (car-unknown-5)"
+]
+},
+"2682": {
+"file": "f02682.jpg",
+"time": "2019-09-05T14:32:32.200000",
+"reasons": [
+"event LEFT_VIEW (person-light-2)"
+]
+},
+"2686": {
+"file": "f02686.jpg",
+"time": "2019-09-05T14:32:33",
+"reasons": [
+"event MOVING_AWAY (car-white-3)"
+]
+},
+"2688": {
+"file": "f02688.jpg",
+"time": "2019-09-05T14:32:33.400000",
+"reasons": [
+"alert REPEAT_APPEARANCE (car-unknown-7)",
+"event APPEARED (car-unknown-2)",
+"event APPROACHING (car-unknown-2)",
+"event APPEARED (car-unknown-4)",
+"event APPROACHING (car-unknown-4)",
+"event APPEARED (car-unknown-7)"
+]
+},
+"2690": {
+"file": "f02690.jpg",
+"time": "2019-09-05T14:32:33.800000",
+"reasons": [
+"event APPEARED (car-grey-3)",
+"event LEFT_VIEW (car-unknown-1)"
+]
+},
+"2692": {
+"file": "f02692.jpg",
+"time": "2019-09-05T14:32:34.200000",
+"reasons": [
+"event LEFT_VIEW (car-grey-3)",
+"event LEFT_VIEW (car-unknown-2)",
+"event LEFT_VIEW (car-unknown-8)"
+]
+},
+"2693": {
+"file": "f02693.jpg",
+"time": "2019-09-05T14:32:34.400000",
+"reasons": [
+"every 5 s"
+]
+},
+"2694": {
+"file": "f02694.jpg",
+"time": "2019-09-05T14:32:34.600000",
+"reasons": [
+"event LEFT_VIEW (truck-white-2)"
+]
+},
+"2695": {
+"file": "f02695.jpg",
+"time": "2019-09-05T14:32:34.800000",
+"reasons": [
+"event MOVING_AWAY (car-white-2)"
+]
+},
+"2696": {
+"file": "f02696.jpg",
+"time": "2019-09-05T14:32:35",
+"reasons": [
+"event LEFT_VIEW (car-unknown-7)"
+]
+},
+"2697": {
+"file": "f02697.jpg",
+"time": "2019-09-05T14:32:35.200000",
+"reasons": [
+"event LEFT_VIEW (car-unknown-3)"
+]
+},
+"2710": {
+"file": "f02710.jpg",
+"time": "2019-09-05T14:32:37.800000",
+"reasons": [
+"alert REPEAT_APPEARANCE (truck-unknown-1)",
+"event APPEARED (truck-unknown-1)",
+"event MOVING_AWAY (truck-unknown-1)",
+"event APPEARED (truck-unknown-2)"
+]
+},
+"2716": {
+"file": "f02716.jpg",
+"time": "2019-09-05T14:32:39",
+"reasons": [
+"event APPEARED (car-blue-3)",
+"event APPROACHING (car-blue-3)"
+]
+},
+"2717": {
+"file": "f02717.jpg",
+"time": "2019-09-05T14:32:39.200000",
+"reasons": [
+"alert REPEAT_APPEARANCE (truck-blue-3)",
+"event LEFT_VIEW (car-white-2)",
+"event APPEARED (truck-blue-3)"
+]
+},
+"2718": {
+"file": "f02718.jpg",
+"time": "2019-09-05T14:32:39.400000",
+"reasons": [
+"every 5 s"
+]
+},
+"2719": {
+"file": "f02719.jpg",
+"time": "2019-09-05T14:32:39.600000",
+"reasons": [
+"event LEFT_VIEW (car-blue-3)",
+"event LEFT_VIEW (truck-unknown-1)"
+]
+},
+"2720": {
+"file": "f02720.jpg",
+"time": "2019-09-05T14:32:39.800000",
+"reasons": [
+"event MOVING_AWAY (truck-blue-3)"
+]
+},
+"2725": {
+"file": "f02725.jpg",
+"time": "2019-09-05T14:32:40.800000",
+"reasons": [
+"event APPROACHING (truck-unknown-2)"
+]
+},
+"2726": {
+"file": "f02726.jpg",
+"time": "2019-09-05T14:32:41",
+"reasons": [
+"event LEFT_VIEW (car-unknown-4)"
+]
+},
+"2734": {
+"file": "f02734.jpg",
+"time": "2019-09-05T14:32:42.600000",
+"reasons": [
+"event APPEARED (car-unknown-5)",
+"event MOVING_AWAY (car-unknown-5)"
+]
+},
+"2743": {
+"file": "f02743.jpg",
+"time": "2019-09-05T14:32:44.400000",
+"reasons": [
+"every 5 s"
+]
+},
+"2747": {
+"file": "f02747.jpg",
+"time": "2019-09-05T14:32:45.200000",
+"reasons": [
+"event STOPPED (car-white-3)"
+]
+},
+"2756": {
+"file": "f02756.jpg",
+"time": "2019-09-05T14:32:47",
+"reasons": [
+"event MOVING_AWAY (truck-unknown-2)"
+]
+},
+"2757": {
+"file": "f02757.jpg",
+"time": "2019-09-05T14:32:47.200000",
+"reasons": [
+"event APPEARED (car-white-1)",
+"event MOVING_AWAY (car-white-1)"
+]
+},
+"2758": {
+"file": "f02758.jpg",
+"time": "2019-09-05T14:32:47.400000",
+"reasons": [
+"event APPROACHING (car-unknown-5)",
+"event LEFT_VIEW (truck-blue-3)"
+]
+},
+"2759": {
+"file": "f02759.jpg",
+"time": "2019-09-05T14:32:47.600000",
+"reasons": [
+"event LEFT_VIEW (car-unknown-6)"
+]
+},
+"2768": {
+"file": "f02768.jpg",
+"time": "2019-09-05T14:32:49.400000",
+"reasons": [
+"every 5 s"
+]
+},
+"2771": {
+"file": "f02771.jpg",
+"time": "2019-09-05T14:32:50",
+"reasons": [
+"event LEFT_VIEW (car-white-1)"
+]
+},
+"2779": {
+"file": "f02779.jpg",
+"time": "2019-09-05T14:32:51.600000",
+"reasons": [
+"event APPEARED (car-unknown-8)",
+"event APPROACHING (car-unknown-8)"
+]
+},
+"2781": {
+"file": "f02781.jpg",
+"time": "2019-09-05T14:32:52",
+"reasons": [
+"event LEFT_VIEW (car-unknown-8)"
+]
+},
+"2790": {
+"file": "f02790.jpg",
+"time": "2019-09-05T14:32:53.800000",
+"reasons": [
+"event APPEARED (car-yellow-1)"
+]
+},
+"2792": {
+"file": "f02792.jpg",
+"time": "2019-09-05T14:32:54.200000",
+"reasons": [
+"event APPEARED (car-unknown-7)",
+"event APPROACHING (car-unknown-7)"
+]
+},
+"2793": {
+"file": "f02793.jpg",
+"time": "2019-09-05T14:32:54.400000",
+"reasons": [
+"every 5 s"
+]
+},
+"2794": {
+"file": "f02794.jpg",
+"time": "2019-09-05T14:32:54.600000",
+"reasons": [
+"event APPEARED (car-grey-3)"
+]
+},
+"2795": {
+"file": "f02795.jpg",
+"time": "2019-09-05T14:32:54.800000",
+"reasons": [
+"event LEFT_VIEW (car-yellow-1)"
+]
+},
+"2796": {
+"file": "f02796.jpg",
+"time": "2019-09-05T14:32:55",
+"reasons": [
+"event LEFT_VIEW (car-grey-3)"
+]
+},
+"2803": {
+"file": "f02803.jpg",
+"time": "2019-09-05T14:32:56.600000",
+"reasons": [
+"event APPEARED (car-unknown-4)",
+"event MOVING_AWAY (car-unknown-4)",
+"event APPROACHING (car-unknown-4)"
+]
+},
+"2804": {
+"file": "f02804.jpg",
+"time": "2019-09-05T14:32:56.800000",
+"reasons": [
+"event MOVING_AWAY (car-unknown-5)"
+]
+},
+"2806": {
+"file": "f02806.jpg",
+"time": "2019-09-05T14:32:57.200000",
+"reasons": [
+"event LEFT_VIEW (truck-unknown-2)",
+"event APPEARED (truck-unknown-3)"
+]
+},
+"2807": {
+"file": "f02807.jpg",
+"time": "2019-09-05T14:32:57.400000",
+"reasons": [
+"event APPEARED (car-grey-5)",
+"event MOVING_AWAY (car-grey-5)"
+]
+},
+"2809": {
+"file": "f02809.jpg",
+"time": "2019-09-05T14:32:57.800000",
+"reasons": [
+"event LEFT_VIEW (car-unknown-7)"
+]
+},
+"2814": {
+"file": "f02814.jpg",
+"time": "2019-09-05T14:32:58.800000",
+"reasons": [
+"event LEFT_VIEW (truck-unknown-3)"
+]
+},
+"2817": {
+"file": "f02817.jpg",
+"time": "2019-09-05T14:32:59.400000",
+"reasons": [
+"every 5 s"
+]
+},
+"2822": {
+"file": "f02822.jpg",
+"time": "2019-09-05T14:33:00.400000",
+"reasons": [
+"event APPROACHING (car-white-3)"
+]
+},
+"2842": {
+"file": "f02842.jpg",
+"time": "2019-09-05T14:33:04.400000",
+"reasons": [
+"event LEFT_VIEW (car-unknown-5)",
+"every 5 s"
+]
+},
+"2845": {
+"file": "f02845.jpg",
+"time": "2019-09-05T14:33:05",
+"reasons": [
+"event APPEARED (car-grey-1)",
+"event APPEARED (car-grey-6)",
+"event MOVING_AWAY (car-grey-6)",
+"event APPROACHING (car-grey-6)",
+"event APPEARED (car-white-2)",
+"event APPROACHING (car-white-2)"
+]
+},
+"2852": {
+"file": "f02852.jpg",
+"time": "2019-09-05T14:33:06.400000",
+"reasons": [
+"event APPEARED (truck-white-2)",
+"event MOVING_AWAY (truck-white-2)"
+]
+},
+"2858": {
+"file": "f02858.jpg",
+"time": "2019-09-05T14:33:07.600000",
+"reasons": [
+"event MOVING_AWAY (car-white-3)"
+]
+},
+"2860": {
+"file": "f02860.jpg",
+"time": "2019-09-05T14:33:08",
+"reasons": [
+"event LEFT_VIEW (car-unknown-4)"
+]
+},
+"2863": {
+"file": "f02863.jpg",
+"time": "2019-09-05T14:33:08.600000",
+"reasons": [
+"event MOVING_AWAY (car-white-2)"
+]
+},
+"2864": {
+"file": "f02864.jpg",
+"time": "2019-09-05T14:33:08.800000",
+"reasons": [
+"event LEFT_VIEW (car-grey-6)"
+]
+},
+"2867": {
+"file": "f02867.jpg",
+"time": "2019-09-05T14:33:09.400000",
+"reasons": [
+"every 5 s"
+]
+},
+"2876": {
+"file": "f02876.jpg",
+"time": "2019-09-05T14:33:11.200000",
+"reasons": [
+"event APPEARED (car-unknown-1)",
+"event APPROACHING (car-unknown-1)"
+]
+},
+"2878": {
+"file": "f02878.jpg",
+"time": "2019-09-05T14:33:11.600000",
+"reasons": [
+"event APPEARED (car-white-1)",
+"event APPROACHING (car-white-1)"
+]
+},
+"2891": {
+"file": "f02891.jpg",
+"time": "2019-09-05T14:33:14.200000",
+"reasons": [
+"event APPEARED (truck-white-1)",
+"event APPROACHING (truck-white-1)"
+]
+},
+"2892": {
+"file": "f02892.jpg",
+"time": "2019-09-05T14:33:14.400000",
+"reasons": [
+"every 5 s"
+]
+},
+"2898": {
+"file": "f02898.jpg",
+"time": "2019-09-05T14:33:15.600000",
+"reasons": [
+"event LEFT_VIEW (car-grey-1)",
+"event MOVING_AWAY (car-white-1)"
+]
+},
+"2900": {
+"file": "f02900.jpg",
+"time": "2019-09-05T14:33:16",
+"reasons": [
+"event MOVING_AWAY (truck-white-1)"
+]
+},
+"2901": {
+"file": "f02901.jpg",
+"time": "2019-09-05T14:33:16.200000",
+"reasons": [
+"event LEFT_VIEW (car-grey-5)"
+]
+},
+"2902": {
+"file": "f02902.jpg",
+"time": "2019-09-05T14:33:16.400000",
+"reasons": [
+"event LEFT_VIEW (car-unknown-1)"
+]
+},
+"2903": {
+"file": "f02903.jpg",
+"time": "2019-09-05T14:33:16.600000",
+"reasons": [
+"event APPEARED (truck-unknown-3)",
+"event APPROACHING (truck-unknown-3)"
+]
+},
+"2907": {
+"file": "f02907.jpg",
+"time": "2019-09-05T14:33:17.400000",
+"reasons": [
+"event APPROACHING (car-white-2)"
+]
+},
+"2917": {
+"file": "f02917.jpg",
+"time": "2019-09-05T14:33:19.400000",
+"reasons": [
+"event LEFT_VIEW (truck-unknown-3)",
+"every 5 s"
+]
+},
+"2933": {
+"file": "f02933.jpg",
+"time": "2019-09-05T14:33:22.600000",
+"reasons": [
+"event LEFT_VIEW (car-white-2)"
+]
+},
+"2935": {
+"file": "f02935.jpg",
+"time": "2019-09-05T14:33:23",
+"reasons": [
+"event LEFT_VIEW (truck-white-1)"
+]
+},
+"2937": {
+"file": "f02937.jpg",
+"time": "2019-09-05T14:33:23.400000",
+"reasons": [
+"event APPEARED (person-light-1)",
+"event MOVING_AWAY (person-light-1)"
+]
+},
+"2940": {
+"file": "f02940.jpg",
+"time": "2019-09-05T14:33:24",
+"reasons": [
+"event APPEARED (car-white-4)"
+]
+},
+"2942": {
+"file": "f02942.jpg",
+"time": "2019-09-05T14:33:24.400000",
+"reasons": [
+"event LEFT_VIEW (car-white-1)",
+"every 5 s"
+]
+},
+"2944": {
+"file": "f02944.jpg",
+"time": "2019-09-05T14:33:24.800000",
+"reasons": [
+"event LEFT_VIEW (car-white-3)"
+]
+},
+"2955": {
+"file": "f02955.jpg",
+"time": "2019-09-05T14:33:27",
+"reasons": [
+"event APPEARED (car-grey-2)",
+"event MOVING_AWAY (car-grey-2)"
+]
+},
+"2957": {
+"file": "f02957.jpg",
+"time": "2019-09-05T14:33:27.400000",
+"reasons": [
+"event LEFT_VIEW (car-grey-2)"
+]
+},
+"2958": {
+"file": "f02958.jpg",
+"time": "2019-09-05T14:33:27.600000",
+"reasons": [
+"event APPEARED (car-grey-1)",
+"event APPROACHING (car-grey-1)"
+]
+},
+"2960": {
+"file": "f02960.jpg",
+"time": "2019-09-05T14:33:28",
+"reasons": [
+"event LEFT_VIEW (car-white-4)"
+]
+},
+"2961": {
+"file": "f02961.jpg",
+"time": "2019-09-05T14:33:28.200000",
+"reasons": [
+"event LEFT_VIEW (car-grey-1)",
+"event LEFT_VIEW (person-light-1)",
+"event LEFT_VIEW (truck-white-2)"
+]
+}
+}
