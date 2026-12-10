@@ -1095,3 +1095,5 @@ There are 184 tests, all passing.
 ### AI usage
 
 All V2 code, tests, runs, documents and this log were written by Claude Code (Anthropic), working from `BUILD_SPEC_V2.md`. It checked its own results against the real footage: overview images, horizon checks, event spot checks, YOLO-vs-label overlays and the dashboard in a browser. Decisions that were the user's (listed above) were asked for and recorded.
+
+**Phase 8 was committed and pushed as `7b85515`** (recorded here in a final small commit, V2 §12.2 step 6).

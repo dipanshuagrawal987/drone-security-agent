@@ -419,7 +419,7 @@ The project was built in phases (BUILD_SPEC_V2), each tested, committed and push
 | 5 | Stage B vs Stage A comparison | `c75c023` |
 | 6 | Tests checked against the spec | `d625a5a` |
 | 7 | Dashboard (two pages) and agents | `a224b33` |
-| 8 | This README and the final build log | this commit |
+| 8 | This README and the final build log | `7b85515` |
 
 The earlier version, which ran on a *simulated* night at a property, is preserved in git
 history at commit `bcc1cd3` ("chore: snapshot before switching to AU-AIR real data").
