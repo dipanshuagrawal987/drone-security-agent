@@ -12,6 +12,7 @@ settings are never changed by accident.
 from __future__ import annotations
 
 import copy
+import os
 from datetime import datetime, time
 from functools import lru_cache
 from pathlib import Path
@@ -24,8 +25,9 @@ import yaml
 ROOT = Path(__file__).resolve().parent.parent
 CONFIG_DIR = ROOT / "config"
 DATA_DIR = ROOT / "data"
-RUNS_DIR = DATA_DIR / "runs"           # data/runs/<session>/<stage>/... (BUILD_SPEC_V2 4.5)
-CACHE_DIR = DATA_DIR / "cache"
+RUNS_DIR = Path(os.environ.get("DRONE_RUNS_DIR") or DATA_DIR / "runs")   # data/runs/<session>/<stage>/...
+# (DRONE_RUNS_DIR lets the dashboard test read runs made in a temporary folder.)
+CACHE_DIR = DATA_DIR / "ai_cache"           # Gemini answers, reused (committed; BUILD_SPEC_V2 10)
 
 
 @lru_cache(maxsize=1)

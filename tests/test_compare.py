@@ -5,11 +5,12 @@ from pathlib import Path
 
 import pytest
 
+from conftest import HalfSizeLabels
+
 from src.cloud.compare import colour_stability, compare_session, match_objects, to_markdown
 from src.cloud.pipeline import read_edge_rows, run_session
 from src.edge.auair_source import AuairDataset
-from src.edge.class_mapping import map_auair
-from src.models import Box, Detection, Sighting
+from src.models import Sighting
 
 FIX = Path(__file__).parent / "fixtures" / "auair_mini"
 SESSION = "20190829091111"
@@ -63,27 +64,6 @@ def test_colour_stability():
 
 
 # -- whole comparison on the fixture ---------------------------------------------------------
-class HalfSizeLabels:
-    """A stand-in 'YOLO' for the test: every label shrunk to half size around its centre
-    (tight boxes inside loose labels). It looks the labels up by image name, so it works
-    on frames read WITHOUT annotations, like Stage B."""
-    name = "half_size_labels"
-    needs_image = False
-
-    def __init__(self, ds):
-        self.lookup = {f.image_name: f.gt_boxes for f in ds.iter_frames(SESSION)}
-
-    def detect(self, frame, image=None):
-        out = []
-        for g in self.lookup[frame.image_name]:
-            t = map_auair(g.category)
-            if t:
-                b = g.box
-                out.append(Detection(type=t, confidence=0.9,
-                                     box=Box(x=b.x + b.w / 4, y=b.y + b.h / 4, w=b.w / 2, h=b.h / 2)))
-        return out
-
-
 @pytest.fixture(scope="module")
 def compared(settings, tmp_path_factory):
     base = tmp_path_factory.mktemp("runs")

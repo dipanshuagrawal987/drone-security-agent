@@ -57,6 +57,20 @@ def print_report(r: dict) -> None:
           f"cloud {r['cloud_seconds']} s, total {r['total_seconds']} s")
 
 
+def precompute_ai(db, redo: bool = False) -> None:
+    """Alert recommendations (high/critical only) and the one-sentence summary, stored in the run
+    database so the dashboard never calls the AI on page load. Without a Gemini key both use
+    their offline templates; with a key, answers are cached in data/ai_cache/."""
+    from src.agent.investigator import run_investigations
+    from src.agent.llm import get_llm
+    from src.agent.summary import one_sentence_summary
+    llm = get_llm()
+    n = run_investigations(db, llm=llm, redo=redo)
+    summ = one_sentence_summary(db, llm=llm, refresh=True)
+    print(f"  AI:               {n} alert recommendation(s), summary ({summ['mode']}"
+          f"{'' if llm.available else ': no GEMINI_API_KEY'}): {summ['text']}")
+
+
 def main() -> None:
     s = get_settings()
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -67,22 +81,39 @@ def main() -> None:
     ap.add_argument("--max-frames", type=int, help="only the first N frames (quick check)")
     ap.add_argument("--no-thumbs", action="store_true", help="skip the thumbnails")
     ap.add_argument("--log", type=int, default=0, help="print the first N event-log lines and all alerts")
+    ap.add_argument("--refresh-ai", action="store_true",
+                    help="only redo the alert recommendations and the flight summary for existing runs "
+                         "(e.g. after adding a Gemini key); --stage A, B or both via two calls")
     args = ap.parse_args()
+    sessions = args.session or [s["auair"]["primary_session"], s["auair"]["secondary_session"]]
     if args.compare:
         from src.cloud.compare import write_comparison
         from src.config import RUNS_DIR, session_config
-        for sess in args.session or [s["auair"]["primary_session"], s["auair"]["secondary_session"]]:
+        for sess in sessions:
             res = write_comparison(sess, RUNS_DIR, session_config(sess))
             print(f"\n=== {sess} ({res['role']}): Stage B (YOLO) vs Stage A (labelled boxes) ===")
             for k, v in res["interpretation"].items():
                 print(f"  {k}: {v}")
             print(f"  saved: data/runs/{sess}/comparison.md and comparison.json")
         return
+    if args.refresh_ai:
+        from src.cloud.db import CloudDB
+        from src.cloud.pipeline import run_dir
+        for sess in sessions:
+            path = run_dir(sess, args.stage) / "cloud.db"
+            if not path.exists():
+                print(f"{sess} stage {args.stage}: no run yet ({path.relative_to(ROOT)})")
+                continue
+            db = CloudDB(path)
+            precompute_ai(db, redo=True)
+            db.close()
+        return
     ds = AuairDataset(settings=s)
-    for sess in args.session or [s["auair"]["primary_session"], s["auair"]["secondary_session"]]:
+    for sess in sessions:
         db, report = run_session(sess, args.stage, s, ds, max_frames=args.max_frames,
                                  thumbnails=not args.no_thumbs)
         print_report(report)
+        precompute_ai(db)
         print(f"  saved:            {Path(db.path).parent.relative_to(ROOT)}")
         if args.log:
             d = get_derived(db)

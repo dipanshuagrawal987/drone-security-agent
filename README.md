@@ -6,13 +6,11 @@ program does the *reasoning*: it turns those facts into object IDs, movement eve
 alerts using plain, predictable rules. An **AI agent** (Google Gemini, free tier) answers
 questions about the flight and reviews serious alerts.
 
-> **Status: being rebuilt on real drone data (BUILD_SPEC_V2).**
-> Phases 0–6 are done. The earlier version, which ran on a *simulated* night at a
-> property, has been removed from the working files. It is still preserved in git
-> history at commit `bcc1cd3` ("chore: snapshot before switching to AU-AIR real data").
-> Most of the pipeline, the agents and the dashboard are being rewritten in Phases 1–7,
-> so **they do not run right now**. Full step-by-step instructions (run the pipeline,
-> compare detectors, open the dashboard, deploy) will be written in Phase 8.
+> **Status: rebuilt on real drone data (BUILD_SPEC_V2), Phases 0–7 done.**
+> The pipeline, the comparison, the agents and the two-page dashboard all work. The final
+> step-by-step guide (including putting the dashboard online) comes in Phase 8. The earlier
+> version, which ran on a *simulated* night at a property, is preserved in git history at
+> commit `bcc1cd3` ("chore: snapshot before switching to AU-AIR real data").
 
 ## The data: real drone footage of public roads (AU-AIR)
 
@@ -37,8 +35,8 @@ Surveillance", ICRA 2020. Licence: Creative Commons Attribution-NonCommercial-Sh
 | 4 | Stage B: the same pipeline with YOLO-nano on the raw frames (on the laptop GPU) | done |
 | 5 | Compare Stage B with Stage A | done |
 | 6 | Tests rewritten against small AU-AIR samples | done |
-| 7 | Dashboard (Data log + Chatbot) and agents | next |
-| 8 | Full README and build log | |
+| 7 | Dashboard (Data log + Chatbot) and agents | done |
+| 8 | Full README and build log | next |
 
 ## What you can run right now
 
@@ -65,7 +63,7 @@ Without an NVIDIA card, skip it: YOLO then runs on the processor, more slowly.
 images, and PyTorch + Ultralytics to run YOLO. The online dashboard only needs the
 lighter `requirements.txt`.)
 
-Run all the automatic tests (159, a few seconds). They use a 2 MB sample of 100 real frames in
+Run all the automatic tests (184, under a minute). They use a 2 MB sample of 100 real frames in
 `tests/fixtures/auair_mini/` and hand-built inputs, never the 2.3 GB dataset (a test fails
 if it tries to open it), no GPU and no AI calls:
 
@@ -128,19 +126,59 @@ Each of its four parts starts with one plain sentence:
 The headline finding: YOLO, trained on street-level photos, finds about 40% of objects
 in the slanted second flight but under 10% looking straight down in the main flight.
 
+### Open the dashboard
+
+```powershell
+streamlit run src/app/streamlit_app.py
+```
+
+It opens in your browser and has two pages (pick them in the left sidebar, together with
+the flight and the stage, **A: annotated boxes** or **B: YOLO detections**):
+
+- **Data log:** a one-sentence summary, then filters (time, type, colour, event, moving or
+  stopped), the event log, the alerts (high and critical ones with the investigator's
+  recommendation), the raw sightings table (calculated columns are shaded), a frame lookup
+  with thumbnails, and CSV downloads.
+- **Chatbot:** ask about the flight, or click a suggested question. Under each answer,
+  "How the agent got this" lists the data look-ups it made.
+
+It only reads the saved results in `data/runs/`; it never needs the dataset or a GPU.
+
+**AI (optional).** Without a Gemini key, the chatbot, the alert recommendations and the
+summary use fixed templates and say "offline mode". To use Google Gemini (free tier),
+copy `.streamlit/secrets.toml.example` to `.streamlit/secrets.toml` and paste your key
+there (never commit it). Then refresh the precomputed recommendations and summaries:
+
+```powershell
+python scripts/run_auair.py --stage A --refresh-ai
+```
+```powershell
+python scripts/run_auair.py --stage B --refresh-ai
+```
+
+Gemini's answers are saved in `data/ai_cache/` and reused, so a repeated question costs
+nothing.
+
+**Known limit: "seen again".** An object's ID is its type + colour + a number (for example
+`car-grey-2`). On a busy road, a different grey car can later get the same ID, so a
+"seen again" alert there often means "a similar vehicle", not the same one. The rule is
+kept as it is (your decision after the Phase 3 review) and the dashboard says so.
+
 ## Where things are
 
 ```
 config/settings.yaml   thresholds and settings
 config/auair_sessions.yaml  per session: flight start point and calibrated camera angle
-src/edge/              edge: detector, colour, upload queue, backup alarm (being adapted)
+src/edge/              edge: frame source, detectors (labels / YOLO), colour, upload queue, backup alarm
 src/cloud/             cloud: camera maths and calibration, GPS conversion, object IDs, movement
-                       events (motion.py), alert rules (rules.py); storage being adapted
-src/agent/             Gemini wrapper, Q&A agent, alert investigator, summary (being adapted)
-src/app/               dashboard (being rewritten as two pages: Data log and Chatbot)
+                       events (motion.py), alert rules (rules.py), coverage, storage (db.py),
+                       run pipeline, frame lookup, Stage A vs B comparison (compare.py)
+src/agent/             Gemini wrapper, chatbot agent and its tools, alert investigator, summary
+src/app/               dashboard: two pages, Data log and Chatbot
 scripts/               run_auair.py, calibrate_pitch.py, plot_tracks.py, make_auair_fixture.py
-data/runs/<session>/   calibration and track plots, and one folder per stage
-                       (A_annotated, B_yolo) with the run's database and thumbnails (committed)
+data/runs/<session>/   calibration and track plots, comparison.md/.json, and one folder per
+                       stage (A_annotated, B_yolo) with the run's database and thumbnails (committed)
+data/ai_cache/         saved Gemini answers (committed, so the online dashboard reuses them)
 tests/                 automatic tests
 assets/                architecture diagrams
 docs/BUILD_LOG.md      what was built in each phase, deviations, AI usage

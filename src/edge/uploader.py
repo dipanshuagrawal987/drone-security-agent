@@ -1,8 +1,8 @@
 """Edge -> cloud upload queue (simulated, in-process).
 
 A real dock would push data over 4G/Wi-Fi. Here a simple first-in-first-out
-queue stands in for that link. While the internet is down (the scenario's
-outage window) rows pile up on the edge; when the link comes back, all of
+queue stands in for that link. While the internet is down (an outage window
+given to the edge runner) rows pile up on the edge; when the link comes back, all of
 them are sent in one batch, in time order, each tagged with how long it
 waited (queued_seconds). Nothing is lost.
 """

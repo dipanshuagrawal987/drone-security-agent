@@ -939,3 +939,60 @@ Also added:
 ### AI usage
 
 All Phase 6 tests and this entry were written by Claude Code.
+
+## V2 Phase 7: dashboard (two pages) and agents (10 December 2026)
+
+Phase 6 was committed and pushed as `d625a5a`.
+
+**Deleted, with the user's OK ("Start, delete both"):**
+- `src/cloud/events.py`: the zone-based events, replaced by `motion.py`
+- `scripts/run_pipeline.py`: the simulated-night runner, replaced by `run_auair.py`
+
+### What was built
+
+| File | What it does |
+|---|---|
+| `src/agent/tools.py` | Rewritten. 10 read-only tools over one run database:<br>• `flight_overview`<br>• `list_objects`<br>• `get_events`: APPEARED / LEFT_VIEW / APPROACHING / MOVING_AWAY / STOPPED / LOITER, with `order_by` time, duration or distance<br>• `count_events`<br>• `get_alerts`<br>• `get_track`: position, distance, speed, direction<br>• `get_coverage`: footage gaps, and how long a ground spot was in view<br>• `frames`<br>• `describe_frame`<br>• `compare_stages` (new, spec §7): the Section 5 summary from `comparison.json`<br>Every result has `total_count` and lists are capped at 50. The zone tools are gone. Times are read on the flight's real date. |
+| `src/agent/qa_agent.py` | Rewritten. The system prompt states that this is real footage of public roads with no zones, that positions are relative to the flight start point, which stage the data comes from, that IDs can be shared by look-alikes, and that the after-hours window is a demo.<br>The AI loop (Gemini tool calls, at most 6) is unchanged. The new offline router recognises the spec's questions and close variants. `suggested_questions(db)` adapts the clock times to each flight (09:xx for the primary, 14:xx for the secondary) and adds "How accurate was YOLO compared with the annotations?". |
+| `src/agent/investigator.py` | Same logic, for high and critical alerts only, with new context and no zones:<br>• earlier visits, the longest stop, the closest distance<br>• footage gaps in the 5 minutes before<br>• other serious alerts within 2 minutes<br>Fixed action menu (e.g. "re-check the area around the flight start point with the drone", "extend hover over the object"). |
+| `src/agent/summary.py` | One sentence per run, built from `flight_overview`, shown at the top of the Data log. |
+| `scripts/run_auair.py` | Precomputes the recommendations and the summary after each run. `--refresh-ai` redoes only those for existing runs (e.g. after adding a Gemini key). |
+| `src/app/streamlit_app.py` | Rewritten from scratch (717 → about 390 lines). Exactly two pages, Data log and Chatbot. Sidebar: flight, stage, the public-roads note and the dataset credit.<br>**Data log:** summary, filters (time, type, colour, event, moving/stopped), a one-line counts row, event log (newest first), alerts with the recommendation in an expander, the sightings table (stored columns, plus shaded "calculated" columns), frame lookup (by time or object, with thumbnails and one-click truck / person / car events), and three CSV downloads.<br>**Chatbot:** mode badge, suggested-question buttons, chat, and "How the agent got this" under each answer. |
+| `src/config.py` | `CACHE_DIR` is now `data/ai_cache/` (committed, as the spec's deployment section asks). `RUNS_DIR` can be overridden with `DRONE_RUNS_DIR`. |
+| `requirements.txt` | `plotly` removed (no longer used). The dashboard was checked to import with cv2, torch, ultralytics and matplotlib blocked, as on Streamlit Cloud. |
+
+### Checks
+
+- **Offline answers:** all 8 suggested questions get a correct answer in offline mode on all four runs (two flights × two stages).
+- **Browser check:** the dashboard was run locally and clicked through in the browser on the primary (A) and the secondary (B). That covered both pages, the alert recommendation expanders, the frame lookup with thumbnails, the one-click truck events, and the chatbot with its tool trace. No errors were shown.
+- **Two bugs found and fixed while doing this:**
+  - a missing recommendation came back from pandas as NaN, which crashed the alerts section
+  - the session role ("primary") was not shown
+- **Deprecation:** Streamlit warned that `use_container_width` would be removed after 2025-12-31, so it was replaced by `width="stretch"`.
+
+### Tests
+
+**New tests:**
+
+| File | Tests | What they cover |
+|---|---|---|
+| `test_agent_tools.py` | 11 | every tool returns serialisable JSON with `total_count`; no "zone" in any tool schema; filters, ordering and the cap; times; errors returned as data; coverage of a spot; `compare_stages` with and without a comparison |
+| `test_agent_fallback.py` | 10 | every suggested question answered offline with the expected tool; answers match the data; the AI loop with a fake model (tools, then answer, with the system prompt checked); fallback when the AI fails; the 6-call budget; the investigator offline, with AI JSON and with invalid JSON; recommendations only for serious alerts; the summary and its cache |
+| `test_dashboard.py` | 4 | Streamlit AppTest on the fixture runs: all sections; filters and stage switch; the one-click lookup; the chatbot offline with its trace |
+
+**Shared setup and guards:**
+- `conftest.py` builds one tiny runs folder from the fixture: Stage A, a half-size-label fake Stage B, the comparison, and the offline recommendations. It also hides any Gemini key, so no test can make a real AI call.
+- The test that tracks the overview's `frames` field (renamed `frames_processed`) caught a crash in the trace summary.
+
+**Result:** 184 tests pass.
+
+### Deviations (V2-7-x)
+
+1. **An eighth suggested question,** "How accurate was YOLO compared with the annotations?", for the new `compare_stages` tool. Clock times in the suggestions adapt to each flight, because the secondary flight is at 14:xx.
+2. **The sightings table shows the newest 5,000 rows,** with a note. The full filtered set is in the CSV download, which keeps the page fast (the secondary has about 10,000 sightings).
+3. **No Gemini key was available during the build.** The AI paths are tested with a fake model, and all precomputed recommendations and summaries are in offline mode. `--refresh-ai` upgrades them once a key is added.
+4. **The "seen again" limit** (the user's decision to keep the rule, Phase 3) is explained on the Data log page and in the README.
+
+### AI usage
+
+All Phase 7 code, tests and this entry were written by Claude Code. The dashboard was checked by Claude Code driving it in the built-in browser.

@@ -1,17 +1,19 @@
 """Alert investigator agent: turns a serious alert into a recommendation.
 
-Runs ONLY for high and critical alerts (cost control, U2), once, during
-precompute (scripts/run_pipeline.py) - never on page load.
+Runs ONLY for high and critical alerts (settings investigator.severities, to keep
+AI cost low), once per run, when scripts/run_auair.py precomputes it, never on
+page load. The result is stored in the alert's `recommendation` column.
 
-AI mode: the model gets the alert, decides what context matters (was the
-gate watched before? has this object been here before? what else happened
-around that time?), looks it up with the same read-only tools, and returns:
+AI mode: the model gets the alert, decides what context matters (has this object
+been here before? how close did it come, and for how long? was there footage
+just before? what else happened around then?), looks it up with the same
+read-only tools, and returns:
     {"assessment": "...", "risk": "low|medium|high",
      "recommended_action": "...", "evidence": ["...", "..."]}
-The recommended action must be built from a fixed menu (re-check zone with
-drone, extend hover, notify owner, notify guard, review footage, no action).
+The recommended action must be built from a fixed menu (ALLOWED_ACTIONS).
 
-Offline mode: a deterministic template using coverage gaps and visit counts.
+Offline mode: a deterministic template using the object's events and the
+footage gaps. Both modes are labelled.
 """
 from __future__ import annotations
 
@@ -22,27 +24,28 @@ from typing import Any
 
 from src.agent.llm import LLMUnavailable, get_llm
 from src.agent.tools import TOOL_SPECS, AgentTools, run_tool
-from src.cloud.events import build_engine, derive_events
-from src.cloud.formatting import display_name, hhmm
-from src.cloud.zones import zone_label
+from src.cloud.derived import get_derived
+from src.cloud.formatting import display_name, duration_text, hhmm, hhmmss
 from src.models import Alert
 
-ALLOWED_ACTIONS = ["re-check zone with drone", "extend hover at zone", "notify owner",
-                   "notify security guard", "review footage for a time window", "no action needed"]
+ALLOWED_ACTIONS = ["re-check the area around the flight start point with the drone",
+                   "extend hover over the object", "notify owner", "notify security guard",
+                   "review footage for a time window", "no action needed"]
 
 SYSTEM_PROMPT = f"""You are a security analyst investigating ONE alert raised by a drone patrol system.
-Use the tools to gather the context that matters (coverage of the area before the alert, earlier visits
-by the same object, other events or alerts around the same time). Use at most a few tool calls.
+The data is real drone footage of public roads: there are no zones or property boundaries, and positions are
+relative to the flight start point (a stand-in for the drone's dock). Passers-by on a public road are normal.
+Use the tools to gather the context that matters (the object's earlier visits and stops, how close it came,
+gaps in the footage before the alert, other alerts around the same time). Use at most a few tool calls.
 Then reply with ONLY a JSON object, no other text:
 {{"assessment": "one or two sentences", "risk": "low|medium|high",
   "recommended_action": "a concrete instruction", "evidence": ["short bullet with a time", "..."]}}
-The recommended_action must combine only these actions: {", ".join(ALLOWED_ACTIONS)}.
-Base everything on tool results. Mention times as HH:MM. Say when something was inferred or unwatched."""
+The recommended_action must combine only these actions: {"; ".join(ALLOWED_ACTIONS)}.
+Base everything on tool results. Mention times as HH:MM:SS. Say when something was inferred or not observed."""
 
 
 def _parse_json(text: str) -> dict | None:
-    text = (text or "").strip()
-    m = re.search(r"\{.*\}", text, re.S)
+    m = re.search(r"\{.*\}", (text or "").strip(), re.S)
     if not m:
         return None
     try:
@@ -87,67 +90,76 @@ def _ai_investigate(a: Alert, tools: AgentTools, llm) -> dict:
 
 
 def _fallback(a: Alert, db) -> dict:
-    """Deterministic recommendation from coverage gaps and visit history."""
-    cov = build_engine(db).coverage
+    """Deterministic recommendation from the object's history and the footage gaps."""
+    d = get_derived(db)
+    s = db.settings
     t = a.t
-    evidence = [f"{hhmm(t)} {a.message}"]
-    name = display_name(a.object_id, db.settings) if a.object_id else "Object"
-    zone = {"RESTRICTED_NIGHT": "restricted", "EDGE_BACKUP": "restricted"}.get(a.rule_id, "main_gate")
+    window = f"{hhmmss(t - timedelta(minutes=2))}-{hhmmss(t + timedelta(minutes=2))}"
+    evidence = [f"{hhmmss(t)} {a.message}"]
 
-    # Coverage of the relevant zone in the hour before the alert.
-    before = t - timedelta(hours=1)
-    gaps = [(g0, g1) for g0, g1 in cov.coverage_gaps(zone, before, t)
-            if (g1 - g0).total_seconds() >= 120]
-    longest = max(gaps, key=lambda g: g[1] - g[0], default=None)
-    if longest:
-        mins = round((longest[1] - longest[0]).total_seconds() / 60)
-        evidence.append(f"{zone_label(zone).capitalize()} unwatched {hhmm(longest[0])}-{hhmm(longest[1])} ({mins} min)")
-    pct = cov.coverage_percent(zone, before, t)
-    evidence.append(f"{zone_label(zone).capitalize()} watched {pct:.0f}% of the hour before")
+    # Footage just before the alert.
+    gaps = [(g0, g1) for g0, g1 in d.coverage.gaps(t - timedelta(minutes=5), t, min_s=5)]
+    if gaps:
+        g0, g1 = max(gaps, key=lambda g: g[1] - g[0])
+        evidence.append(f"No footage {hhmmss(g0)}-{hhmmss(g1)} ({duration_text((g1 - g0).total_seconds())}) "
+                        f"in the 5 minutes before")
 
-    visits = []
+    # Other serious alerts close in time.
+    near = [x for x in db.alerts(start=t - timedelta(minutes=2), end=t + timedelta(minutes=2))
+            if x.id != a.id and x.severity in ("high", "critical")]
+    if near:
+        evidence.append(f"{len(near)} other high/critical alert(s) within 2 min: "
+                        + "; ".join(f"{hhmmss(x.t)} {x.rule_id}" for x in near[:3]))
+
+    visits, stops, closest = [], [], None
+    name = "The person"
     if a.object_id:
-        evs = derive_events(db, object_id=a.object_id)
-        visits = [e for e in evs if e.type == "IN"]
+        name = display_name(a.object_id, s)
+        evs = [e for e in d.events if e.object_id == a.object_id]
+        visits = [e for e in evs if e.type == "APPEARED"]
+        stops = sorted((e for e in evs if e.type in ("STOPPED", "LOITER")), key=lambda e: -(e.duration_s or 0))
+        res = d.motion.get(a.object_id)
+        if res and res.points:
+            p = min(res.points, key=lambda p: p.distance_m)
+            closest = (p.distance_m, p.t)
         if len(visits) > 1:
-            evidence.append(f"{name} entered {len(visits)} times: " + ", ".join(hhmm(e.time) for e in visits))
-        stays = [e for e in evs if e.type in ("LOITER", "PARKED")]
-        for s in stays[:1]:
-            evidence.append(f"Stationary at {zone_label(s.zone)} from {hhmm(s.time)} "
-                            f"for {round((s.duration_s or 0) / 60)} min")
-        outs = [e for e in evs if e.type == "OUT" and e.time >= t]
-        if outs:
-            evidence.append(f"Left at {hhmm(outs[0].time)}")
-        elif a.object_id.startswith("person"):
-            evidence.append("No exit recorded after the alert")
+            evidence.append(f"{name} seen {len(visits)} times: " + ", ".join(hhmm(e.time) for e in visits[:6]))
+        if stops:
+            st = stops[0]
+            evidence.append(f"Longest stop {duration_text(st.duration_s)} from {hhmmss(st.time)}"
+                            + (" (partly not observed directly)" if st.inferred else ""))
+        if closest:
+            evidence.append(f"Closest to the start point: {closest[0]:.0f} m at {hhmmss(closest[1])}")
+        left = [e for e in evs if e.type == "LEFT_VIEW" and e.time >= t]
+        evidence.append(f"Left the camera view at {hhmmss(left[0].time)}" if left else
+                        "Still in view when the footage ended")
 
-    window = f"{hhmm(t - timedelta(minutes=10))}-{hhmm(t + timedelta(minutes=10))}"
-    if a.rule_id in ("RESTRICTED_NIGHT", "EDGE_BACKUP"):
+    is_person = (a.object_id or "").startswith("person") or a.rule_id == "EDGE_BACKUP"
+    if a.rule_id == "EDGE_BACKUP":
         risk = "high"
-        assessment = (f"Someone was detected inside the restricted storage area at night ({hhmm(t)}); "
-                      f"nobody is expected there after 23:00.")
-        action = (f"Notify security guard now; re-check zone with drone over the restricted area; "
+        assessment = ("The drone's own backup rule saw a person within the protected radius of the flight start "
+                      f"point at {hhmmss(t)}; on a real dock this would sound a local alarm.")
+        action = ("Notify security guard; re-check the area around the flight start point with the drone; "
                   f"review footage for {window}.")
     elif a.rule_id == "PERSON_LOITER":
-        risk = "high" if a.severity == "high" else "medium"
-        assessment = f"A person stood at the {zone_label('main_gate')} for several minutes around midnight."
-        action = (f"Notify owner; extend hover at zone main gate until the person leaves; "
-                  f"review footage for {window}.")
-    elif a.rule_id == "NIGHT_ENTRY" and "between" in a.message:
-        risk = "high"
-        gap_txt = (f"the main gate was unwatched for {round((longest[1] - longest[0]).total_seconds() / 60)} min "
-                   f"before this" if longest else "the entry was not observed")
-        assessment = f"{name} came onto the property while the drone was away; {gap_txt}."
-        action = (f"Re-check zone with drone where it is now; notify owner; review footage for "
-                  f"{hhmm(longest[0]) if longest else hhmm(t - timedelta(minutes=30))}-{hhmm(t)}.")
-    elif a.rule_id == "NIGHT_ENTRY":
-        risk = "medium" if visits and len(visits) > 1 else "high"
-        assessment = f"{name} entered the property at night ({hhmm(t)}), observed directly by the drone."
-        action = "Notify owner; extend hover at zone main gate; re-check zone with drone in 10 min."
+        long_stay = bool(stops) and (stops[0].duration_s or 0) >= 120
+        risk = "high" if a.severity == "high" or long_stay else "medium"
+        assessment = (f"{name} stood still near the flight start point for "
+                      f"{duration_text(stops[0].duration_s) if stops else 'over a minute'}; on a public road this "
+                      "is often someone waiting, but it is worth a look.")
+        action = f"Extend hover over the object until they leave; notify owner; review footage for {window}."
+    elif a.rule_id == "CLOSE_APPROACH" and is_person:
+        risk = "medium" if len(visits) <= 1 else "high"
+        assessment = (f"{name} came within {closest[0]:.0f} m of the flight start point"
+                      if closest else f"{name} came close to the flight start point")
+        assessment += (f" and was seen {len(visits)} times." if len(visits) > 1 else
+                       ", seen once; likely a passer-by.")
+        action = ("Re-check the area around the flight start point with the drone; notify owner if the person "
+                  f"stays; review footage for {window}.")
     else:
         risk = "medium"
         assessment = f"{a.message} ({a.reason})."
-        action = "Review footage for " + window + "; notify owner if unexpected."
+        action = f"Review footage for {window}; notify owner if unexpected."
     return {"assessment": assessment, "risk": risk, "recommended_action": action,
             "evidence": evidence, "mode": "offline mode", "tool_trace": []}
 
@@ -163,7 +175,7 @@ def investigate(db, alert: Alert, llm: Any = None, force_offline: bool = False) 
 
 
 def run_investigations(db, llm: Any = None, force_offline: bool = False, redo: bool = False) -> int:
-    """Investigate every high/critical alert that has no recommendation yet."""
+    """Investigate every high/critical alert that has no recommendation yet. Returns how many."""
     levels = db.settings["investigator"]["severities"]
     n = 0
     for a in db.alerts(severity=levels):
@@ -173,3 +185,6 @@ def run_investigations(db, llm: Any = None, force_offline: bool = False, redo: b
         db.set_recommendation(a.id, json.dumps(result))
         n += 1
     return n
+
+
+__all__ = ["investigate", "run_investigations", "ALLOWED_ACTIONS"]
