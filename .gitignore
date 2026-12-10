@@ -23,6 +23,8 @@ data/benchmark_*.json
 data/auair/
 # Full-size frames extracted during runs (thumbnails ARE committed)
 data/runs/**/frames/
+# Local review pages (large, embedded images; not committed)
+data/review/
 
 # Model weights are downloaded, not committed
 *.pt

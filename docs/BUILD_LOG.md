@@ -659,3 +659,88 @@ Changed tests:
 All Phase 2 code, tests, plots and this entry were written by Claude Code. The calibration
 method changes and the grouping fixes came from Claude Code checking results against the
 real frames (overview images, horizon check, random event spot checks).
+
+## V2 Phase 3: Stage A full runs on both sessions (10 December 2026)
+
+Phase 2 was committed and pushed as `91da0b3`.
+
+### What was built
+
+| File | What it does |
+|---|---|
+| `scripts/run_auair.py` | The runner from BUILD_SPEC_V2 4.6: `--session`, `--stage A` (`B` and `--compare` stop with a message until Phases 4 and 5), `--max-frames`, `--no-thumbs`, `--log N`. |
+| `src/cloud/pipeline.py` | Rewritten. `run_session(session, stage)` runs the edge, the chain (`chain.py`) and coverage, then writes the run folder `data/runs/<session>/A_annotated/`. |
+| `src/cloud/coverage.py` | Rewritten without zones. For each stretch of frames where the drone barely moves (less than 2 m, 5° or 2 m of height), it stores the patch of ground in view as a polygon (`footprint_wkt`) plus its centre. Frames more than 1 s apart leave a real gap. `CoverageIndex.was_watched(x, y, t)` answers "was this spot in view at time t?". |
+| `src/cloud/db.py` | The coverage table now has `footprint_wkt`, `centre_x_m` and `centre_y_m` instead of `zones_covered`. Otherwise it is the same schema: sightings, coverage, alerts, meta. |
+| `src/cloud/derived.py` | New. Recomputes movement and events from a run database, plus the drone track and the thumbnail list, cached per database. The chain now rounds positions to the millimetre the database stores, so recomputed events are identical to the run's (tested). |
+| `src/cloud/frame_index.py` | Rewritten without zones. Describes frames relative to the start point, e.g. "Frame 0 (09:18:09): drone flying at 19 m height, 5 m N of the start point, heading NE. Seen: White car 12 m NE of the start point; …". It links each frame to its thumbnail. |
+| `src/cloud/thumbnails.py` | New. 320 px JPEGs with coloured boxes and object IDs, and grey boxes for objects that were not placed. Frames are picked in this order until the 10 MB budget is used: alerts, then events, then one every 5 s. |
+| `src/edge/backup_rule.py` | Changed: the cooldown is now per object type only (see the deviations). |
+
+Each run folder holds:
+- `cloud.db`
+- `track.json` (the drone position per frame)
+- `report.json`
+- `edge_alarms.jsonl`
+- `thumbs/*.jpg` and `thumbs/index.json`
+
+### Results (Stage A, the dataset's labelled boxes)
+
+| | 20190829091111 (primary) | 20190905142119 (secondary) |
+|---|---|---|
+| Real time span | 09:11:42 – 09:23:32 | 14:22:21 – 14:33:28 |
+| Frames processed | 2,592 (14 gaps, longest 52.4 s) | 2,962 (15 gaps, longest 13.4 s) |
+| Labelled boxes | 6,300; colour unknown 45% | 17,528; colour unknown 56% |
+| Not placed | 208 cut off by the frame edge, 41 too wide for their type | 279 cut off, 5,611 more than 150 m away, 785 too wide, 2 above the horizon |
+| Objects (IDs) | 19 (car 13, person 3, van 2, truck 1) | 79 (car 45, truck 17, van 9, person 5, bike 3) |
+| Events | 209: APPEARED 66, LEFT_VIEW 66, STOPPED 44, MOVING_AWAY 19, APPROACHING 12, LOITER 2 | 1,400: APPEARED 440, LEFT_VIEW 440, MOVING_AWAY 250, APPROACHING 247, STOPPED 23 |
+| Alerts | 51: AFTER_HOURS_ACTIVITY 16, CLOSE_APPROACH 15, REPEAT_APPEARANCE 14, UNWATCHED_GAP 3, EDGE_BACKUP 2, PERSON_LOITER 1 | 68: REPEAT_APPEARANCE 68 |
+| Thumbnails | 243 (2.3 MB) | 785 (10.0 MB; 167 periodic ones skipped at the budget) |
+| Speed | edge 80 frames/s, cloud 0.7 s, total 36 s | edge 82 frames/s, cloud 1.2 s, total 44 s |
+
+- **Size:** `data/runs/` is 17 MB, under the 60 MB limit in V2 §12.4.
+- **Reproducible:** running it twice gives identical numbers.
+
+### Review findings (checked against the footage before showing the user)
+
+**Primary: the log reads sensibly.**
+- People stand near the building next to the start point (CLOSE_APPROACH, EDGE_BACKUP and one PERSON_LOITER), and parked cars in the lot get STOPPED events.
+- Thumbnails of the first 20 alerts were checked by eye, and boxes and IDs sit on the right objects.
+- Weak spots:
+  - Parked cars drift in and out of view, so one parked car produces several short "stopped for 15 s" events and a "seen again" alert.
+  - A few look-alike cars (several white cars, many "colour unknown" cars) swap IDs. That gives lines such as "White car #2 moved further from the start point between 09:16 and 09:16 (3 m -> 18 m) (not observed directly)" and one false "coming towards the start point … 21 km/h" for a parked car.
+
+**Secondary: REPEAT_APPEARANCE is not meaningful on a busy road.**
+- All 68 alerts are on different IDs (one per ID, because of the cooldown).
+- An ID is type + colour + a number. On a roundabout, "grey car #2" is reused by many different grey cars over the 11 minutes, so "seen again" there mostly means "another grey car". This is a limit of the type + colour identity the brief asks for, and it is left for the user to decide (see the report).
+
+### Deviations (V2-3-x)
+
+1. **Edge alarm cooldown per object type**, not per type + colour. The edge has no object IDs and its single-frame colour reading flips (dark / light / unknown), so one person raised three critical alarms in 11 s. Now: one alarm per type per `edge_alarm_cooldown_s` (600 s). The primary went from 6 edge alarms to 2.
+2. **Thumbnail budget of 10 MB per run** (`runs.thumbs_max_mb`). The spec asks for under ~15 MB per run. The lower figure leaves room for the Stage B runs within the 60 MB `data/runs/` limit.
+3. **Coverage frame gap of 1 s** (was 15 s in the simulation). AU-AIR frames are 0.2 s apart, and longer gaps are real missing footage.
+4. **Events come from a replay of the whole flight.** Movement uses a centred 2 s smoothing window, so on a live drone each event would be known about 1 s after its timestamp. Alerts are stored in the database at the time their condition was met.
+5. **The investigator's recommendations and the run summary** (BUILD_SPEC_V2 §7) are added in Phase 7, with the agents. The `recommendation` column stays empty until then.
+
+### Not yet adapted (Phase 7)
+
+- The agents (`src/agent/*`) and the dashboard (`src/app/streamlit_app.py`) still import the removed zones and the old `src/cloud/events.py`.
+- `src/cloud/events.py` and the old `scripts/run_pipeline.py` are replaced by `motion.py` and `run_auair.py`. They are kept until the user agrees to delete them.
+
+### Tests
+
+There are 131 tests and all pass. `tests/test_pipeline.py` is new (6 tests). It covers a whole run on the 100-frame fixture in a temporary folder:
+- all the run files are written
+- the database matches the report
+- events recomputed from the database match the run
+- coverage footprints answer "was this spot watched?"
+- the frame lookup and its descriptions, with thumbnails
+- object matching
+
+`test_backup_rule.py` was updated for the per-type cooldown.
+
+### AI usage
+
+All Phase 3 code, tests, runs and this entry were written by Claude Code. The review
+findings came from Claude Code reading both event logs in full and checking alert
+thumbnails against the footage.

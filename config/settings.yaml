@@ -90,10 +90,18 @@ motion:
   loiter_min_s: 60            # a person stopped this long is loitering
 
 coverage:
-  max_row_gap_s: 15           # a telemetry row covers time until the next row, capped here
+  max_row_gap_s: 1.0          # frames further apart than this leave a real gap (nothing watched);
+                              # AU-AIR runs at ~5 fps, so normal frames are 0.2 s apart
+  frame_s: 0.2                # time one frame covers (end of an interval before a gap)
   merge_max_move_m: 2         # consecutive frames share one footprint while the drone moves less than this ...
   merge_max_turn_deg: 5       # ... and turns less than this ...
   merge_max_climb_m: 2        # ... and climbs/descends less than this
+
+runs:                         # scripts/run_auair.py output (data/runs/<session>/<stage>/)
+  thumb_width_px: 320         # thumbnail JPEGs with boxes and object IDs drawn
+  thumb_quality: 70
+  thumb_every_s: 5            # plus one thumbnail per this many seconds ...
+  thumbs_max_mb: 10           # ... within this budget per run (alerts first, then events, then periodic)
 
 rules:
   cooldown_s: 600             # the same (rule, object) cannot fire again within this time

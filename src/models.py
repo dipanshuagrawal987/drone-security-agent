@@ -175,11 +175,18 @@ class Alert(BaseModel):
 
 
 class FrameRecord(BaseModel):
-    frame_no: int
+    """One processed frame, as the frame lookup shows it."""
+    frame_no: int                                        # position in time order within the session
     time: datetime
-    drone_state: Optional[str] = None
-    objects: list[dict] = Field(default_factory=list)   # [{"object_id":..., "distance_m":...}]
+    image_name: Optional[str] = None
+    drone_state: Optional[str] = None                    # hovering | flying
+    drone_x_m: Optional[float] = None                    # drone position from the flight start point
+    drone_y_m: Optional[float] = None
+    altitude_m: Optional[float] = None
+    heading_deg: Optional[float] = None
+    objects: list[dict] = Field(default_factory=list)   # [{"object_id", "x_m", "y_m", "distance_m", ...}]
     description: str = ""
+    thumbnail: Optional[str] = None                      # path of the thumbnail JPEG, if one was saved
 
 
 class LogEntry(BaseModel):

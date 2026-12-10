@@ -7,7 +7,7 @@ alerts using plain, predictable rules. An **AI agent** (Google Gemini, free tier
 questions about the flight and reviews serious alerts.
 
 > **Status: being rebuilt on real drone data (BUILD_SPEC_V2).**
-> Phases 0–2 are done. The earlier version, which ran on a *simulated* night at a
+> Phases 0–3 are done. The earlier version, which ran on a *simulated* night at a
 > property, has been removed from the working files. It is still preserved in git
 > history at commit `bcc1cd3` ("chore: snapshot before switching to AU-AIR real data").
 > Most of the pipeline, the agents and the dashboard are being rewritten in Phases 1–7,
@@ -33,8 +33,8 @@ Surveillance", ICRA 2020. Licence: Creative Commons Attribution-NonCommercial-Sh
 | 0 | Git/GitHub setup, snapshot, remove the simulation | done |
 | 1 | Read AU-AIR frames and telemetry; ground-truth "detector"; colour | done |
 | 2 | Camera-pitch calibration; movement relative to the flight start point; new events and alerts | done |
-| 3 | Stage A: full run using the dataset's labelled boxes | next |
-| 4 | Stage B: the same pipeline with YOLO-nano on the raw frames (on the laptop GPU) | |
+| 3 | Stage A: full run using the dataset's labelled boxes | done |
+| 4 | Stage B: the same pipeline with YOLO-nano on the raw frames (on the laptop GPU) | next |
 | 5 | Compare Stage B with Stage A | |
 | 6 | Tests rewritten against small AU-AIR samples | |
 | 7 | Dashboard (Data log + Chatbot) and agents | |
@@ -82,6 +82,18 @@ runs the edge and cloud on both sessions with the dataset's labelled boxes and s
 `data/runs/<session>/tracks.png`: every object's path relative to the flight start point,
 and its distance over time with its events (about 2 minutes).
 
+```powershell
+python scripts/run_auair.py --stage A
+```
+
+is the full Stage A run on both sessions (about 1.5 minutes). For each session it writes
+`data/runs/<session>/A_annotated/`: the database (`cloud.db`: sightings, camera coverage,
+alerts), the drone's path (`track.json`), the run report (`report.json`), the edge's own
+alarms and about 250–800 small thumbnails with boxes and object IDs drawn. It prints
+frames, detections, objects, events by type, alerts by rule and speed. Add `--log 40` to
+also print the first 40 event-log lines and all alerts, or `--session 20190829091111` for
+one session only.
+
 ## Where things are
 
 ```
@@ -92,8 +104,9 @@ src/cloud/             cloud: camera maths and calibration, GPS conversion, obje
                        events (motion.py), alert rules (rules.py); storage being adapted
 src/agent/             Gemini wrapper, Q&A agent, alert investigator, summary (being adapted)
 src/app/               dashboard (being rewritten as two pages: Data log and Chatbot)
-scripts/               calibrate_pitch.py, plot_tracks.py, make_auair_fixture.py
-data/runs/<session>/   calibration and track plots (results of the runs, committed)
+scripts/               run_auair.py, calibrate_pitch.py, plot_tracks.py, make_auair_fixture.py
+data/runs/<session>/   calibration and track plots, and one folder per stage
+                       (A_annotated, later B_yolo) with the run's database and thumbnails (committed)
 tests/                 automatic tests
 assets/                architecture diagrams
 docs/BUILD_LOG.md      what was built in each phase, deviations, AI usage

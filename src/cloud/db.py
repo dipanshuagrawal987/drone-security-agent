@@ -4,8 +4,9 @@ Only three main tables are stored (plus a tiny key/value `meta` table):
   * sightings - object ID, time, ground position (one row per object per frame)
   * coverage  - what the drone was watching, and when
   * alerts    - alert history
-Zones, events, first/last seen and frame descriptions are all recomputed
-from these on demand, so there is a single source of truth.
+Movement events, first/last seen and frame descriptions are all recomputed
+from these on demand (src/cloud/derived.py), so there is a single source of
+truth. One database per run: data/runs/<session>/<stage>/cloud.db.
 """
 from __future__ import annotations
 
@@ -31,13 +32,15 @@ CREATE TABLE IF NOT EXISTS sightings (
 CREATE INDEX IF NOT EXISTS idx_sightings_obj_t ON sightings(object_id, t);
 CREATE INDEX IF NOT EXISTS idx_sightings_t     ON sightings(t);
 
--- What the drone was watching, and when (built from telemetry).
+-- What the camera was watching, and when (built from telemetry).
 CREATE TABLE IF NOT EXISTS coverage (
     id            INTEGER PRIMARY KEY AUTOINCREMENT,
     start_t       TEXT NOT NULL,
     end_t         TEXT NOT NULL,
-    zones_covered TEXT NOT NULL,      -- JSON list, e.g. ["main_gate","driveway"]
-    state         TEXT NOT NULL       -- hovering | flying | docked
+    footprint_wkt TEXT NOT NULL,      -- ground patch in view: polygon, metres from the flight start point
+    centre_x_m    REAL NOT NULL,      -- its centre (east of the start point)
+    centre_y_m    REAL NOT NULL,      -- (north of the start point)
+    state         TEXT NOT NULL       -- hovering | flying
 );
 CREATE INDEX IF NOT EXISTS idx_coverage_t ON coverage(start_t, end_t);
 
@@ -48,14 +51,14 @@ CREATE TABLE IF NOT EXISTS alerts (
     object_id      TEXT,
     rule_id        TEXT NOT NULL,
     severity       TEXT NOT NULL,      -- info | low | medium | high | critical
-    message        TEXT NOT NULL,      -- brief-style line, e.g. 'Person loitering at main gate, 00:01.'
+    message        TEXT NOT NULL,      -- brief-style line, e.g. 'Person loitering, 09:21 (3 min, 18 m from the start point).'
     reason         TEXT NOT NULL,      -- why the rule fired, with numbers
     source         TEXT NOT NULL DEFAULT 'cloud',  -- cloud | edge
     recommendation TEXT                -- filled by the investigator agent (nullable)
 );
 CREATE INDEX IF NOT EXISTS idx_alerts_t ON alerts(t);
 
--- Small metadata table (scenario name, fps, processing stats).
+-- Small metadata table (session, stage, flight start point, camera, run report).
 CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT);
 """
 
@@ -90,8 +93,7 @@ class CloudDB:
     # -- settings ----------------------------------------------------------
     @property
     def settings(self) -> dict:
-        """Project settings plus any overrides stored with this database
-        (e.g. the text-mode database uses zone_confirm_n = 1)."""
+        """Project settings plus any overrides stored with this database."""
         return get_settings(self.get_meta("settings_overrides") or {})
 
     def bulk_mode(self) -> None:
@@ -162,16 +164,18 @@ class CloudDB:
             return
         with self._lock:
             self.conn.executemany(
-                "INSERT INTO coverage(start_t, end_t, zones_covered, state) VALUES (?, ?, ?, ?)",
-                [(c.start_t.isoformat(), c.end_t.isoformat(), json.dumps(c.zones_covered), c.state)
-                 for c in intervals])
+                "INSERT INTO coverage(start_t, end_t, footprint_wkt, centre_x_m, centre_y_m, state) "
+                "VALUES (?, ?, ?, ?, ?, ?)",
+                [(c.start_t.isoformat(), c.end_t.isoformat(), c.footprint_wkt, c.centre_x_m, c.centre_y_m,
+                  c.state) for c in intervals])
         self.version += 1
 
     def coverage(self) -> list[CoverageInterval]:
         return [CoverageInterval(start_t=datetime.fromisoformat(s), end_t=datetime.fromisoformat(e),
-                                 zones_covered=json.loads(z), state=st)
-                for s, e, z, st in self.query(
-                    "SELECT start_t, end_t, zones_covered, state FROM coverage ORDER BY start_t")]
+                                 footprint_wkt=w, centre_x_m=cx, centre_y_m=cy, state=st)
+                for s, e, w, cx, cy, st in self.query(
+                    "SELECT start_t, end_t, footprint_wkt, centre_x_m, centre_y_m, state FROM coverage "
+                    "ORDER BY start_t")]
 
     # -- alerts --------------------------------------------------------------
     def insert_alert(self, a: Alert) -> int:

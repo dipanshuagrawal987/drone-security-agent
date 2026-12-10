@@ -7,7 +7,7 @@
       -> movement and events (motion.py)
       -> alerts (rules.py)
 
-Nothing is stored here; the pipeline (Phase 3) writes the results to the run
+Nothing is stored here; src/cloud/pipeline.py writes the results to the run
 database. Keeping the chain in one function means the scripts, the pipeline
 and the tests all run exactly the same logic.
 """
@@ -102,6 +102,10 @@ def run_chain(batches: Iterable[Batch], settings: dict, origin: dict,
             rid = pending_rows.pop((s_.t, s_.x_m, s_.y_m), None)
             if rid is not None:
                 out.row_object[rid] = s_.object_id
+    # Round positions to the millimetre exactly as the database stores them, so
+    # events recomputed later from the database are identical to these.
+    out.sightings = [Sighting(object_id=s_.object_id, t=s_.t, x_m=round(s_.x_m, 3), y_m=round(s_.y_m, 3))
+                     for s_ in out.sightings]
     out.sightings.sort(key=lambda s: (s.t, s.object_id))
     out.grouping_stats = dict(grouper.stats)
     data_end = out.frame_times[-1] if out.frame_times else None

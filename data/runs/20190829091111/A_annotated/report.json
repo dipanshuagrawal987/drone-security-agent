@@ -1,0 +1,76 @@
+{
+  "session": "20190829091111",
+  "stage": "A",
+  "stage_label": "A: annotated boxes",
+  "role": "primary",
+  "detector": "ground_truth",
+  "data_start": "2019-08-29T09:11:42",
+  "data_end": "2019-08-29T09:23:32.800000",
+  "frames_processed": 2592,
+  "detections": 6300,
+  "detections_by_type": {
+    "person": 2085,
+    "car": 4034,
+    "van": 141,
+    "truck": 17,
+    "bike": 23
+  },
+  "colour_unknown_share": 0.453,
+  "rows_uploaded": 6300,
+  "rows_not_placed": {
+    "cut_off_by_frame_edge": 208,
+    "beyond_max_range": 0,
+    "too_wide_for_type": 41,
+    "above_horizon": 0
+  },
+  "sightings": 5798,
+  "objects": 19,
+  "objects_by_type": {
+    "truck": 1,
+    "car": 13,
+    "person": 3,
+    "van": 2
+  },
+  "events": 209,
+  "events_by_type": {
+    "APPEARED": 66,
+    "STOPPED": 44,
+    "LOITER": 2,
+    "LEFT_VIEW": 66,
+    "MOVING_AWAY": 19,
+    "APPROACHING": 12
+  },
+  "alerts": 51,
+  "alerts_by_rule": {
+    "CLOSE_APPROACH": 15,
+    "EDGE_BACKUP": 2,
+    "PERSON_LOITER": 1,
+    "UNWATCHED_GAP": 3,
+    "AFTER_HOURS_ACTIVITY": 16,
+    "REPEAT_APPEARANCE": 14
+  },
+  "alerts_by_severity": {
+    "medium": 28,
+    "high": 4,
+    "critical": 2,
+    "info": 3,
+    "low": 14
+  },
+  "edge_alarms": 2,
+  "coverage_intervals": 244,
+  "frame_gaps": 14,
+  "longest_gap_s": 52.4,
+  "grouping": {
+    "colour_fixed": 349,
+    "unknown_joined": 1806,
+    "noise_dropped": 253,
+    "new_ids": 19,
+    "ids_reused": 65
+  },
+  "edge_frames_per_s": 88.8,
+  "cloud_seconds": 0.6,
+  "total_seconds": 32.9,
+  "thumbnails": 243,
+  "thumbs_mb": 2.28,
+  "thumbs_skipped_budget": 0
+}

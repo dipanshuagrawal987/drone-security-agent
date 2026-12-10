@@ -12,7 +12,10 @@ This rule replaces the old "anything in the restricted zone at night" rule,
 because V2 has no zones (decision approved by the user, see BUILD_LOG).
 
 To avoid one alarm per frame, the edge sends at most one alarm per object
-kind (type + colour) per cooldown window.
+type per cooldown window (edge_alarm_cooldown_s). Colour is not part of the
+key: the edge has no object IDs, and a single frame's colour reading flips
+(dark / light / unknown), which made one person raise three alarms in 11 s.
+While the alarm is on, more people near the start point add nothing new.
 """
 from __future__ import annotations
 
@@ -36,7 +39,7 @@ class BackupRule:
         self.cooldown_s = float(settings["rules"]["edge_alarm_cooldown_s"])
         self.object_types = object_types
         self.alarm_path = Path(alarm_path) if alarm_path else None
-        self._last: dict[tuple[str, str], datetime] = {}
+        self._last: dict[str, datetime] = {}
         self.alarms_written = 0
         if self.alarm_path:
             self.alarm_path.parent.mkdir(parents=True, exist_ok=True)
@@ -51,7 +54,7 @@ class BackupRule:
         dist = math.hypot(*pos)
         if dist > self.radius:
             return None
-        key = (row.object_type, row.colour)
+        key = row.object_type
         last = self._last.get(key)
         if last is not None and (row.time - last).total_seconds() < self.cooldown_s:
             return None

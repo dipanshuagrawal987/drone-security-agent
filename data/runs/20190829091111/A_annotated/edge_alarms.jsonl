@@ -1,0 +1,2 @@
+{"time":"2019-08-29T09:11:42","frame_no":0,"object_type":"person","colour":"dark","x_m":-2.18,"y_m":-3.08,"distance_m":3.8,"message":"Edge alarm: person (dark) 4 m from the flight start point, 09:11.","queued_seconds":0.0}
+{"time":"2019-08-29T09:21:42","frame_no":2257,"object_type":"person","colour":"unknown","x_m":2.42,"y_m":-5.72,"distance_m":6.2,"message":"Edge alarm: person 6 m from the flight start point, 09:21.","queued_seconds":0.0}

@@ -36,10 +36,11 @@ def test_vehicle_or_far_person_does_not_raise(settings):
     assert rule.check(far) is None
 
 
-def test_cooldown_per_kind(settings):
+def test_cooldown_per_type_ignores_colour_flips(settings):
     rule = BackupRule(settings, ORIGIN, CAM)
     assert rule.check(row()) is not None
-    assert rule.check(row(t=T0 + timedelta(seconds=30))) is None                  # same kind, within 600 s
-    assert rule.check(row(colour="light", t=T0 + timedelta(seconds=31))) is not None
+    assert rule.check(row(t=T0 + timedelta(seconds=30))) is None                  # within 600 s
+    assert rule.check(row(colour="light", t=T0 + timedelta(seconds=31))) is None  # colour flip: same alarm
+    assert rule.check(row(colour="unknown", t=T0 + timedelta(seconds=40))) is None
     assert rule.check(row(t=T0 + timedelta(seconds=700))) is not None
-    assert rule.alarms_written == 3
+    assert rule.alarms_written == 2
