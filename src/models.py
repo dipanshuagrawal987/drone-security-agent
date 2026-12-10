@@ -1,0 +1,179 @@
+"""Shared data models.
+
+Every record that travels between modules (edge -> uploader -> cloud ->
+agents -> dashboard) is one of these pydantic models. Having them in one file
+means each module agrees on field names and types, and bad data fails loudly
+instead of silently producing wrong alerts.
+"""
+from __future__ import annotations
+
+from datetime import datetime
+from typing import Literal, Optional
+
+from pydantic import BaseModel, Field
+
+# Object types the (simulated) detector can output.
+OBJECT_TYPES = ("car", "truck", "van", "bike", "bus", "person")
+VEHICLE_TYPES = ("car", "truck", "van", "bike", "bus")
+SEVERITIES = ("info", "low", "medium", "high", "critical")
+
+
+# ---------------------------------------------------------------------------
+# Edge side: what the drone sees
+# ---------------------------------------------------------------------------
+
+class Box(BaseModel):
+    """Bounding box in pixels. (x, y) is the TOP-LEFT corner."""
+    x: float
+    y: float
+    w: float
+    h: float
+
+    def bottom_centre(self) -> tuple[float, float]:
+        """The point where the object touches the ground (used for geometry)."""
+        return (self.x + self.w / 2.0, self.y + self.h)
+
+
+class Detection(BaseModel):
+    """One object found in one frame (simulated YOLO output or parsed text)."""
+    type: str
+    colour: str = "unknown"
+    confidence: float = 1.0          # detector confidence
+    colour_confidence: float = 1.0   # how sure the colour estimate is
+    box: Optional[Box] = None        # camera mode
+    landmark: Optional[str] = None   # text mode: the landmark word typed by the user
+    landmark_position: Optional[tuple[float, float]] = None  # text mode: map position
+
+
+class Telemetry(BaseModel):
+    """Drone state at one moment, as reported by the flight controller."""
+    time: datetime
+    lat: float
+    lon: float
+    altitude_m: float
+    heading_deg: float
+    pitch_deg: float
+    location_label: Optional[str] = None   # zone under the camera centre
+    state: Literal["hovering", "flying", "docked"] = "hovering"
+
+
+class UploadRow(BaseModel):
+    """The only per-object record the edge sends to the cloud (spec 7.4)."""
+    row_id: str
+    time: datetime
+    frame_no: int
+    object_type: str
+    colour: str
+    confidence: float
+    drone_lat: float
+    drone_lon: float
+    altitude_m: float
+    heading_deg: float
+    pitch_deg: float
+    box: Optional[Box] = None
+    landmark_position: Optional[tuple[float, float]] = None
+    queued_seconds: float = 0.0      # how long it waited on the edge (outage)
+
+
+class TelemetryRow(BaseModel):
+    """One telemetry record per frame (sent even when nothing is detected)."""
+    time: datetime
+    frame_no: Optional[int] = None
+    lat: float
+    lon: float
+    altitude_m: float
+    heading_deg: float
+    pitch_deg: float
+    state: str
+    location_label: Optional[str] = None
+    # Text mode has no real camera pose, so the edge says which zone the
+    # drone was looking at directly ("Time 00:01, location: gate").
+    covered_zones_hint: Optional[list[str]] = None
+    queued_seconds: float = 0.0
+
+
+class EdgeAlarm(BaseModel):
+    """Local alarm raised by the edge backup rule (works offline)."""
+    time: datetime
+    frame_no: int
+    object_type: str
+    colour: str
+    x_m: float
+    y_m: float
+    zone: str
+    message: str
+    queued_seconds: float = 0.0
+
+
+class Batch(BaseModel):
+    """What one upload contains. One batch per simulated second normally;
+    after an outage, one big batch with everything that was queued."""
+    sent_time: datetime
+    rows: list[UploadRow] = Field(default_factory=list)
+    telemetry: list[TelemetryRow] = Field(default_factory=list)
+    alarms: list[EdgeAlarm] = Field(default_factory=list)
+
+
+# ---------------------------------------------------------------------------
+# Cloud side: reasoning results
+# ---------------------------------------------------------------------------
+
+class Sighting(BaseModel):
+    object_id: str
+    t: datetime
+    x_m: float
+    y_m: float
+
+
+class CoverageInterval(BaseModel):
+    start_t: datetime
+    end_t: datetime
+    zones_covered: list[str]
+    state: str
+
+
+class Event(BaseModel):
+    """A derived event (computed from sightings, never stored)."""
+    object_id: str
+    type: Literal["IN", "OUT", "PARKED", "LOITER"]
+    zone: str
+    time: datetime                     # observed time, or end of window if inferred.
+                                       # For PARKED / LOITER: when the stay started.
+    window_start: Optional[datetime] = None
+    window_end: Optional[datetime] = None
+    inferred: bool = False             # True if it happened while unobserved
+    duration_s: Optional[int] = None   # PARKED / LOITER: how long the stay lasted
+    detected_at: Optional[datetime] = None  # when the system could first know it
+
+
+class Alert(BaseModel):
+    id: Optional[int] = None
+    t: datetime
+    object_id: Optional[str] = None
+    rule_id: str
+    severity: str
+    message: str
+    reason: str
+    source: str = "cloud"
+    recommendation: Optional[str] = None
+
+
+class FrameRecord(BaseModel):
+    frame_no: int
+    time: datetime
+    drone_zone: Optional[str] = None
+    drone_state: Optional[str] = None
+    objects: list[dict] = Field(default_factory=list)   # [{"object_id":..., "zone":...}]
+    description: str = ""
+
+
+class LogEntry(BaseModel):
+    """One human-readable log line (spotted / IN / OUT / PARKED / LOITER)."""
+    time: datetime
+    object_id: str
+    object_type: str
+    colour: str
+    kind: str          # SPOTTED, IN, OUT, PARKED, LOITER
+    zone: str
+    inferred: bool = False
+    text: str

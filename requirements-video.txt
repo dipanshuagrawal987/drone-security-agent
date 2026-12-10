@@ -1,0 +1,5 @@
+# OPTIONAL, local only. Never deploy these (they need several GB of RAM/disk).
+# Used only by scripts/yolo_offline.py to try a real drone video.
+-r requirements.txt
+ultralytics>=8.0
+opencv-python-headless>=4.8

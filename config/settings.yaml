@@ -1,0 +1,107 @@
+# ---------------------------------------------------------------------------
+# All thresholds and tunable numbers live here (never hard-coded in Python).
+# Times are local wall-clock times. Distances in metres, durations in seconds
+# unless the name says otherwise (e.g. *_min = minutes).
+# ---------------------------------------------------------------------------
+
+scenario:
+  name: night_demo
+  date: "2026-12-10"          # the evening the night starts on
+  start: "18:00:00"
+  end: "02:00:00"             # next morning (the scenario crosses midnight on purpose)
+  seed: 42                    # fixed seed -> identical output every run
+  sim_fps: 1                  # simulated frames per second
+  outage:                     # edge loses internet in this window (uploads queue up)
+    start: "21:30:00"
+    end: "21:45:00"
+  recharge:                   # planned absence: drone returns to the dock to recharge
+    after: "00:55:00"         # leave for the dock after the hover that is running at this time
+    until: "01:45:00"         # take off again at this time
+
+camera:
+  width: 1280
+  height: 720
+  hfov_deg: 80
+  max_range_m: 150            # far footprint corners are clipped to this ground range
+
+drone:
+  altitude_m: 40
+  pitch_deg: 60               # camera pitch, degrees below the horizon
+  speed_mps: 5
+  hover_min_s: 60
+  hover_max_s: 120
+  heartbeat_s: 10             # telemetry heartbeat interval while docked
+
+detector:                     # simulated YOLO-nano behaviour
+  miss_rate: 0.05
+  pixel_noise_px: 3
+  wrong_colour_rate: 0.03
+  night_colour_penalty: 0.25  # colour confidence drops at night
+  min_confidence: 0.5         # edge ignores detections below this
+
+colour:
+  confidence_threshold: 0.6   # below this the edge reports "unknown" instead of guessing
+
+night_window:
+  start: "23:00"
+  end: "05:00"
+
+grouping:
+  link_window_s: 30           # a track can continue if last seen within this time
+  max_speed_mps: {person: 3, car: 20, truck: 20, van: 20, bike: 20, bus: 20}
+  distance_slack_m: 5         # extra metres allowed on top of speed * dt
+  same_time_window_s: 5       # "seen elsewhere right now" means within this many seconds
+  parked_max_speed_mps: 4     # a parked vehicle can only pull away slowly (stops ID jumps)
+  parked_still_s: 120         # stationary this long -> the track counts as parked
+  parked_still_radius_m: 3
+  track_confirm_n: 3          # a brand-new track needs this many sightings before it is logged
+  pending_timeout_s: 5        # an unconfirmed track is dropped if not seen again within this
+  colour_fix_radius_m: 4      # a one-frame colour flip this close to a live track is corrected
+  colour_fix_window_s: 3
+
+events:
+  zone_confirm_n: 3           # hysteresis: consecutive sightings needed to accept a new zone
+  max_obs_gap_s: 10           # bigger gap between sightings -> the change was not observed
+  parked_min_s: 120
+  parked_radius_m: 3
+  loiter_radius_m: 5
+  loiter_min_s: {person: 120, vehicle: 300}
+  stay_max_gap_s: 3600        # a stay can span drone absences up to this long
+  first_seen_lookback_s: 300  # used to decide if an object first seen inside "came in unseen"
+
+coverage:
+  min_zone_overlap_m2: 20     # footprint must overlap a zone by at least this much ...
+  min_zone_overlap_frac: 0.25 # ... or this fraction of the zone (whichever is smaller)
+  max_row_gap_s: 15           # a telemetry row covers time until the next row, capped here
+
+rules:
+  cooldown_s: 600             # same (rule, object) cannot fire again within this time
+  gate_gap_alert_min: 30
+  edge_alarm_cooldown_s: 600  # the edge sends at most one alarm per object kind per window
+
+display_names:                # optional friendly names, object_id -> name
+  truck-blue-1: "Blue Ford F150"
+
+gemini:
+  # Model IDs change often. Check https://ai.google.dev/gemini-api/docs/models
+  # for the current free-tier Flash model and update this line if needed.
+  # (Checked 2026-12-10: gemini-2.5-flash is deprecated; gemini-3.8-flash is the
+  # current stable Flash model.) If the first ID is rejected, the fallbacks are tried.
+  model_id: "gemini-3.8-flash"
+  fallback_model_ids: ["gemini-flash-latest", "gemini-3.6-flash"]
+  max_calls_per_minute: 8
+  temperature: 0.2
+  max_retries: 3
+
+agent:
+  max_tool_calls: 6
+  list_cap: 50
+
+investigator:
+  severities: [high, critical]   # only these alerts are investigated (keeps AI cost low)
+
+text_mode:                    # "Try your own frames" / typed text input
+  frame_interval_s: 1         # seconds between consecutive "Frame N" lines with no new "Time" line
+  default_time: "12:00:00"
+  zone_confirm_n: 1           # typed landmarks are exact, so no flicker protection is needed
+  track_confirm_n: 1          # a single typed line is enough to log an object
