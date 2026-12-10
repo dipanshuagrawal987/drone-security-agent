@@ -1143,3 +1143,31 @@ The user created a Gemini API key. They pasted it into the chat for the laptop's
   - no errors
 
   The answer took about 40 s, because today's daily quota on the Flash models is used up and the app falls through to Flash-Lite. It is quicker once the quota resets.
+
+## V3 Phase 1: telemetry CSV, FolderSource, export_test_input (11 December 2026)
+
+V3 (`BUILD_SPEC_V3.md`) adds a "frames + telemetry in, analysis out" journey on top of V2. The last V2 commit was `ea9c066`.
+
+### What was built
+
+| File | What it does |
+|---|---|
+| `src/edge/telemetry_csv.py` | Reads and checks `telemetry.csv` before any processing, with plain-English errors:<br>• required columns<br>• ISO times that strictly increase<br>• GPS in range (and not 0,0)<br>• altitude 0–500 m; millimetres are detected and named<br>• heading 0–360, pitch 0–90<br>• every row has a frame and every frame has a row<br>Frames without a row covering less than 1 s in total are interpolated from their neighbours, with a warning; more is an error. `summary()` gives the console summary (frames, duration, frame rate, altitude and heading ranges, start and end). `write_telemetry()` writes full precision, so a file reads back exactly. |
+| `src/edge/folder_source.py` | `FolderSource`: the edge's frame source for a folder. It yields the same `AuairFrame` objects as the AU-AIR source, with `gt_boxes=None`, and reads only the JPEGs and the validated telemetry, never AU-AIR annotations. Camera pitch comes from the CSV if given; else, for AU-AIR file names, the session's calibrated pitch; else the settings default. Its source is recorded. Hovering/flying comes from consecutive GPS positions. |
+| `scripts/export_test_input.py` | Copies one window of an AU-AIR flight into `<out>/frames/` (original names) and writes `<out>/telemetry.csv` with only image_name, time, lat, lon, altitude_m and heading_deg. It reads frames with `with_annotations=False`, so the boxes are not even loaded. `--list` shows every session with its gap-free windows of 60 s or more. |
+| `.gitignore` | `test_inputs/` is ignored. |
+
+**Demo input exported:** `--session 20190829091111 --start 1900 --seconds 60 --out test_inputs/gate_demo` gave 176 frames, 09:20:05–09:21:05, 12.7 MB. There are 176 frames rather than 300 because the real flight has a 26 s gap in the footage at 09:20:37. The spec's window was kept; the gap is shown, not hidden.
+
+### Tests
+
+There are 19 new tests:
+- `test_telemetry_csv.py` (11): a valid file; missing rows over 1 s; short gaps interpolated; a row without a frame; non-increasing time; millimetre altitude; 3 bad GPS cases; a missing column; exact round trip.
+- `test_folder_source.py` (5): frames matched by name and order; the edge runs on a folder while `open` and `zipfile` are patched to fail on "annotations"; pitch from the calibration or from the CSV; session names.
+- `test_export_test_input.py` (3): frames and CSV only, copies unchanged, the output loads as valid input; no box or class data anywhere; the window listing.
+
+All tests pass.
+
+### AI usage
+
+All V3 code and tests were written by Claude Code.

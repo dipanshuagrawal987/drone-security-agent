@@ -38,3 +38,6 @@ Thumbs.db
 
 # Local Claude Code settings (not part of the project)
 .claude/
+
+# Demo inputs made by scripts/export_test_input.py (frames are large; only run results are pushed)
+test_inputs/
