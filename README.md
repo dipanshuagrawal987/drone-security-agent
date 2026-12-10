@@ -7,7 +7,7 @@ alerts using plain, predictable rules. An **AI agent** (Google Gemini, free tier
 questions about the flight and reviews serious alerts.
 
 > **Status: being rebuilt on real drone data (BUILD_SPEC_V2).**
-> Phases 0–4 are done. The earlier version, which ran on a *simulated* night at a
+> Phases 0–5 are done. The earlier version, which ran on a *simulated* night at a
 > property, has been removed from the working files. It is still preserved in git
 > history at commit `bcc1cd3` ("chore: snapshot before switching to AU-AIR real data").
 > Most of the pipeline, the agents and the dashboard are being rewritten in Phases 1–7,
@@ -35,8 +35,8 @@ Surveillance", ICRA 2020. Licence: Creative Commons Attribution-NonCommercial-Sh
 | 2 | Camera-pitch calibration; movement relative to the flight start point; new events and alerts | done |
 | 3 | Stage A: full run using the dataset's labelled boxes | done |
 | 4 | Stage B: the same pipeline with YOLO-nano on the raw frames (on the laptop GPU) | done |
-| 5 | Compare Stage B with Stage A | next |
-| 6 | Tests rewritten against small AU-AIR samples | |
+| 5 | Compare Stage B with Stage A | done |
+| 6 | Tests rewritten against small AU-AIR samples | next |
 | 7 | Dashboard (Data log + Chatbot) and agents | |
 | 8 | Full README and build log | |
 
@@ -111,6 +111,21 @@ using the dataset's labels (it never looks at the labels). It runs on your NVIDI
 (about 3 minutes for both sessions) and writes `data/runs/<session>/B_yolo/`. The first
 run downloads the official model file `models/yolo26n.pt` (5 MB), which is never uploaded
 to GitHub.
+
+```powershell
+python scripts/run_auair.py --compare
+```
+
+compares the two stages and writes `data/runs/<session>/comparison.md` (readable) and
+`comparison.json` (for the chatbot). It needs only the two runs, not the dataset or a GPU.
+Each of its four parts starts with one plain sentence:
+1. how many of the labelled objects YOLO found, and how often it was right (overall, by type and by drone height)
+2. whether the same objects, events and alerts came out
+3. how consistent each object's colour reading is
+4. how precise the ground positions are
+
+The headline finding: YOLO, trained on street-level photos, finds about 40% of objects
+in the slanted second flight but under 10% looking straight down in the main flight.
 
 ## Where things are
 

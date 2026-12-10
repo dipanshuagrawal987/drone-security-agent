@@ -830,3 +830,70 @@ There are 134 tests and all pass, including the 3 new `test_yolo_detector.py` te
 ### AI usage
 
 All Phase 4 code, tests, runs and this entry were written by Claude Code. The loose-label finding came from Claude Code drawing YOLO and labelled boxes on the same frames.
+
+## V2 Phase 5: Stage B vs Stage A comparison (10 December 2026)
+
+Phase 4 was committed and pushed as `dcbe6bd`.
+
+### What was built
+
+| File | What it does |
+|---|---|
+| `src/cloud/compare.py` | The four parts of BUILD_SPEC_V2 §5, plus a plain-English summary of each part built from the numbers (so it stays true after a re-run). It works only from the two run folders: no dataset, no GPU. |
+| `src/cloud/pipeline.py` | Each run now also saves `edge_rows.csv.gz`: every uploaded box with its type, colour, confidence and the object ID the cloud gave it. This is 10–260 KB per run, and it lets the comparison and colour stability run without the dataset. Both stages were re-run, with unchanged results. |
+| `scripts/run_auair.py --compare` | Writes `data/runs/<session>/comparison.md` and `comparison.json`, and prints the summaries. |
+| `tests/test_compare.py` | 9 tests covering box matching (one-to-one, most confident first, the type rule, IoU vs centre), precision and recall by type and height, object matching per visit (found, split, missed; colour equal or unknown), and colour stability. The last test is a whole comparison on the fixture: a fake "YOLO" returns each label shrunk to half size, so the IoU rule finds 0% and the centre rule finds 100%. |
+
+### How it measures (choices made here)
+
+1. **Detector accuracy.** Matching is one-to-one per frame, most confident YOLO box first, and the type must be the same.
+   - **IoU ≥ 0.5** is the spec's rule.
+   - **Centre inside the label** is a second rule, needed because AU-AIR's labels are loose (Phase 4).
+   - Both rules are also given with "any vehicle type counts", because COCO has no van class.
+   - Results are given overall, by type, and by drone height (under 10 m, 10–20 m, over 20 m). Neither flight goes below 10 m, and the report says so.
+2. **Object matching.** A Stage B object matches a Stage A object when they have the same type and an equal or unknown colour, are seen in the same frames, and are placed within max(5 m, 15% of the distance to the start point) of each other in at least 3 frames.
+   - It is judged **per visit** (a stretch seen with no gap over 10 s), because an ID is type + colour + a number and is re-used for a look-alike on a later visit, in both stages.
+   - Judged per whole object, the secondary showed 46 of 79 objects "split"; per visit this drops to 38, with 86 of 440 visits split.
+3. **Colour stability.** For each object, the share of its detections with its most common colour, both with and without the "unknown" readings.
+4. **Ground positions.** The parked-object spread from the calibration, plus how far apart the two stages place the same object, and whether Stage B places it farther from the drone.
+
+### Results
+
+| | 20190829091111 (primary, looking down) | 20190905142119 (secondary, slanted) |
+|---|---|---|
+| Labels / YOLO boxes | 6,300 / 503 | 17,528 / 11,873 |
+| IoU ≥ 0.5 (spec): precision / recall | 77% / 6% | 28% / 19% |
+| Centre inside label: precision / recall | 84% / 7% | 58% / 39% |
+| Centre rule, any vehicle type: recall | 7% | 46% |
+| Recall by type (centre rule) | cars 10%, people 1%, vans 0%, bikes 0% | cars 44%, trucks 42%, people 25%, buses 3%, bikes 1%, vans 0% |
+| Recall by height (centre rule) | 10–20 m: 13%, over 20 m: 4% | 10–20 m: 48%, over 20 m: 35% |
+| Stage A objects: found / split / missed by B | 6 / 4 / 9 | 20 / 38 / 21 |
+| Visits: found / split / missed | 13 / 5 / 48 of 66 | 138 / 86 / 216 of 440 |
+| B IDs matching no A object | 1 of 7 | 7 of 45 |
+| Colour: median share of one colour (known readings only); share unknown | Stage A 69% (98%); 46% unknown | Stage A 65% (93%); 55% unknown |
+| Parked-object spread (calibration) | 0.38 m | 6.42 m |
+| Same object, A vs B gap; B farther from the drone by | 0.4 m; 0.1 m | 1.6 m; 1.1 m |
+
+What the numbers say:
+- **Looking straight down, YOLO is nearly blind.** A COCO model has not seen cars or people from above. When it does fire, it is usually right (84%).
+- **In the slanted view it finds about 4 in 10 labelled objects** and is right 58% of the time.
+  - Most wrong boxes are vans called trucks or buses, and roadside signs.
+  - People are hard at any height: 1% looking down, 25% slanted.
+- **Everything gets worse above 20 m,** where objects are smaller.
+- **Colour is consistent when it is read,** but about half the readings are "unknown" and many vehicles share a colour, so type + colour is a weak identity.
+- **Stage B places objects slightly farther from the drone**, as expected from tight boxes against loose labels.
+
+### Deviations (V2-5-x)
+
+1. **A second match rule (centre inside the label)** next to the spec's IoU ≥ 0.5, because the labels are loose. Both are reported, with the spec's rule first.
+2. **"Any vehicle type counts" rows**, because COCO has no van class.
+3. **Object matching per visit**, as explained above. Whole-object counts are still reported.
+4. **A few sentences per metric** where the spec asks for one: the detector part needs one each for overall, type and height.
+
+### Tests
+
+There are 143 tests and all pass, including the 9 new comparison tests.
+
+### AI usage
+
+All Phase 5 code, tests and this entry were written by Claude Code. The per-visit matching and the second match rule came from Claude Code checking the first results against how IDs are formed and against the loose labels found in Phase 4.

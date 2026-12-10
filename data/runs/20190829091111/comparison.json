@@ -1,0 +1,716 @@
+{
+ "session": "20190829091111",
+ "role": "primary",
+ "time_span": [
+  "2019-08-29T09:11:42",
+  "2019-08-29T09:23:32.800000"
+ ],
+ "detector": {
+  "weights": "yolo26n.pt",
+  "settings": {
+   "min_confidence": 0.3,
+   "nms_iou": 0.5,
+   "imgsz": 640,
+   "batch_size": 8
+  },
+  "device": "GPU: NVIDIA GeForce RTX 3050 Laptop GPU",
+  "edge_frames_per_s": 60.1
+ },
+ "detector_accuracy": {
+  "frames": 2592,
+  "frames_by_band": {
+   "10-20 m": 982,
+   "over 20 m": 1610
+  },
+  "iou50": {
+   "rule": "same type, IoU >= 0.5 (spec)",
+   "overall": {
+    "labels": 6300,
+    "yolo_boxes": 503,
+    "matched": 386,
+    "precision": 0.767,
+    "recall": 0.061
+   },
+   "by_type": {
+    "person": {
+     "labels": 2085,
+     "yolo_boxes": 31,
+     "matched": 11,
+     "precision": 0.355,
+     "recall": 0.005
+    },
+    "car": {
+     "labels": 4034,
+     "yolo_boxes": 470,
+     "matched": 375,
+     "precision": 0.798,
+     "recall": 0.093
+    },
+    "van": {
+     "labels": 141,
+     "yolo_boxes": 0,
+     "matched": 0,
+     "precision": null,
+     "recall": 0.0
+    },
+    "truck": {
+     "labels": 17,
+     "yolo_boxes": 2,
+     "matched": 0,
+     "precision": 0.0,
+     "recall": 0.0
+    },
+    "bus": {
+     "labels": 0,
+     "yolo_boxes": 0,
+     "matched": 0,
+     "precision": null,
+     "recall": null
+    },
+    "bike": {
+     "labels": 23,
+     "yolo_boxes": 0,
+     "matched": 0,
+     "precision": null,
+     "recall": 0.0
+    }
+   },
+   "by_height": {
+    "under 10 m": {
+     "labels": 0,
+     "yolo_boxes": 0,
+     "matched": 0,
+     "precision": null,
+     "recall": null
+    },
+    "10-20 m": {
+     "labels": 1939,
+     "yolo_boxes": 295,
+     "matched": 239,
+     "precision": 0.81,
+     "recall": 0.123
+    },
+    "over 20 m": {
+     "labels": 4361,
+     "yolo_boxes": 208,
+     "matched": 147,
+     "precision": 0.707,
+     "recall": 0.034
+    }
+   }
+  },
+  "iou50_any_vehicle": {
+   "rule": "same type, IoU >= 0.5 (spec), any vehicle type counts",
+   "overall": {
+    "labels": 6300,
+    "yolo_boxes": 503,
+    "matched": 396,
+    "precision": 0.787,
+    "recall": 0.063
+   }
+  },
+  "centre": {
+   "rule": "same type, YOLO box centre inside the label",
+   "overall": {
+    "labels": 6300,
+    "yolo_boxes": 503,
+    "matched": 424,
+    "precision": 0.843,
+    "recall": 0.067
+   },
+   "by_type": {
+    "person": {
+     "labels": 2085,
+     "yolo_boxes": 31,
+     "matched": 14,
+     "precision": 0.452,
+     "recall": 0.007
+    },
+    "car": {
+     "labels": 4034,
+     "yolo_boxes": 470,
+     "matched": 410,
+     "precision": 0.872,
+     "recall": 0.102
+    },
+    "van": {
+     "labels": 141,
+     "yolo_boxes": 0,
+     "matched": 0,
+     "precision": null,
+     "recall": 0.0
+    },
+    "truck": {
+     "labels": 17,
+     "yolo_boxes": 2,
+     "matched": 0,
+     "precision": 0.0,
+     "recall": 0.0
+    },
+    "bus": {
+     "labels": 0,
+     "yolo_boxes": 0,
+     "matched": 0,
+     "precision": null,
+     "recall": null
+    },
+    "bike": {
+     "labels": 23,
+     "yolo_boxes": 0,
+     "matched": 0,
+     "precision": null,
+     "recall": 0.0
+    }
+   },
+   "by_height": {
+    "under 10 m": {
+     "labels": 0,
+     "yolo_boxes": 0,
+     "matched": 0,
+     "precision": null,
+     "recall": null
+    },
+    "10-20 m": {
+     "labels": 1939,
+     "yolo_boxes": 295,
+     "matched": 257,
+     "precision": 0.871,
+     "recall": 0.133
+    },
+    "over 20 m": {
+     "labels": 4361,
+     "yolo_boxes": 208,
+     "matched": 167,
+     "precision": 0.803,
+     "recall": 0.038
+    }
+   }
+  },
+  "centre_any_vehicle": {
+   "rule": "same type, YOLO box centre inside the label, any vehicle type counts",
+   "overall": {
+    "labels": 6300,
+    "yolo_boxes": 503,
+    "matched": 435,
+    "precision": 0.865,
+    "recall": 0.069
+   }
+  }
+ },
+ "downstream": {
+  "objects": {
+   "A": 19,
+   "B": 7
+  },
+  "objects_by_type": {
+   "A": {
+    "car": 13,
+    "person": 3,
+    "van": 2,
+    "truck": 1
+   },
+   "B": {
+    "car": 6,
+    "person": 1
+   }
+  },
+  "events_by_type": {
+   "A": {
+    "APPEARED": 66,
+    "STOPPED": 44,
+    "LOITER": 2,
+    "LEFT_VIEW": 66,
+    "MOVING_AWAY": 19,
+    "APPROACHING": 12
+   },
+   "B": {
+    "APPEARED": 23,
+    "LEFT_VIEW": 23,
+    "STOPPED": 6,
+    "APPROACHING": 2,
+    "MOVING_AWAY": 2
+   }
+  },
+  "alerts_by_rule": {
+   "A": {
+    "CLOSE_APPROACH": 15,
+    "EDGE_BACKUP": 2,
+    "PERSON_LOITER": 1,
+    "UNWATCHED_GAP": 3,
+    "AFTER_HOURS_ACTIVITY": 16,
+    "REPEAT_APPEARANCE": 14
+   },
+   "B": {
+    "CLOSE_APPROACH": 6,
+    "UNWATCHED_GAP": 3,
+    "AFTER_HOURS_ACTIVITY": 6,
+    "REPEAT_APPEARANCE": 3,
+    "EDGE_BACKUP": 1
+   }
+  },
+  "object_matching": {
+   "a_objects": 19,
+   "found": 6,
+   "split": 4,
+   "missed": 9,
+   "a_visits": 66,
+   "visits_found": 13,
+   "visits_split": 5,
+   "visits_missed": 48,
+   "by_type": {
+    "car": {
+     "found": 5,
+     "split": 4,
+     "missed": 4
+    },
+    "person": {
+     "found": 1,
+     "missed": 2
+    },
+    "truck": {
+     "missed": 1
+    },
+    "van": {
+     "missed": 2
+    }
+   },
+   "b_objects": 7,
+   "b_objects_matching_no_a_object": 1,
+   "median_position_gap_m": 0.4,
+   "median_b_minus_a_distance_from_drone_m": 0.1
+  }
+ },
+ "colour_stability": {
+  "A": {
+   "objects": 19,
+   "median_share_same_colour": 0.692,
+   "median_share_same_among_known": 0.98,
+   "objects_with_80pct_known_agreement": 13,
+   "objects_with_known_colour": 18,
+   "share_unknown_overall": 0.455,
+   "per_object": {
+    "car-black-1": {
+     "detections": 61,
+     "most_common": "unknown",
+     "share_same_colour": 0.934,
+     "share_unknown": 0.934,
+     "share_same_among_known": 0.75
+    },
+    "car-black-2": {
+     "detections": 120,
+     "most_common": "unknown",
+     "share_same_colour": 0.692,
+     "share_unknown": 0.692,
+     "share_same_among_known": 0.892
+    },
+    "car-grey-1": {
+     "detections": 653,
+     "most_common": "unknown",
+     "share_same_colour": 0.812,
+     "share_unknown": 0.812,
+     "share_same_among_known": 0.455
+    },
+    "car-grey-2": {
+     "detections": 6,
+     "most_common": "grey",
+     "share_same_colour": 0.667,
+     "share_unknown": 0.333,
+     "share_same_among_known": 1.0
+    },
+    "car-grey-3": {
+     "detections": 11,
+     "most_common": "unknown",
+     "share_same_colour": 0.545,
+     "share_unknown": 0.545,
+     "share_same_among_known": 1.0
+    },
+    "car-red-1": {
+     "detections": 4,
+     "most_common": "red",
+     "share_same_colour": 1.0,
+     "share_unknown": 0.0,
+     "share_same_among_known": 1.0
+    },
+    "car-unknown-1": {
+     "detections": 384,
+     "most_common": "unknown",
+     "share_same_colour": 0.737,
+     "share_unknown": 0.737,
+     "share_same_among_known": 0.822
+    },
+    "car-unknown-2": {
+     "detections": 648,
+     "most_common": "unknown",
+     "share_same_colour": 0.904,
+     "share_unknown": 0.904,
+     "share_same_among_known": 0.613
+    },
+    "car-unknown-3": {
+     "detections": 287,
+     "most_common": "unknown",
+     "share_same_colour": 0.666,
+     "share_unknown": 0.666,
+     "share_same_among_known": 0.979
+    },
+    "car-unknown-4": {
+     "detections": 184,
+     "most_common": "unknown",
+     "share_same_colour": 0.571,
+     "share_unknown": 0.571,
+     "share_same_among_known": 0.987
+    },
+    "car-white-1": {
+     "detections": 533,
+     "most_common": "unknown",
+     "share_same_colour": 0.538,
+     "share_unknown": 0.538,
+     "share_same_among_known": 0.992
+    },
+    "car-white-2": {
+     "detections": 304,
+     "most_common": "white",
+     "share_same_colour": 0.773,
+     "share_unknown": 0.224,
+     "share_same_among_known": 0.996
+    },
+    "car-white-3": {
+     "detections": 604,
+     "most_common": "white",
+     "share_same_colour": 0.51,
+     "share_unknown": 0.48,
+     "share_same_among_known": 0.981
+    },
+    "person-dark-1": {
+     "detections": 1329,
+     "most_common": "dark",
+     "share_same_colour": 0.926,
+     "share_unknown": 0.071,
+     "share_same_among_known": 0.997
+    },
+    "person-dark-2": {
+     "detections": 99,
+     "most_common": "dark",
+     "share_same_colour": 0.505,
+     "share_unknown": 0.152,
+     "share_same_among_known": 0.595
+    },
+    "person-light-1": {
+     "detections": 535,
+     "most_common": "light",
+     "share_same_colour": 0.585,
+     "share_unknown": 0.043,
+     "share_same_among_known": 0.611
+    },
+    "truck-blue-1": {
+     "detections": 6,
+     "most_common": "blue",
+     "share_same_colour": 0.667,
+     "share_unknown": 0.167,
+     "share_same_among_known": 0.8
+    },
+    "van-unknown-1": {
+     "detections": 9,
+     "most_common": "unknown",
+     "share_same_colour": 1.0,
+     "share_unknown": 1.0,
+     "share_same_among_known": null
+    },
+    "van-white-1": {
+     "detections": 21,
+     "most_common": "white",
+     "share_same_colour": 0.714,
+     "share_unknown": 0.286,
+     "share_same_among_known": 1.0
+    }
+   }
+  },
+  "B": {
+   "objects": 7,
+   "median_share_same_colour": 0.8,
+   "median_share_same_among_known": 1.0,
+   "objects_with_80pct_known_agreement": 5,
+   "objects_with_known_colour": 6,
+   "share_unknown_overall": 0.739,
+   "per_object": {
+    "car-black-1": {
+     "detections": 15,
+     "most_common": "black",
+     "share_same_colour": 0.8,
+     "share_unknown": 0.2,
+     "share_same_among_known": 1.0
+    },
+    "car-grey-1": {
+     "detections": 29,
+     "most_common": "unknown",
+     "share_same_colour": 0.621,
+     "share_unknown": 0.621,
+     "share_same_among_known": 1.0
+    },
+    "car-unknown-1": {
+     "detections": 217,
+     "most_common": "unknown",
+     "share_same_colour": 0.71,
+     "share_unknown": 0.71,
+     "share_same_among_known": 0.698
+    },
+    "car-unknown-2": {
+     "detections": 118,
+     "most_common": "unknown",
+     "share_same_colour": 0.992,
+     "share_unknown": 0.992,
+     "share_same_among_known": 1.0
+    },
+    "car-white-1": {
+     "detections": 32,
+     "most_common": "white",
+     "share_same_colour": 0.562,
+     "share_unknown": 0.438,
+     "share_same_among_known": 1.0
+    },
+    "car-white-2": {
+     "detections": 11,
+     "most_common": "white",
+     "share_same_colour": 0.909,
+     "share_unknown": 0.091,
+     "share_same_among_known": 1.0
+    },
+    "person-unknown-1": {
+     "detections": 18,
+     "most_common": "unknown",
+     "share_same_colour": 1.0,
+     "share_unknown": 1.0,
+     "share_same_among_known": null
+    }
+   }
+  }
+ },
+ "ground_position": {
+  "pitch_deg": 80.0,
+  "hfov_deg": 80.0,
+  "parked_tracks_used": 4,
+  "parked_spread_m": 0.38,
+  "reprojection_error_px": 15.6,
+  "median_a_b_gap_m": 0.4,
+  "median_b_minus_a_distance_from_drone_m": 0.1
+ },
+ "object_matches": {
+  "car-unknown-1": {
+   "sightings": 384,
+   "visits": 6,
+   "visit_status": {
+    "missed": 5,
+    "found": 1
+   },
+   "b_ids": [
+    "car-white-1"
+   ],
+   "status": "found"
+  },
+  "person-dark-1": {
+   "sightings": 1329,
+   "visits": 6,
+   "visit_status": {
+    "missed": 5,
+    "found": 1
+   },
+   "b_ids": [
+    "person-unknown-1"
+   ],
+   "status": "found"
+  },
+  "car-grey-1": {
+   "sightings": 653,
+   "visits": 6,
+   "visit_status": {
+    "missed": 3,
+    "split": 1,
+    "found": 2
+   },
+   "b_ids": [
+    "car-grey-1",
+    "car-unknown-1",
+    "car-unknown-2"
+   ],
+   "status": "split"
+  },
+  "car-white-1": {
+   "sightings": 533,
+   "visits": 5,
+   "visit_status": {
+    "missed": 3,
+    "split": 1,
+    "found": 1
+   },
+   "b_ids": [
+    "car-unknown-1",
+    "car-unknown-2",
+    "car-white-1"
+   ],
+   "status": "split"
+  },
+  "car-red-1": {
+   "sightings": 4,
+   "visits": 1,
+   "visit_status": {
+    "missed": 1
+   },
+   "b_ids": [],
+   "status": "missed"
+  },
+  "car-white-2": {
+   "sightings": 304,
+   "visits": 7,
+   "visit_status": {
+    "missed": 6,
+    "found": 1
+   },
+   "b_ids": [
+    "car-white-2"
+   ],
+   "status": "found"
+  },
+  "car-white-3": {
+   "sightings": 604,
+   "visits": 5,
+   "visit_status": {
+    "missed": 2,
+    "found": 3
+   },
+   "b_ids": [
+    "car-unknown-1",
+    "car-white-1"
+   ],
+   "status": "found"
+  },
+  "person-light-1": {
+   "sightings": 535,
+   "visits": 3,
+   "visit_status": {
+    "missed": 3
+   },
+   "b_ids": [],
+   "status": "missed"
+  },
+  "van-white-1": {
+   "sightings": 21,
+   "visits": 5,
+   "visit_status": {
+    "missed": 5
+   },
+   "b_ids": [],
+   "status": "missed"
+  },
+  "car-unknown-2": {
+   "sightings": 648,
+   "visits": 5,
+   "visit_status": {
+    "missed": 1,
+    "split": 2,
+    "found": 2
+   },
+   "b_ids": [
+    "car-grey-1",
+    "car-unknown-1",
+    "car-unknown-2",
+    "car-white-1"
+   ],
+   "status": "split"
+  },
+  "car-unknown-3": {
+   "sightings": 287,
+   "visits": 4,
+   "visit_status": {
+    "missed": 3,
+    "found": 1
+   },
+   "b_ids": [
+    "car-unknown-1"
+   ],
+   "status": "found"
+  },
+  "car-unknown-4": {
+   "sightings": 184,
+   "visits": 2,
+   "visit_status": {
+    "split": 1,
+    "missed": 1
+   },
+   "b_ids": [
+    "car-unknown-1",
+    "car-unknown-2"
+   ],
+   "status": "split"
+  },
+  "van-unknown-1": {
+   "sightings": 9,
+   "visits": 2,
+   "visit_status": {
+    "missed": 2
+   },
+   "b_ids": [],
+   "status": "missed"
+  },
+  "truck-blue-1": {
+   "sightings": 6,
+   "visits": 1,
+   "visit_status": {
+    "missed": 1
+   },
+   "b_ids": [],
+   "status": "missed"
+  },
+  "car-grey-2": {
+   "sightings": 6,
+   "visits": 2,
+   "visit_status": {
+    "missed": 2
+   },
+   "b_ids": [],
+   "status": "missed"
+  },
+  "car-grey-3": {
+   "sightings": 11,
+   "visits": 2,
+   "visit_status": {
+    "missed": 2
+   },
+   "b_ids": [],
+   "status": "missed"
+  },
+  "car-black-1": {
+   "sightings": 61,
+   "visits": 1,
+   "visit_status": {
+    "missed": 1
+   },
+   "b_ids": [],
+   "status": "missed"
+  },
+  "car-black-2": {
+   "sightings": 120,
+   "visits": 1,
+   "visit_status": {
+    "found": 1
+   },
+   "b_ids": [
+    "car-unknown-1"
+   ],
+   "status": "found"
+  },
+  "person-dark-2": {
+   "sightings": 99,
+   "visits": 2,
+   "visit_status": {
+    "missed": 2
+   },
+   "b_ids": [],
+   "status": "missed"
+  }
+ },
+ "interpretation": {
+  "detector": "By the spec's rule (IoU >= 0.5) YOLO found 6% of the labelled objects and 77% of its boxes matched a label; because AU-AIR's labels are loose, counting a hit when the YOLO box centre falls inside a label gives a fairer 7% found and 84% correct. By type (centre rule) it finds 10% of cars, 1% of people, 0% of vans, 0% of bikes; vans are never found as vans because COCO has no van class (allowing any vehicle type, 7% of labels are found). By drone height (centre rule): 13% found at 10-20 m, 4% found at over 20 m. The drone never flew below 10 m in this session.",
+  "downstream": "Of 19 Stage A objects, Stage B found 6, split 4 into several IDs and missed 9 entirely; per visit, it found 13 of 66 visits, split 5 and missed 48. 1 of its 7 IDs matches no Stage A object (false detections such as signs, or vehicles placed too differently to pair).",
+  "colour": "For the median Stage A object, 69% of its detections share one colour (98% when 'unknown' readings are left out, and 46% of all readings are 'unknown'): when a colour is read it is consistent, but so many readings are 'unknown', and so many vehicles share a colour, that type + colour alone is a weak identity on this footage.",
+  "position": "With the calibrated pitch of 80 deg, parked objects stay within a median 0.38 m of one spot as the drone moves; the same object is placed a median 0.4 m apart by the two stages, with Stage B 0.1 m farther from the drone (YOLO's tight boxes end higher in the picture than the loose labels)."
+ }
+}

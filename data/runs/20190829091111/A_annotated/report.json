@@ -31,8 +31,8 @@
   "objects_by_type": {
     "car": 13,
     "person": 3,
-    "truck": 1,
-    "van": 2
+    "van": 2,
+    "truck": 1
   },
   "events": 209,
   "events_by_type": {
@@ -70,9 +70,9 @@
     "new_ids": 19,
     "ids_reused": 65
   },
-  "edge_frames_per_s": 95.9,
+  "edge_frames_per_s": 94.2,
   "cloud_seconds": 0.6,
-  "total_seconds": 30.3,
+  "total_seconds": 31.2,
   "thumbnails": 243,
   "thumbs_mb": 2.19,
   "thumbs_skipped_budget": 0

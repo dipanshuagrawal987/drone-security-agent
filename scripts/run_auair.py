@@ -3,7 +3,7 @@
     python scripts/run_auair.py --session 20190829091111 --stage A   # the dataset's labelled boxes
     python scripts/run_auair.py --stage A                            # primary + secondary sessions
     python scripts/run_auair.py --session 20190829091111 --stage B   # YOLO26 nano on the raw frames (GPU)
-    python scripts/run_auair.py --session 20190829091111 --compare   # Stage B vs A (Phase 5)
+    python scripts/run_auair.py --session 20190829091111 --compare   # Stage B vs A report (needs both runs)
 
 Each run writes data/runs/<session>/<A_annotated|B_yolo>/ (database, drone
 track, thumbnails, edge alarms, report.json) and prints: frames processed,
@@ -62,13 +62,22 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--session", action="append", help="AU-AIR session (default: primary and secondary)")
     ap.add_argument("--stage", choices=["A", "B"], default="A")
-    ap.add_argument("--compare", action="store_true", help="Stage B vs Stage A report (Phase 5)")
+    ap.add_argument("--compare", action="store_true",
+                    help="write data/runs/<session>/comparison.md/.json from the A and B runs (no dataset or GPU needed)")
     ap.add_argument("--max-frames", type=int, help="only the first N frames (quick check)")
     ap.add_argument("--no-thumbs", action="store_true", help="skip the thumbnails")
     ap.add_argument("--log", type=int, default=0, help="print the first N event-log lines and all alerts")
     args = ap.parse_args()
     if args.compare:
-        sys.exit("--compare is built in Phase 5.")
+        from src.cloud.compare import write_comparison
+        from src.config import RUNS_DIR, session_config
+        for sess in args.session or [s["auair"]["primary_session"], s["auair"]["secondary_session"]]:
+            res = write_comparison(sess, RUNS_DIR, session_config(sess))
+            print(f"\n=== {sess} ({res['role']}): Stage B (YOLO) vs Stage A (labelled boxes) ===")
+            for k, v in res["interpretation"].items():
+                print(f"  {k}: {v}")
+            print(f"  saved: data/runs/{sess}/comparison.md and comparison.json")
+        return
     ds = AuairDataset(settings=s)
     for sess in args.session or [s["auair"]["primary_session"], s["auair"]["secondary_session"]]:
         db, report = run_session(sess, args.stage, s, ds, max_frames=args.max_frames,

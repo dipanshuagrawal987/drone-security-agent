@@ -36,8 +36,8 @@
   "objects_by_type": {
     "car": 27,
     "truck": 13,
-    "bus": 3,
-    "person": 2
+    "person": 2,
+    "bus": 3
   },
   "events": 850,
   "events_by_type": {
@@ -65,9 +65,9 @@
     "new_ids": 45,
     "ids_reused": 290
   },
-  "edge_frames_per_s": 55.3,
+  "edge_frames_per_s": 55.9,
   "cloud_seconds": 1.0,
-  "total_seconds": 60.2,
+  "total_seconds": 59.9,
   "thumbnails": 647,
   "thumbs_mb": 7.92,
   "thumbs_skipped_budget": 0

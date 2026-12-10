@@ -1,0 +1,2311 @@
+{
+ "session": "20190905142119",
+ "role": "secondary",
+ "time_span": [
+  "2019-09-05T14:22:21.800000",
+  "2019-09-05T14:33:28.200000"
+ ],
+ "detector": {
+  "weights": "yolo26n.pt",
+  "settings": {
+   "min_confidence": 0.3,
+   "nms_iou": 0.5,
+   "imgsz": 640,
+   "batch_size": 8
+  },
+  "device": "GPU: NVIDIA GeForce RTX 3050 Laptop GPU",
+  "edge_frames_per_s": 55.9
+ },
+ "detector_accuracy": {
+  "frames": 2962,
+  "frames_by_band": {
+   "10-20 m": 1098,
+   "over 20 m": 1864
+  },
+  "iou50": {
+   "rule": "same type, IoU >= 0.5 (spec)",
+   "overall": {
+    "labels": 17528,
+    "yolo_boxes": 11873,
+    "matched": 3297,
+    "precision": 0.278,
+    "recall": 0.188
+   },
+   "by_type": {
+    "person": {
+     "labels": 480,
+     "yolo_boxes": 225,
+     "matched": 39,
+     "precision": 0.173,
+     "recall": 0.081
+    },
+    "car": {
+     "labels": 14055,
+     "yolo_boxes": 9239,
+     "matched": 2826,
+     "precision": 0.306,
+     "recall": 0.201
+    },
+    "van": {
+     "labels": 1306,
+     "yolo_boxes": 0,
+     "matched": 0,
+     "precision": null,
+     "recall": 0.0
+    },
+    "truck": {
+     "labels": 1321,
+     "yolo_boxes": 2249,
+     "matched": 431,
+     "precision": 0.192,
+     "recall": 0.326
+    },
+    "bus": {
+     "labels": 31,
+     "yolo_boxes": 156,
+     "matched": 1,
+     "precision": 0.006,
+     "recall": 0.032
+    },
+    "bike": {
+     "labels": 335,
+     "yolo_boxes": 4,
+     "matched": 0,
+     "precision": 0.0,
+     "recall": 0.0
+    }
+   },
+   "by_height": {
+    "under 10 m": {
+     "labels": 0,
+     "yolo_boxes": 0,
+     "matched": 0,
+     "precision": null,
+     "recall": null
+    },
+    "10-20 m": {
+     "labels": 5935,
+     "yolo_boxes": 4885,
+     "matched": 1343,
+     "precision": 0.275,
+     "recall": 0.226
+    },
+    "over 20 m": {
+     "labels": 11593,
+     "yolo_boxes": 6988,
+     "matched": 1954,
+     "precision": 0.28,
+     "recall": 0.169
+    }
+   }
+  },
+  "iou50_any_vehicle": {
+   "rule": "same type, IoU >= 0.5 (spec), any vehicle type counts",
+   "overall": {
+    "labels": 17528,
+    "yolo_boxes": 11873,
+    "matched": 4078,
+    "precision": 0.343,
+    "recall": 0.233
+   }
+  },
+  "centre": {
+   "rule": "same type, YOLO box centre inside the label",
+   "overall": {
+    "labels": 17528,
+    "yolo_boxes": 11873,
+    "matched": 6872,
+    "precision": 0.579,
+    "recall": 0.392
+   },
+   "by_type": {
+    "person": {
+     "labels": 480,
+     "yolo_boxes": 225,
+     "matched": 118,
+     "precision": 0.524,
+     "recall": 0.246
+    },
+    "car": {
+     "labels": 14055,
+     "yolo_boxes": 9239,
+     "matched": 6199,
+     "precision": 0.671,
+     "recall": 0.441
+    },
+    "van": {
+     "labels": 1306,
+     "yolo_boxes": 0,
+     "matched": 0,
+     "precision": null,
+     "recall": 0.0
+    },
+    "truck": {
+     "labels": 1321,
+     "yolo_boxes": 2249,
+     "matched": 551,
+     "precision": 0.245,
+     "recall": 0.417
+    },
+    "bus": {
+     "labels": 31,
+     "yolo_boxes": 156,
+     "matched": 1,
+     "precision": 0.006,
+     "recall": 0.032
+    },
+    "bike": {
+     "labels": 335,
+     "yolo_boxes": 4,
+     "matched": 3,
+     "precision": 0.75,
+     "recall": 0.009
+    }
+   },
+   "by_height": {
+    "under 10 m": {
+     "labels": 0,
+     "yolo_boxes": 0,
+     "matched": 0,
+     "precision": null,
+     "recall": null
+    },
+    "10-20 m": {
+     "labels": 5935,
+     "yolo_boxes": 4885,
+     "matched": 2825,
+     "precision": 0.578,
+     "recall": 0.476
+    },
+    "over 20 m": {
+     "labels": 11593,
+     "yolo_boxes": 6988,
+     "matched": 4047,
+     "precision": 0.579,
+     "recall": 0.349
+    }
+   }
+  },
+  "centre_any_vehicle": {
+   "rule": "same type, YOLO box centre inside the label, any vehicle type counts",
+   "overall": {
+    "labels": 17528,
+    "yolo_boxes": 11873,
+    "matched": 8094,
+    "precision": 0.682,
+    "recall": 0.462
+   }
+  }
+ },
+ "downstream": {
+  "objects": {
+   "A": 79,
+   "B": 45
+  },
+  "objects_by_type": {
+   "A": {
+    "car": 45,
+    "truck": 17,
+    "person": 5,
+    "van": 9,
+    "bike": 3
+   },
+   "B": {
+    "car": 27,
+    "truck": 13,
+    "person": 2,
+    "bus": 3
+   }
+  },
+  "events_by_type": {
+   "A": {
+    "APPEARED": 440,
+    "APPROACHING": 247,
+    "LEFT_VIEW": 440,
+    "MOVING_AWAY": 250,
+    "STOPPED": 23
+   },
+   "B": {
+    "APPEARED": 259,
+    "STOPPED": 16,
+    "APPROACHING": 157,
+    "LEFT_VIEW": 259,
+    "MOVING_AWAY": 159
+   }
+  },
+  "alerts_by_rule": {
+   "A": {
+    "REPEAT_APPEARANCE": 68
+   },
+   "B": {
+    "REPEAT_APPEARANCE": 34
+   }
+  },
+  "object_matching": {
+   "a_objects": 79,
+   "found": 20,
+   "split": 38,
+   "missed": 21,
+   "a_visits": 440,
+   "visits_found": 138,
+   "visits_split": 86,
+   "visits_missed": 216,
+   "by_type": {
+    "bike": {
+     "missed": 3
+    },
+    "car": {
+     "split": 32,
+     "found": 7,
+     "missed": 6
+    },
+    "person": {
+     "found": 2,
+     "missed": 3
+    },
+    "truck": {
+     "split": 6,
+     "found": 11
+    },
+    "van": {
+     "missed": 9
+    }
+   },
+   "b_objects": 45,
+   "b_objects_matching_no_a_object": 7,
+   "median_position_gap_m": 1.6,
+   "median_b_minus_a_distance_from_drone_m": 1.1
+  }
+ },
+ "colour_stability": {
+  "A": {
+   "objects": 79,
+   "median_share_same_colour": 0.651,
+   "median_share_same_among_known": 0.933,
+   "objects_with_80pct_known_agreement": 55,
+   "objects_with_known_colour": 79,
+   "share_unknown_overall": 0.551,
+   "per_object": {
+    "bike-grey-1": {
+     "detections": 117,
+     "most_common": "grey",
+     "share_same_colour": 0.829,
+     "share_unknown": 0.162,
+     "share_same_among_known": 0.99
+    },
+    "bike-grey-2": {
+     "detections": 52,
+     "most_common": "grey",
+     "share_same_colour": 0.808,
+     "share_unknown": 0.173,
+     "share_same_among_known": 0.977
+    },
+    "bike-unknown-1": {
+     "detections": 10,
+     "most_common": "unknown",
+     "share_same_colour": 0.5,
+     "share_unknown": 0.5,
+     "share_same_among_known": 1.0
+    },
+    "car-black-1": {
+     "detections": 18,
+     "most_common": "unknown",
+     "share_same_colour": 0.889,
+     "share_unknown": 0.889,
+     "share_same_among_known": 1.0
+    },
+    "car-blue-1": {
+     "detections": 90,
+     "most_common": "unknown",
+     "share_same_colour": 0.644,
+     "share_unknown": 0.644,
+     "share_same_among_known": 0.688
+    },
+    "car-blue-2": {
+     "detections": 50,
+     "most_common": "unknown",
+     "share_same_colour": 0.54,
+     "share_unknown": 0.54,
+     "share_same_among_known": 0.957
+    },
+    "car-blue-3": {
+     "detections": 54,
+     "most_common": "unknown",
+     "share_same_colour": 0.685,
+     "share_unknown": 0.685,
+     "share_same_among_known": 0.941
+    },
+    "car-blue-4": {
+     "detections": 144,
+     "most_common": "unknown",
+     "share_same_colour": 0.618,
+     "share_unknown": 0.618,
+     "share_same_among_known": 0.745
+    },
+    "car-blue-5": {
+     "detections": 63,
+     "most_common": "unknown",
+     "share_same_colour": 0.73,
+     "share_unknown": 0.73,
+     "share_same_among_known": 0.765
+    },
+    "car-blue-6": {
+     "detections": 73,
+     "most_common": "unknown",
+     "share_same_colour": 0.575,
+     "share_unknown": 0.575,
+     "share_same_among_known": 0.839
+    },
+    "car-green-1": {
+     "detections": 61,
+     "most_common": "unknown",
+     "share_same_colour": 0.787,
+     "share_unknown": 0.787,
+     "share_same_among_known": 0.846
+    },
+    "car-grey-1": {
+     "detections": 235,
+     "most_common": "grey",
+     "share_same_colour": 0.506,
+     "share_unknown": 0.46,
+     "share_same_among_known": 0.937
+    },
+    "car-grey-10": {
+     "detections": 250,
+     "most_common": "unknown",
+     "share_same_colour": 0.496,
+     "share_unknown": 0.496,
+     "share_same_among_known": 0.96
+    },
+    "car-grey-11": {
+     "detections": 265,
+     "most_common": "grey",
+     "share_same_colour": 0.517,
+     "share_unknown": 0.457,
+     "share_same_among_known": 0.951
+    },
+    "car-grey-12": {
+     "detections": 192,
+     "most_common": "grey",
+     "share_same_colour": 0.536,
+     "share_unknown": 0.448,
+     "share_same_among_known": 0.972
+    },
+    "car-grey-13": {
+     "detections": 305,
+     "most_common": "grey",
+     "share_same_colour": 0.495,
+     "share_unknown": 0.475,
+     "share_same_among_known": 0.944
+    },
+    "car-grey-14": {
+     "detections": 86,
+     "most_common": "grey",
+     "share_same_colour": 0.651,
+     "share_unknown": 0.267,
+     "share_same_among_known": 0.889
+    },
+    "car-grey-15": {
+     "detections": 12,
+     "most_common": "unknown",
+     "share_same_colour": 0.583,
+     "share_unknown": 0.583,
+     "share_same_among_known": 1.0
+    },
+    "car-grey-16": {
+     "detections": 119,
+     "most_common": "grey",
+     "share_same_colour": 0.588,
+     "share_unknown": 0.403,
+     "share_same_among_known": 0.986
+    },
+    "car-grey-2": {
+     "detections": 374,
+     "most_common": "grey",
+     "share_same_colour": 0.634,
+     "share_unknown": 0.361,
+     "share_same_among_known": 0.992
+    },
+    "car-grey-3": {
+     "detections": 327,
+     "most_common": "unknown",
+     "share_same_colour": 0.52,
+     "share_unknown": 0.52,
+     "share_same_among_known": 0.898
+    },
+    "car-grey-4": {
+     "detections": 136,
+     "most_common": "unknown",
+     "share_same_colour": 0.566,
+     "share_unknown": 0.566,
+     "share_same_among_known": 0.932
+    },
+    "car-grey-5": {
+     "detections": 268,
+     "most_common": "unknown",
+     "share_same_colour": 0.567,
+     "share_unknown": 0.567,
+     "share_same_among_known": 0.966
+    },
+    "car-grey-6": {
+     "detections": 220,
+     "most_common": "unknown",
+     "share_same_colour": 0.559,
+     "share_unknown": 0.559,
+     "share_same_among_known": 0.959
+    },
+    "car-grey-7": {
+     "detections": 279,
+     "most_common": "grey",
+     "share_same_colour": 0.545,
+     "share_unknown": 0.394,
+     "share_same_among_known": 0.899
+    },
+    "car-grey-8": {
+     "detections": 417,
+     "most_common": "grey",
+     "share_same_colour": 0.559,
+     "share_unknown": 0.434,
+     "share_same_among_known": 0.987
+    },
+    "car-grey-9": {
+     "detections": 133,
+     "most_common": "unknown",
+     "share_same_colour": 0.541,
+     "share_unknown": 0.541,
+     "share_same_among_known": 0.984
+    },
+    "car-red-1": {
+     "detections": 94,
+     "most_common": "unknown",
+     "share_same_colour": 0.734,
+     "share_unknown": 0.734,
+     "share_same_among_known": 0.72
+    },
+    "car-red-2": {
+     "detections": 86,
+     "most_common": "unknown",
+     "share_same_colour": 0.558,
+     "share_unknown": 0.558,
+     "share_same_among_known": 0.842
+    },
+    "car-red-3": {
+     "detections": 108,
+     "most_common": "unknown",
+     "share_same_colour": 0.593,
+     "share_unknown": 0.593,
+     "share_same_among_known": 0.432
+    },
+    "car-red-4": {
+     "detections": 34,
+     "most_common": "unknown",
+     "share_same_colour": 0.765,
+     "share_unknown": 0.765,
+     "share_same_among_known": 1.0
+    },
+    "car-unknown-1": {
+     "detections": 367,
+     "most_common": "unknown",
+     "share_same_colour": 0.703,
+     "share_unknown": 0.703,
+     "share_same_among_known": 0.743
+    },
+    "car-unknown-10": {
+     "detections": 181,
+     "most_common": "unknown",
+     "share_same_colour": 0.807,
+     "share_unknown": 0.807,
+     "share_same_among_known": 0.829
+    },
+    "car-unknown-2": {
+     "detections": 426,
+     "most_common": "unknown",
+     "share_same_colour": 0.681,
+     "share_unknown": 0.681,
+     "share_same_among_known": 0.566
+    },
+    "car-unknown-3": {
+     "detections": 241,
+     "most_common": "unknown",
+     "share_same_colour": 0.784,
+     "share_unknown": 0.784,
+     "share_same_among_known": 0.596
+    },
+    "car-unknown-4": {
+     "detections": 249,
+     "most_common": "unknown",
+     "share_same_colour": 0.707,
+     "share_unknown": 0.707,
+     "share_same_among_known": 0.781
+    },
+    "car-unknown-5": {
+     "detections": 249,
+     "most_common": "unknown",
+     "share_same_colour": 0.643,
+     "share_unknown": 0.643,
+     "share_same_among_known": 0.798
+    },
+    "car-unknown-6": {
+     "detections": 315,
+     "most_common": "unknown",
+     "share_same_colour": 0.622,
+     "share_unknown": 0.622,
+     "share_same_among_known": 0.748
+    },
+    "car-unknown-7": {
+     "detections": 256,
+     "most_common": "unknown",
+     "share_same_colour": 0.633,
+     "share_unknown": 0.633,
+     "share_same_among_known": 0.84
+    },
+    "car-unknown-8": {
+     "detections": 123,
+     "most_common": "unknown",
+     "share_same_colour": 0.837,
+     "share_unknown": 0.837,
+     "share_same_among_known": 0.7
+    },
+    "car-unknown-9": {
+     "detections": 82,
+     "most_common": "unknown",
+     "share_same_colour": 0.598,
+     "share_unknown": 0.598,
+     "share_same_among_known": 0.758
+    },
+    "car-white-1": {
+     "detections": 98,
+     "most_common": "unknown",
+     "share_same_colour": 0.724,
+     "share_unknown": 0.724,
+     "share_same_among_known": 0.63
+    },
+    "car-white-2": {
+     "detections": 100,
+     "most_common": "unknown",
+     "share_same_colour": 0.73,
+     "share_unknown": 0.73,
+     "share_same_among_known": 0.741
+    },
+    "car-white-3": {
+     "detections": 123,
+     "most_common": "unknown",
+     "share_same_colour": 0.659,
+     "share_unknown": 0.659,
+     "share_same_among_known": 0.476
+    },
+    "car-white-4": {
+     "detections": 50,
+     "most_common": "unknown",
+     "share_same_colour": 0.78,
+     "share_unknown": 0.78,
+     "share_same_among_known": 0.545
+    },
+    "car-white-5": {
+     "detections": 35,
+     "most_common": "unknown",
+     "share_same_colour": 0.771,
+     "share_unknown": 0.771,
+     "share_same_among_known": 1.0
+    },
+    "car-yellow-1": {
+     "detections": 39,
+     "most_common": "unknown",
+     "share_same_colour": 0.795,
+     "share_unknown": 0.795,
+     "share_same_among_known": 0.75
+    },
+    "car-yellow-2": {
+     "detections": 5,
+     "most_common": "unknown",
+     "share_same_colour": 0.4,
+     "share_unknown": 0.4,
+     "share_same_among_known": 0.667
+    },
+    "person-dark-1": {
+     "detections": 26,
+     "most_common": "dark",
+     "share_same_colour": 0.423,
+     "share_unknown": 0.269,
+     "share_same_among_known": 0.579
+    },
+    "person-light-1": {
+     "detections": 168,
+     "most_common": "light",
+     "share_same_colour": 0.708,
+     "share_unknown": 0.226,
+     "share_same_among_known": 0.915
+    },
+    "person-light-2": {
+     "detections": 39,
+     "most_common": "light",
+     "share_same_colour": 0.821,
+     "share_unknown": 0.179,
+     "share_same_among_known": 1.0
+    },
+    "person-light-3": {
+     "detections": 35,
+     "most_common": "light",
+     "share_same_colour": 0.914,
+     "share_unknown": 0.057,
+     "share_same_among_known": 0.97
+    },
+    "person-light-4": {
+     "detections": 130,
+     "most_common": "light",
+     "share_same_colour": 0.746,
+     "share_unknown": 0.162,
+     "share_same_among_known": 0.89
+    },
+    "truck-blue-1": {
+     "detections": 24,
+     "most_common": "unknown",
+     "share_same_colour": 0.667,
+     "share_unknown": 0.667,
+     "share_same_among_known": 1.0
+    },
+    "truck-blue-2": {
+     "detections": 22,
+     "most_common": "unknown",
+     "share_same_colour": 0.727,
+     "share_unknown": 0.727,
+     "share_same_among_known": 1.0
+    },
+    "truck-blue-3": {
+     "detections": 29,
+     "most_common": "unknown",
+     "share_same_colour": 0.724,
+     "share_unknown": 0.724,
+     "share_same_among_known": 1.0
+    },
+    "truck-grey-1": {
+     "detections": 49,
+     "most_common": "grey",
+     "share_same_colour": 0.776,
+     "share_unknown": 0.224,
+     "share_same_among_known": 1.0
+    },
+    "truck-grey-2": {
+     "detections": 41,
+     "most_common": "grey",
+     "share_same_colour": 0.683,
+     "share_unknown": 0.268,
+     "share_same_among_known": 0.933
+    },
+    "truck-grey-3": {
+     "detections": 65,
+     "most_common": "unknown",
+     "share_same_colour": 0.415,
+     "share_unknown": 0.415,
+     "share_same_among_known": 0.605
+    },
+    "truck-grey-4": {
+     "detections": 47,
+     "most_common": "unknown",
+     "share_same_colour": 0.596,
+     "share_unknown": 0.596,
+     "share_same_among_known": 0.947
+    },
+    "truck-red-1": {
+     "detections": 29,
+     "most_common": "unknown",
+     "share_same_colour": 0.793,
+     "share_unknown": 0.793,
+     "share_same_among_known": 0.833
+    },
+    "truck-unknown-1": {
+     "detections": 138,
+     "most_common": "unknown",
+     "share_same_colour": 0.812,
+     "share_unknown": 0.812,
+     "share_same_among_known": 0.5
+    },
+    "truck-unknown-2": {
+     "detections": 93,
+     "most_common": "unknown",
+     "share_same_colour": 0.785,
+     "share_unknown": 0.785,
+     "share_same_among_known": 0.65
+    },
+    "truck-unknown-3": {
+     "detections": 48,
+     "most_common": "unknown",
+     "share_same_colour": 0.667,
+     "share_unknown": 0.667,
+     "share_same_among_known": 0.938
+    },
+    "truck-unknown-4": {
+     "detections": 52,
+     "most_common": "grey",
+     "share_same_colour": 0.5,
+     "share_unknown": 0.462,
+     "share_same_among_known": 0.929
+    },
+    "truck-white-1": {
+     "detections": 59,
+     "most_common": "white",
+     "share_same_colour": 0.559,
+     "share_unknown": 0.441,
+     "share_same_among_known": 1.0
+    },
+    "truck-white-2": {
+     "detections": 33,
+     "most_common": "unknown",
+     "share_same_colour": 0.667,
+     "share_unknown": 0.667,
+     "share_same_among_known": 0.909
+    },
+    "truck-yellow-1": {
+     "detections": 74,
+     "most_common": "yellow",
+     "share_same_colour": 0.716,
+     "share_unknown": 0.27,
+     "share_same_among_known": 0.981
+    },
+    "truck-yellow-2": {
+     "detections": 24,
+     "most_common": "yellow",
+     "share_same_colour": 0.625,
+     "share_unknown": 0.375,
+     "share_same_among_known": 1.0
+    },
+    "truck-yellow-3": {
+     "detections": 21,
+     "most_common": "unknown",
+     "share_same_colour": 0.762,
+     "share_unknown": 0.762,
+     "share_same_among_known": 1.0
+    },
+    "van-blue-1": {
+     "detections": 80,
+     "most_common": "blue",
+     "share_same_colour": 0.65,
+     "share_unknown": 0.338,
+     "share_same_among_known": 0.981
+    },
+    "van-grey-1": {
+     "detections": 39,
+     "most_common": "unknown",
+     "share_same_colour": 0.513,
+     "share_unknown": 0.513,
+     "share_same_among_known": 1.0
+    },
+    "van-grey-2": {
+     "detections": 50,
+     "most_common": "unknown",
+     "share_same_colour": 0.8,
+     "share_unknown": 0.8,
+     "share_same_among_known": 1.0
+    },
+    "van-unknown-1": {
+     "detections": 136,
+     "most_common": "unknown",
+     "share_same_colour": 0.625,
+     "share_unknown": 0.625,
+     "share_same_among_known": 0.863
+    },
+    "van-unknown-2": {
+     "detections": 134,
+     "most_common": "unknown",
+     "share_same_colour": 0.791,
+     "share_unknown": 0.791,
+     "share_same_among_known": 0.571
+    },
+    "van-white-1": {
+     "detections": 141,
+     "most_common": "white",
+     "share_same_colour": 0.589,
+     "share_unknown": 0.397,
+     "share_same_among_known": 0.976
+    },
+    "van-white-2": {
+     "detections": 49,
+     "most_common": "white",
+     "share_same_colour": 0.633,
+     "share_unknown": 0.367,
+     "share_same_among_known": 1.0
+    },
+    "van-white-3": {
+     "detections": 137,
+     "most_common": "white",
+     "share_same_colour": 0.606,
+     "share_unknown": 0.387,
+     "share_same_among_known": 0.988
+    },
+    "van-yellow-1": {
+     "detections": 3,
+     "most_common": "yellow",
+     "share_same_colour": 0.667,
+     "share_unknown": 0.333,
+     "share_same_among_known": 1.0
+    }
+   }
+  },
+  "B": {
+   "objects": 45,
+   "median_share_same_colour": 0.711,
+   "median_share_same_among_known": 0.949,
+   "objects_with_80pct_known_agreement": 30,
+   "objects_with_known_colour": 44,
+   "share_unknown_overall": 0.511,
+   "per_object": {
+    "bus-blue-1": {
+     "detections": 15,
+     "most_common": "blue",
+     "share_same_colour": 0.867,
+     "share_unknown": 0.133,
+     "share_same_among_known": 1.0
+    },
+    "bus-unknown-1": {
+     "detections": 4,
+     "most_common": "unknown",
+     "share_same_colour": 1.0,
+     "share_unknown": 1.0,
+     "share_same_among_known": null
+    },
+    "bus-yellow-1": {
+     "detections": 12,
+     "most_common": "yellow",
+     "share_same_colour": 1.0,
+     "share_unknown": 0.0,
+     "share_same_among_known": 1.0
+    },
+    "car-blue-1": {
+     "detections": 391,
+     "most_common": "blue",
+     "share_same_colour": 0.798,
+     "share_unknown": 0.156,
+     "share_same_among_known": 0.945
+    },
+    "car-blue-2": {
+     "detections": 114,
+     "most_common": "unknown",
+     "share_same_colour": 0.395,
+     "share_unknown": 0.395,
+     "share_same_among_known": 0.652
+    },
+    "car-blue-3": {
+     "detections": 137,
+     "most_common": "unknown",
+     "share_same_colour": 0.577,
+     "share_unknown": 0.577,
+     "share_same_among_known": 0.672
+    },
+    "car-grey-1": {
+     "detections": 400,
+     "most_common": "unknown",
+     "share_same_colour": 0.47,
+     "share_unknown": 0.47,
+     "share_same_among_known": 0.552
+    },
+    "car-grey-2": {
+     "detections": 338,
+     "most_common": "grey",
+     "share_same_colour": 0.55,
+     "share_unknown": 0.358,
+     "share_same_among_known": 0.857
+    },
+    "car-grey-3": {
+     "detections": 206,
+     "most_common": "unknown",
+     "share_same_colour": 0.534,
+     "share_unknown": 0.534,
+     "share_same_among_known": 0.75
+    },
+    "car-grey-4": {
+     "detections": 189,
+     "most_common": "unknown",
+     "share_same_colour": 0.519,
+     "share_unknown": 0.519,
+     "share_same_among_known": 0.813
+    },
+    "car-grey-5": {
+     "detections": 403,
+     "most_common": "grey",
+     "share_same_colour": 0.541,
+     "share_unknown": 0.432,
+     "share_same_among_known": 0.952
+    },
+    "car-grey-6": {
+     "detections": 439,
+     "most_common": "unknown",
+     "share_same_colour": 0.51,
+     "share_unknown": 0.51,
+     "share_same_among_known": 0.953
+    },
+    "car-red-1": {
+     "detections": 26,
+     "most_common": "red",
+     "share_same_colour": 0.577,
+     "share_unknown": 0.346,
+     "share_same_among_known": 0.882
+    },
+    "car-red-2": {
+     "detections": 31,
+     "most_common": "red",
+     "share_same_colour": 0.516,
+     "share_unknown": 0.419,
+     "share_same_among_known": 0.889
+    },
+    "car-red-3": {
+     "detections": 56,
+     "most_common": "red",
+     "share_same_colour": 0.982,
+     "share_unknown": 0.018,
+     "share_same_among_known": 1.0
+    },
+    "car-red-4": {
+     "detections": 159,
+     "most_common": "red",
+     "share_same_colour": 0.654,
+     "share_unknown": 0.031,
+     "share_same_among_known": 0.675
+    },
+    "car-red-5": {
+     "detections": 102,
+     "most_common": "red",
+     "share_same_colour": 0.627,
+     "share_unknown": 0.373,
+     "share_same_among_known": 1.0
+    },
+    "car-unknown-1": {
+     "detections": 375,
+     "most_common": "unknown",
+     "share_same_colour": 0.832,
+     "share_unknown": 0.832,
+     "share_same_among_known": 0.619
+    },
+    "car-unknown-2": {
+     "detections": 373,
+     "most_common": "unknown",
+     "share_same_colour": 0.633,
+     "share_unknown": 0.633,
+     "share_same_among_known": 0.686
+    },
+    "car-unknown-3": {
+     "detections": 201,
+     "most_common": "unknown",
+     "share_same_colour": 0.786,
+     "share_unknown": 0.786,
+     "share_same_among_known": 0.628
+    },
+    "car-unknown-4": {
+     "detections": 501,
+     "most_common": "unknown",
+     "share_same_colour": 0.796,
+     "share_unknown": 0.796,
+     "share_same_among_known": 0.49
+    },
+    "car-unknown-5": {
+     "detections": 481,
+     "most_common": "unknown",
+     "share_same_colour": 0.78,
+     "share_unknown": 0.78,
+     "share_same_among_known": 0.953
+    },
+    "car-unknown-6": {
+     "detections": 408,
+     "most_common": "unknown",
+     "share_same_colour": 0.699,
+     "share_unknown": 0.699,
+     "share_same_among_known": 0.715
+    },
+    "car-unknown-7": {
+     "detections": 253,
+     "most_common": "unknown",
+     "share_same_colour": 0.794,
+     "share_unknown": 0.794,
+     "share_same_among_known": 0.442
+    },
+    "car-unknown-8": {
+     "detections": 296,
+     "most_common": "unknown",
+     "share_same_colour": 0.689,
+     "share_unknown": 0.689,
+     "share_same_among_known": 0.565
+    },
+    "car-white-1": {
+     "detections": 304,
+     "most_common": "white",
+     "share_same_colour": 0.664,
+     "share_unknown": 0.266,
+     "share_same_among_known": 0.906
+    },
+    "car-white-2": {
+     "detections": 460,
+     "most_common": "white",
+     "share_same_colour": 0.624,
+     "share_unknown": 0.354,
+     "share_same_among_known": 0.966
+    },
+    "car-white-3": {
+     "detections": 270,
+     "most_common": "white",
+     "share_same_colour": 0.611,
+     "share_unknown": 0.374,
+     "share_same_among_known": 0.976
+    },
+    "car-white-4": {
+     "detections": 14,
+     "most_common": "white",
+     "share_same_colour": 0.714,
+     "share_unknown": 0.286,
+     "share_same_among_known": 1.0
+    },
+    "car-yellow-1": {
+     "detections": 6,
+     "most_common": "yellow",
+     "share_same_colour": 1.0,
+     "share_unknown": 0.0,
+     "share_same_among_known": 1.0
+    },
+    "person-light-1": {
+     "detections": 38,
+     "most_common": "light",
+     "share_same_colour": 0.763,
+     "share_unknown": 0.211,
+     "share_same_among_known": 0.967
+    },
+    "person-light-2": {
+     "detections": 134,
+     "most_common": "light",
+     "share_same_colour": 0.731,
+     "share_unknown": 0.112,
+     "share_same_among_known": 0.824
+    },
+    "truck-blue-1": {
+     "detections": 19,
+     "most_common": "blue",
+     "share_same_colour": 0.895,
+     "share_unknown": 0.105,
+     "share_same_among_known": 1.0
+    },
+    "truck-blue-2": {
+     "detections": 26,
+     "most_common": "unknown",
+     "share_same_colour": 0.769,
+     "share_unknown": 0.769,
+     "share_same_among_known": 1.0
+    },
+    "truck-blue-3": {
+     "detections": 41,
+     "most_common": "unknown",
+     "share_same_colour": 0.829,
+     "share_unknown": 0.829,
+     "share_same_among_known": 1.0
+    },
+    "truck-grey-1": {
+     "detections": 78,
+     "most_common": "grey",
+     "share_same_colour": 0.756,
+     "share_unknown": 0.244,
+     "share_same_among_known": 1.0
+    },
+    "truck-red-1": {
+     "detections": 15,
+     "most_common": "unknown",
+     "share_same_colour": 0.867,
+     "share_unknown": 0.867,
+     "share_same_among_known": 1.0
+    },
+    "truck-red-2": {
+     "detections": 7,
+     "most_common": "unknown",
+     "share_same_colour": 0.857,
+     "share_unknown": 0.857,
+     "share_same_among_known": 1.0
+    },
+    "truck-unknown-1": {
+     "detections": 171,
+     "most_common": "white",
+     "share_same_colour": 0.608,
+     "share_unknown": 0.392,
+     "share_same_among_known": 1.0
+    },
+    "truck-unknown-2": {
+     "detections": 147,
+     "most_common": "unknown",
+     "share_same_colour": 0.837,
+     "share_unknown": 0.837,
+     "share_same_among_known": 0.5
+    },
+    "truck-unknown-3": {
+     "detections": 256,
+     "most_common": "unknown",
+     "share_same_colour": 0.711,
+     "share_unknown": 0.711,
+     "share_same_among_known": 0.757
+    },
+    "truck-unknown-4": {
+     "detections": 143,
+     "most_common": "unknown",
+     "share_same_colour": 0.706,
+     "share_unknown": 0.706,
+     "share_same_among_known": 0.976
+    },
+    "truck-white-1": {
+     "detections": 322,
+     "most_common": "white",
+     "share_same_colour": 0.556,
+     "share_unknown": 0.444,
+     "share_same_among_known": 1.0
+    },
+    "truck-white-2": {
+     "detections": 766,
+     "most_common": "white",
+     "share_same_colour": 0.585,
+     "share_unknown": 0.381,
+     "share_same_among_known": 0.945
+    },
+    "truck-yellow-1": {
+     "detections": 105,
+     "most_common": "yellow",
+     "share_same_colour": 0.971,
+     "share_unknown": 0.029,
+     "share_same_among_known": 1.0
+    }
+   }
+  }
+ },
+ "ground_position": {
+  "pitch_deg": 25.0,
+  "hfov_deg": 80.0,
+  "parked_tracks_used": 54,
+  "parked_spread_m": 6.42,
+  "reprojection_error_px": 12.9,
+  "median_a_b_gap_m": 1.6,
+  "median_b_minus_a_distance_from_drone_m": 1.1
+ },
+ "object_matches": {
+  "car-unknown-1": {
+   "sightings": 367,
+   "visits": 12,
+   "visit_status": {
+    "split": 4,
+    "missed": 6,
+    "found": 2
+   },
+   "b_ids": [
+    "car-blue-1",
+    "car-grey-5",
+    "car-red-1",
+    "car-red-3",
+    "car-unknown-2",
+    "car-unknown-3",
+    "car-unknown-4",
+    "car-unknown-5",
+    "car-unknown-7",
+    "car-unknown-8",
+    "car-white-1",
+    "car-white-2"
+   ],
+   "status": "split"
+  },
+  "car-unknown-2": {
+   "sightings": 426,
+   "visits": 10,
+   "visit_status": {
+    "missed": 1,
+    "found": 4,
+    "split": 5
+   },
+   "b_ids": [
+    "car-blue-1",
+    "car-grey-1",
+    "car-grey-3",
+    "car-grey-5",
+    "car-grey-6",
+    "car-red-2",
+    "car-unknown-1",
+    "car-unknown-2",
+    "car-unknown-3",
+    "car-unknown-4",
+    "car-unknown-5",
+    "car-unknown-6",
+    "car-unknown-7",
+    "car-white-1",
+    "car-white-2",
+    "car-white-3"
+   ],
+   "status": "split"
+  },
+  "truck-unknown-1": {
+   "sightings": 138,
+   "visits": 8,
+   "visit_status": {
+    "split": 2,
+    "missed": 4,
+    "found": 2
+   },
+   "b_ids": [
+    "truck-blue-2",
+    "truck-red-1",
+    "truck-unknown-2",
+    "truck-unknown-3",
+    "truck-unknown-4"
+   ],
+   "status": "split"
+  },
+  "truck-white-1": {
+   "sightings": 59,
+   "visits": 5,
+   "visit_status": {
+    "found": 1,
+    "split": 1,
+    "missed": 3
+   },
+   "b_ids": [
+    "truck-unknown-2",
+    "truck-white-1"
+   ],
+   "status": "split"
+  },
+  "car-grey-1": {
+   "sightings": 235,
+   "visits": 14,
+   "visit_status": {
+    "missed": 8,
+    "split": 3,
+    "found": 3
+   },
+   "b_ids": [
+    "car-grey-1",
+    "car-grey-2",
+    "car-grey-4",
+    "car-grey-5",
+    "car-grey-6",
+    "car-unknown-1",
+    "car-unknown-2",
+    "car-unknown-4",
+    "car-unknown-6"
+   ],
+   "status": "split"
+  },
+  "van-white-1": {
+   "sightings": 141,
+   "visits": 9,
+   "visit_status": {
+    "missed": 9
+   },
+   "b_ids": [],
+   "status": "missed"
+  },
+  "car-white-1": {
+   "sightings": 98,
+   "visits": 3,
+   "visit_status": {
+    "split": 1,
+    "found": 2
+   },
+   "b_ids": [
+    "car-unknown-3",
+    "car-unknown-4",
+    "car-white-1",
+    "car-white-2"
+   ],
+   "status": "split"
+  },
+  "truck-white-2": {
+   "sightings": 33,
+   "visits": 3,
+   "visit_status": {
+    "found": 1,
+    "missed": 2
+   },
+   "b_ids": [
+    "truck-unknown-3"
+   ],
+   "status": "found"
+  },
+  "car-unknown-3": {
+   "sightings": 241,
+   "visits": 9,
+   "visit_status": {
+    "split": 2,
+    "found": 4,
+    "missed": 3
+   },
+   "b_ids": [
+    "car-grey-1",
+    "car-grey-2",
+    "car-grey-3",
+    "car-grey-5",
+    "car-red-5",
+    "car-unknown-2",
+    "car-unknown-5",
+    "car-unknown-6",
+    "car-white-3"
+   ],
+   "status": "split"
+  },
+  "truck-unknown-2": {
+   "sightings": 93,
+   "visits": 8,
+   "visit_status": {
+    "found": 4,
+    "missed": 3,
+    "split": 1
+   },
+   "b_ids": [
+    "truck-blue-2",
+    "truck-grey-1",
+    "truck-red-1",
+    "truck-unknown-3",
+    "truck-unknown-4"
+   ],
+   "status": "split"
+  },
+  "car-grey-2": {
+   "sightings": 374,
+   "visits": 9,
+   "visit_status": {
+    "found": 4,
+    "split": 3,
+    "missed": 2
+   },
+   "b_ids": [
+    "car-grey-1",
+    "car-grey-2",
+    "car-grey-5",
+    "car-grey-6",
+    "car-unknown-1",
+    "car-unknown-2",
+    "car-unknown-4",
+    "car-unknown-5",
+    "car-unknown-6",
+    "car-unknown-8"
+   ],
+   "status": "split"
+  },
+  "car-unknown-4": {
+   "sightings": 249,
+   "visits": 9,
+   "visit_status": {
+    "found": 7,
+    "split": 1,
+    "missed": 1
+   },
+   "b_ids": [
+    "car-blue-3",
+    "car-grey-1",
+    "car-grey-5",
+    "car-unknown-1",
+    "car-unknown-2",
+    "car-unknown-4",
+    "car-unknown-5"
+   ],
+   "status": "split"
+  },
+  "van-blue-1": {
+   "sightings": 80,
+   "visits": 4,
+   "visit_status": {
+    "missed": 4
+   },
+   "b_ids": [],
+   "status": "missed"
+  },
+  "truck-blue-1": {
+   "sightings": 24,
+   "visits": 1,
+   "visit_status": {
+    "found": 1
+   },
+   "b_ids": [
+    "truck-unknown-3"
+   ],
+   "status": "found"
+  },
+  "van-unknown-1": {
+   "sightings": 136,
+   "visits": 10,
+   "visit_status": {
+    "missed": 10
+   },
+   "b_ids": [],
+   "status": "missed"
+  },
+  "car-white-2": {
+   "sightings": 100,
+   "visits": 4,
+   "visit_status": {
+    "split": 1,
+    "missed": 1,
+    "found": 2
+   },
+   "b_ids": [
+    "car-unknown-1",
+    "car-unknown-3",
+    "car-unknown-7",
+    "car-white-3"
+   ],
+   "status": "split"
+  },
+  "truck-blue-2": {
+   "sightings": 22,
+   "visits": 4,
+   "visit_status": {
+    "found": 3,
+    "missed": 1
+   },
+   "b_ids": [
+    "truck-blue-1",
+    "truck-blue-2",
+    "truck-unknown-3"
+   ],
+   "status": "found"
+  },
+  "car-blue-1": {
+   "sightings": 90,
+   "visits": 8,
+   "visit_status": {
+    "found": 1,
+    "missed": 7
+   },
+   "b_ids": [
+    "car-blue-3"
+   ],
+   "status": "found"
+  },
+  "truck-blue-3": {
+   "sightings": 29,
+   "visits": 4,
+   "visit_status": {
+    "missed": 2,
+    "found": 2
+   },
+   "b_ids": [
+    "truck-blue-2",
+    "truck-blue-3"
+   ],
+   "status": "found"
+  },
+  "car-grey-3": {
+   "sightings": 327,
+   "visits": 7,
+   "visit_status": {
+    "split": 4,
+    "missed": 2,
+    "found": 1
+   },
+   "b_ids": [
+    "car-grey-5",
+    "car-grey-6",
+    "car-unknown-1",
+    "car-unknown-4",
+    "car-unknown-5",
+    "car-unknown-6",
+    "car-unknown-7"
+   ],
+   "status": "split"
+  },
+  "car-grey-4": {
+   "sightings": 136,
+   "visits": 5,
+   "visit_status": {
+    "missed": 2,
+    "split": 1,
+    "found": 2
+   },
+   "b_ids": [
+    "car-grey-3",
+    "car-grey-6",
+    "car-unknown-5",
+    "car-unknown-6"
+   ],
+   "status": "split"
+  },
+  "car-white-3": {
+   "sightings": 123,
+   "visits": 6,
+   "visit_status": {
+    "split": 1,
+    "missed": 2,
+    "found": 3
+   },
+   "b_ids": [
+    "car-unknown-1",
+    "car-unknown-4",
+    "car-white-1",
+    "car-white-2"
+   ],
+   "status": "split"
+  },
+  "car-white-4": {
+   "sightings": 50,
+   "visits": 3,
+   "visit_status": {
+    "split": 1,
+    "found": 1,
+    "missed": 1
+   },
+   "b_ids": [
+    "car-unknown-2",
+    "car-unknown-4",
+    "car-white-2",
+    "car-white-3"
+   ],
+   "status": "split"
+  },
+  "car-red-1": {
+   "sightings": 94,
+   "visits": 6,
+   "visit_status": {
+    "missed": 4,
+    "found": 2
+   },
+   "b_ids": [
+    "car-red-4",
+    "car-red-5"
+   ],
+   "status": "found"
+  },
+  "car-white-5": {
+   "sightings": 35,
+   "visits": 5,
+   "visit_status": {
+    "missed": 2,
+    "found": 2,
+    "split": 1
+   },
+   "b_ids": [
+    "car-unknown-6",
+    "car-unknown-8",
+    "car-white-3",
+    "car-white-4"
+   ],
+   "status": "split"
+  },
+  "person-light-1": {
+   "sightings": 168,
+   "visits": 8,
+   "visit_status": {
+    "missed": 7,
+    "found": 1
+   },
+   "b_ids": [
+    "person-light-1"
+   ],
+   "status": "found"
+  },
+  "car-unknown-5": {
+   "sightings": 249,
+   "visits": 9,
+   "visit_status": {
+    "split": 2,
+    "found": 6,
+    "missed": 1
+   },
+   "b_ids": [
+    "car-blue-3",
+    "car-grey-1",
+    "car-grey-3",
+    "car-grey-5",
+    "car-grey-6",
+    "car-unknown-4",
+    "car-unknown-5",
+    "car-white-2"
+   ],
+   "status": "split"
+  },
+  "car-grey-5": {
+   "sightings": 268,
+   "visits": 8,
+   "visit_status": {
+    "split": 6,
+    "found": 1,
+    "missed": 1
+   },
+   "b_ids": [
+    "car-grey-1",
+    "car-grey-2",
+    "car-grey-3",
+    "car-grey-5",
+    "car-grey-6",
+    "car-unknown-1",
+    "car-unknown-3",
+    "car-unknown-4",
+    "car-unknown-5",
+    "car-unknown-6",
+    "car-unknown-7"
+   ],
+   "status": "split"
+  },
+  "car-grey-7": {
+   "sightings": 279,
+   "visits": 11,
+   "visit_status": {
+    "split": 3,
+    "missed": 1,
+    "found": 7
+   },
+   "b_ids": [
+    "car-grey-1",
+    "car-grey-2",
+    "car-grey-5",
+    "car-grey-6",
+    "car-unknown-1",
+    "car-unknown-4",
+    "car-unknown-5",
+    "car-unknown-6"
+   ],
+   "status": "split"
+  },
+  "van-unknown-2": {
+   "sightings": 134,
+   "visits": 11,
+   "visit_status": {
+    "missed": 11
+   },
+   "b_ids": [],
+   "status": "missed"
+  },
+  "car-grey-6": {
+   "sightings": 220,
+   "visits": 8,
+   "visit_status": {
+    "split": 4,
+    "found": 3,
+    "missed": 1
+   },
+   "b_ids": [
+    "car-grey-1",
+    "car-grey-2",
+    "car-grey-3",
+    "car-grey-5",
+    "car-grey-6",
+    "car-unknown-2",
+    "car-unknown-6",
+    "car-unknown-7"
+   ],
+   "status": "split"
+  },
+  "car-grey-10": {
+   "sightings": 250,
+   "visits": 11,
+   "visit_status": {
+    "split": 3,
+    "found": 6,
+    "missed": 2
+   },
+   "b_ids": [
+    "car-grey-1",
+    "car-grey-3",
+    "car-unknown-1",
+    "car-unknown-2",
+    "car-unknown-4",
+    "car-unknown-7",
+    "car-unknown-8"
+   ],
+   "status": "split"
+  },
+  "car-grey-11": {
+   "sightings": 265,
+   "visits": 13,
+   "visit_status": {
+    "split": 4,
+    "missed": 6,
+    "found": 3
+   },
+   "b_ids": [
+    "car-grey-1",
+    "car-grey-3",
+    "car-grey-4",
+    "car-grey-5",
+    "car-grey-6",
+    "car-unknown-1",
+    "car-unknown-5",
+    "car-unknown-8"
+   ],
+   "status": "split"
+  },
+  "car-grey-8": {
+   "sightings": 417,
+   "visits": 12,
+   "visit_status": {
+    "split": 4,
+    "found": 6,
+    "missed": 2
+   },
+   "b_ids": [
+    "car-grey-1",
+    "car-grey-2",
+    "car-grey-3",
+    "car-grey-4",
+    "car-grey-5",
+    "car-grey-6",
+    "car-unknown-1",
+    "car-unknown-2",
+    "car-unknown-5",
+    "car-unknown-6",
+    "car-unknown-8"
+   ],
+   "status": "split"
+  },
+  "car-grey-9": {
+   "sightings": 133,
+   "visits": 4,
+   "visit_status": {
+    "split": 1,
+    "missed": 3
+   },
+   "b_ids": [
+    "car-grey-2",
+    "car-grey-3"
+   ],
+   "status": "split"
+  },
+  "van-grey-1": {
+   "sightings": 39,
+   "visits": 7,
+   "visit_status": {
+    "missed": 7
+   },
+   "b_ids": [],
+   "status": "missed"
+  },
+  "car-grey-12": {
+   "sightings": 192,
+   "visits": 10,
+   "visit_status": {
+    "found": 5,
+    "split": 2,
+    "missed": 3
+   },
+   "b_ids": [
+    "car-grey-4",
+    "car-grey-5",
+    "car-grey-6",
+    "car-unknown-1",
+    "car-unknown-2",
+    "car-unknown-4",
+    "car-unknown-5",
+    "car-unknown-6"
+   ],
+   "status": "split"
+  },
+  "car-grey-13": {
+   "sightings": 305,
+   "visits": 12,
+   "visit_status": {
+    "found": 2,
+    "missed": 3,
+    "split": 7
+   },
+   "b_ids": [
+    "car-grey-2",
+    "car-grey-3",
+    "car-grey-4",
+    "car-grey-5",
+    "car-grey-6",
+    "car-unknown-1",
+    "car-unknown-4",
+    "car-unknown-5",
+    "car-unknown-6",
+    "car-unknown-8"
+   ],
+   "status": "split"
+  },
+  "car-red-2": {
+   "sightings": 86,
+   "visits": 5,
+   "visit_status": {
+    "missed": 2,
+    "found": 3
+   },
+   "b_ids": [
+    "car-red-3",
+    "car-red-4"
+   ],
+   "status": "found"
+  },
+  "truck-grey-1": {
+   "sightings": 49,
+   "visits": 5,
+   "visit_status": {
+    "missed": 3,
+    "found": 1,
+    "split": 1
+   },
+   "b_ids": [
+    "truck-grey-1",
+    "truck-unknown-2",
+    "truck-unknown-4"
+   ],
+   "status": "split"
+  },
+  "car-unknown-6": {
+   "sightings": 315,
+   "visits": 10,
+   "visit_status": {
+    "missed": 2,
+    "found": 7,
+    "split": 1
+   },
+   "b_ids": [
+    "car-blue-1",
+    "car-grey-6",
+    "car-unknown-1",
+    "car-unknown-6",
+    "car-white-1",
+    "car-white-2"
+   ],
+   "status": "split"
+  },
+  "car-unknown-7": {
+   "sightings": 256,
+   "visits": 8,
+   "visit_status": {
+    "found": 5,
+    "split": 2,
+    "missed": 1
+   },
+   "b_ids": [
+    "car-blue-1",
+    "car-grey-1",
+    "car-grey-2",
+    "car-grey-4",
+    "car-grey-5",
+    "car-grey-6",
+    "car-unknown-4",
+    "car-unknown-5",
+    "car-unknown-6",
+    "car-unknown-8"
+   ],
+   "status": "split"
+  },
+  "car-blue-2": {
+   "sightings": 50,
+   "visits": 4,
+   "visit_status": {
+    "missed": 4
+   },
+   "b_ids": [],
+   "status": "missed"
+  },
+  "car-yellow-1": {
+   "sightings": 39,
+   "visits": 3,
+   "visit_status": {
+    "missed": 3
+   },
+   "b_ids": [],
+   "status": "missed"
+  },
+  "bike-grey-1": {
+   "sightings": 117,
+   "visits": 4,
+   "visit_status": {
+    "missed": 4
+   },
+   "b_ids": [],
+   "status": "missed"
+  },
+  "person-light-2": {
+   "sightings": 39,
+   "visits": 5,
+   "visit_status": {
+    "missed": 5
+   },
+   "b_ids": [],
+   "status": "missed"
+  },
+  "truck-grey-2": {
+   "sightings": 41,
+   "visits": 6,
+   "visit_status": {
+    "missed": 4,
+    "found": 2
+   },
+   "b_ids": [
+    "truck-grey-1",
+    "truck-unknown-2"
+   ],
+   "status": "found"
+  },
+  "bike-grey-2": {
+   "sightings": 52,
+   "visits": 3,
+   "visit_status": {
+    "missed": 3
+   },
+   "b_ids": [],
+   "status": "missed"
+  },
+  "truck-grey-3": {
+   "sightings": 65,
+   "visits": 4,
+   "visit_status": {
+    "missed": 3,
+    "found": 1
+   },
+   "b_ids": [
+    "truck-grey-1"
+   ],
+   "status": "found"
+  },
+  "truck-grey-4": {
+   "sightings": 47,
+   "visits": 4,
+   "visit_status": {
+    "found": 3,
+    "missed": 1
+   },
+   "b_ids": [
+    "truck-grey-1",
+    "truck-unknown-4"
+   ],
+   "status": "found"
+  },
+  "truck-unknown-3": {
+   "sightings": 48,
+   "visits": 2,
+   "visit_status": {
+    "found": 2
+   },
+   "b_ids": [
+    "truck-unknown-4"
+   ],
+   "status": "found"
+  },
+  "truck-unknown-4": {
+   "sightings": 52,
+   "visits": 2,
+   "visit_status": {
+    "split": 1,
+    "missed": 1
+   },
+   "b_ids": [
+    "truck-unknown-3",
+    "truck-unknown-4"
+   ],
+   "status": "split"
+  },
+  "truck-red-1": {
+   "sightings": 29,
+   "visits": 1,
+   "visit_status": {
+    "split": 1
+   },
+   "b_ids": [
+    "truck-unknown-2",
+    "truck-unknown-3"
+   ],
+   "status": "split"
+  },
+  "truck-yellow-1": {
+   "sightings": 74,
+   "visits": 2,
+   "visit_status": {
+    "missed": 1,
+    "found": 1
+   },
+   "b_ids": [
+    "truck-yellow-1"
+   ],
+   "status": "found"
+  },
+  "car-black-1": {
+   "sightings": 18,
+   "visits": 2,
+   "visit_status": {
+    "missed": 2
+   },
+   "b_ids": [],
+   "status": "missed"
+  },
+  "car-blue-3": {
+   "sightings": 54,
+   "visits": 5,
+   "visit_status": {
+    "missed": 4,
+    "found": 1
+   },
+   "b_ids": [
+    "car-blue-1"
+   ],
+   "status": "found"
+  },
+  "car-blue-4": {
+   "sightings": 144,
+   "visits": 6,
+   "visit_status": {
+    "missed": 2,
+    "found": 3,
+    "split": 1
+   },
+   "b_ids": [
+    "car-blue-1",
+    "car-blue-2",
+    "car-unknown-5",
+    "car-unknown-7"
+   ],
+   "status": "split"
+  },
+  "car-blue-5": {
+   "sightings": 63,
+   "visits": 3,
+   "visit_status": {
+    "missed": 2,
+    "found": 1
+   },
+   "b_ids": [
+    "car-blue-2"
+   ],
+   "status": "found"
+  },
+  "car-blue-6": {
+   "sightings": 73,
+   "visits": 4,
+   "visit_status": {
+    "missed": 3,
+    "split": 1
+   },
+   "b_ids": [
+    "car-blue-1",
+    "car-blue-2"
+   ],
+   "status": "split"
+  },
+  "van-white-2": {
+   "sightings": 49,
+   "visits": 7,
+   "visit_status": {
+    "missed": 7
+   },
+   "b_ids": [],
+   "status": "missed"
+  },
+  "person-light-3": {
+   "sightings": 35,
+   "visits": 3,
+   "visit_status": {
+    "missed": 3
+   },
+   "b_ids": [],
+   "status": "missed"
+  },
+  "car-red-3": {
+   "sightings": 108,
+   "visits": 3,
+   "visit_status": {
+    "found": 1,
+    "missed": 2
+   },
+   "b_ids": [
+    "car-red-4"
+   ],
+   "status": "found"
+  },
+  "person-light-4": {
+   "sightings": 130,
+   "visits": 2,
+   "visit_status": {
+    "missed": 1,
+    "found": 1
+   },
+   "b_ids": [
+    "person-light-2"
+   ],
+   "status": "found"
+  },
+  "car-green-1": {
+   "sightings": 61,
+   "visits": 1,
+   "visit_status": {
+    "found": 1
+   },
+   "b_ids": [
+    "car-unknown-2"
+   ],
+   "status": "found"
+  },
+  "van-yellow-1": {
+   "sightings": 3,
+   "visits": 1,
+   "visit_status": {
+    "missed": 1
+   },
+   "b_ids": [],
+   "status": "missed"
+  },
+  "truck-yellow-2": {
+   "sightings": 24,
+   "visits": 2,
+   "visit_status": {
+    "found": 1,
+    "missed": 1
+   },
+   "b_ids": [
+    "truck-yellow-1"
+   ],
+   "status": "found"
+  },
+  "car-red-4": {
+   "sightings": 34,
+   "visits": 3,
+   "visit_status": {
+    "missed": 3
+   },
+   "b_ids": [],
+   "status": "missed"
+  },
+  "car-unknown-8": {
+   "sightings": 123,
+   "visits": 9,
+   "visit_status": {
+    "found": 1,
+    "split": 2,
+    "missed": 6
+   },
+   "b_ids": [
+    "car-grey-6",
+    "car-unknown-4",
+    "car-unknown-5",
+    "car-unknown-8",
+    "car-white-1"
+   ],
+   "status": "split"
+  },
+  "truck-yellow-3": {
+   "sightings": 21,
+   "visits": 2,
+   "visit_status": {
+    "missed": 1,
+    "found": 1
+   },
+   "b_ids": [
+    "truck-unknown-2"
+   ],
+   "status": "found"
+  },
+  "car-grey-14": {
+   "sightings": 86,
+   "visits": 4,
+   "visit_status": {
+    "missed": 1,
+    "split": 2,
+    "found": 1
+   },
+   "b_ids": [
+    "car-grey-1",
+    "car-grey-3",
+    "car-grey-5",
+    "car-grey-6",
+    "car-unknown-7"
+   ],
+   "status": "split"
+  },
+  "car-grey-15": {
+   "sightings": 12,
+   "visits": 2,
+   "visit_status": {
+    "missed": 2
+   },
+   "b_ids": [],
+   "status": "missed"
+  },
+  "car-grey-16": {
+   "sightings": 119,
+   "visits": 5,
+   "visit_status": {
+    "missed": 1,
+    "found": 3,
+    "split": 1
+   },
+   "b_ids": [
+    "car-grey-4",
+    "car-grey-6",
+    "car-unknown-2",
+    "car-unknown-4",
+    "car-unknown-7"
+   ],
+   "status": "split"
+  },
+  "bike-unknown-1": {
+   "sightings": 10,
+   "visits": 1,
+   "visit_status": {
+    "missed": 1
+   },
+   "b_ids": [],
+   "status": "missed"
+  },
+  "van-white-3": {
+   "sightings": 137,
+   "visits": 4,
+   "visit_status": {
+    "missed": 4
+   },
+   "b_ids": [],
+   "status": "missed"
+  },
+  "car-unknown-9": {
+   "sightings": 82,
+   "visits": 5,
+   "visit_status": {
+    "split": 1,
+    "found": 3,
+    "missed": 1
+   },
+   "b_ids": [
+    "car-grey-5",
+    "car-unknown-4",
+    "car-unknown-8"
+   ],
+   "status": "split"
+  },
+  "car-unknown-10": {
+   "sightings": 181,
+   "visits": 5,
+   "visit_status": {
+    "split": 4,
+    "found": 1
+   },
+   "b_ids": [
+    "car-blue-2",
+    "car-grey-6",
+    "car-unknown-3",
+    "car-unknown-4",
+    "car-unknown-5",
+    "car-unknown-6",
+    "car-unknown-7",
+    "car-unknown-8"
+   ],
+   "status": "split"
+  },
+  "car-yellow-2": {
+   "sightings": 5,
+   "visits": 1,
+   "visit_status": {
+    "missed": 1
+   },
+   "b_ids": [],
+   "status": "missed"
+  },
+  "van-grey-2": {
+   "sightings": 50,
+   "visits": 1,
+   "visit_status": {
+    "missed": 1
+   },
+   "b_ids": [],
+   "status": "missed"
+  },
+  "person-dark-1": {
+   "sightings": 26,
+   "visits": 1,
+   "visit_status": {
+    "missed": 1
+   },
+   "b_ids": [],
+   "status": "missed"
+  }
+ },
+ "interpretation": {
+  "detector": "By the spec's rule (IoU >= 0.5) YOLO found 19% of the labelled objects and 28% of its boxes matched a label; because AU-AIR's labels are loose, counting a hit when the YOLO box centre falls inside a label gives a fairer 39% found and 58% correct. By type (centre rule) it finds 44% of cars, 42% of trucks, 25% of people, 3% of buses, 1% of bikes, 0% of vans; vans are never found as vans because COCO has no van class (allowing any vehicle type, 46% of labels are found). By drone height (centre rule): 48% found at 10-20 m, 35% found at over 20 m. The drone never flew below 10 m in this session.",
+  "downstream": "Of 79 Stage A objects, Stage B found 20, split 38 into several IDs and missed 21 entirely; per visit, it found 138 of 440 visits, split 86 and missed 216. 7 of its 45 IDs match no Stage A object (false detections such as signs, or vehicles placed too differently to pair).",
+  "colour": "For the median Stage A object, 65% of its detections share one colour (93% when 'unknown' readings are left out, and 55% of all readings are 'unknown'): when a colour is read it is consistent, but so many readings are 'unknown', and so many vehicles share a colour, that type + colour alone is a weak identity on this footage.",
+  "position": "With the calibrated pitch of 25 deg, parked objects stay within a median 6.42 m of one spot as the drone moves; the same object is placed a median 1.6 m apart by the two stages, with Stage B 1.1 m farther from the drone (YOLO's tight boxes end higher in the picture than the loose labels)."
+ }
+}

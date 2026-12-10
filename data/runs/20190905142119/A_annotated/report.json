@@ -30,11 +30,11 @@
   "sightings": 9626,
   "objects": 79,
   "objects_by_type": {
-    "person": 5,
-    "truck": 17,
     "car": 45,
-    "bike": 3,
-    "van": 9
+    "truck": 17,
+    "person": 5,
+    "van": 9,
+    "bike": 3
   },
   "events": 1400,
   "events_by_type": {
@@ -62,9 +62,9 @@
     "new_ids": 79,
     "ids_reused": 562
   },
-  "edge_frames_per_s": 87.7,
+  "edge_frames_per_s": 83.6,
   "cloud_seconds": 1.2,
-  "total_seconds": 42.1,
+  "total_seconds": 44.3,
   "thumbnails": 810,
   "thumbs_mb": 10.01,
   "thumbs_skipped_budget": 115

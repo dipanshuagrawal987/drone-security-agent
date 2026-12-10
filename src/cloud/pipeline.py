@@ -7,6 +7,7 @@ writes, in data/runs/<session>/<stage folder>/ (stage folder A_annotated or B_yo
     cloud.db            sightings, coverage, alerts, meta (src/cloud/db.py)
     track.json          the drone's position for every processed frame
     report.json         the run report (also stored in the database's meta table)
+    edge_rows.csv.gz    every uploaded row (box, type, colour, confidence) + its object ID
     edge_alarms.jsonl   alarms the edge raised on its own (works offline)
     thumbs/*.jpg        small frames with boxes and object IDs, plus thumbs/index.json
 
@@ -19,6 +20,8 @@ be known about 1 s after its timestamp.
 """
 from __future__ import annotations
 
+import csv
+import gzip
 import json
 import time
 from collections import Counter, defaultdict
@@ -35,6 +38,32 @@ from src.edge.backup_rule import BackupRule
 from src.edge.edge_runner import EdgeStats, run_edge
 
 STAGES = {"A": "A_annotated", "B": "B_yolo"}
+EDGE_ROWS_FILE = "edge_rows.csv.gz"
+EDGE_ROWS_COLUMNS = ["row_id", "frame_no", "time", "object_type", "colour", "confidence",
+                     "box_x", "box_y", "box_w", "box_h", "object_id"]
+
+
+def write_edge_rows(path: Path, rows, row_object: dict[str, str]) -> None:
+    """Every row the edge uploaded, with its box, and the object ID the cloud gave it
+    (empty when the row was not placed on the ground). Used by the Stage A vs B comparison."""
+    with gzip.open(path, "wt", encoding="utf-8", newline="") as fh:
+        w = csv.writer(fh)
+        w.writerow(EDGE_ROWS_COLUMNS)
+        for r in sorted(rows, key=lambda r: (r.time, r.row_id)):
+            b = r.box
+            w.writerow([r.row_id, r.frame_no, r.time.isoformat(), r.object_type, r.colour, round(r.confidence, 3),
+                        round(b.x, 1), round(b.y, 1), round(b.w, 1), round(b.h, 1), row_object.get(r.row_id, "")])
+
+
+def read_edge_rows(path: Path) -> list[dict]:
+    with gzip.open(path, "rt", encoding="utf-8", newline="") as fh:
+        out = []
+        for r in csv.DictReader(fh):
+            for k in ("confidence", "box_x", "box_y", "box_w", "box_h"):
+                r[k] = float(r[k])
+            r["frame_no"] = int(r["frame_no"])
+            out.append(r)
+        return out
 STAGE_LABELS = {"A": "A: annotated boxes", "B": "B: YOLO detections"}
 
 
@@ -97,6 +126,7 @@ def run_session(session: str, stage: str = "A", settings: dict | None = None,
         track_rows.append([f.seq, f.time.isoformat(), f.image_name, round(x, 2), round(y, 2),
                            round(f.telemetry.altitude_m, 2), round(f.telemetry.heading_deg, 1),
                            f.telemetry.state])
+    write_edge_rows(out / EDGE_ROWS_FILE, [r for b in batches for r in b.rows], res.row_object)
     (out / "track.json").write_text(json.dumps({
         "columns": ["frame_no", "time", "image_name", "x_m", "y_m", "altitude_m", "heading_deg", "state"],
         "rows": track_rows}), encoding="utf-8")
