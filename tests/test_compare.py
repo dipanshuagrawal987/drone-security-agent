@@ -1,11 +1,11 @@
-"""Stage B vs Stage A comparison (BUILD_SPEC_V2 Section 5), on hand-built data and the fixture."""
+"""Stage B vs Stage A comparison (BUILD_SPEC_V2 Section 5): object matching, colour stability and the
+whole comparison on the fixture. Box-level precision and recall are in test_detector_eval.py."""
 from datetime import datetime, timedelta
 from pathlib import Path
 
 import pytest
 
-from src.cloud.compare import (colour_stability, compare_session, detector_accuracy, match_frame, match_objects,
-                               to_markdown)
+from src.cloud.compare import colour_stability, compare_session, match_objects, to_markdown
 from src.cloud.pipeline import read_edge_rows, run_session
 from src.edge.auair_source import AuairDataset
 from src.edge.class_mapping import map_auair
@@ -19,42 +19,6 @@ T0 = datetime(2019, 8, 29, 9, 14)
 def row(t, x, y, w, h, conf=1.0, frame=0, colour="white", oid=""):
     return {"frame_no": frame, "object_type": t, "colour": colour, "confidence": conf,
             "box_x": x, "box_y": y, "box_w": w, "box_h": h, "object_id": oid}
-
-
-# -- 1. detector accuracy -------------------------------------------------------------
-def test_tight_box_inside_loose_label_counts_only_with_centre_rule():
-    label = [row("car", 100, 100, 200, 100)]
-    tight = [row("car", 150, 125, 100, 50, conf=0.8)]           # half size, same centre: IoU 0.25
-    assert match_frame(label, tight, "iou50") == []
-    assert match_frame(label, tight, "centre") == [(0, 0)]
-
-
-def test_type_must_match_unless_any_vehicle():
-    label = [row("van", 0, 0, 100, 50)]
-    pred = [row("car", 0, 0, 100, 50, conf=0.9)]
-    assert match_frame(label, pred, "iou50") == []
-    assert match_frame(label, pred, "iou50", any_vehicle=True) == [(0, 0)]
-    assert match_frame([row("person", 0, 0, 100, 50)], pred, "iou50", any_vehicle=True) == []
-
-
-def test_matching_is_one_to_one_most_confident_first():
-    label = [row("car", 0, 0, 100, 50)]
-    preds = [row("car", 2, 0, 100, 50, conf=0.4), row("car", 0, 0, 100, 50, conf=0.9)]
-    assert match_frame(label, preds, "iou50") == [(0, 1)]       # the 0.9 box wins; the 0.4 box is a false positive
-
-
-def test_precision_recall_by_type_and_height():
-    labels = [row("car", 0, 0, 100, 50, frame=0), row("person", 300, 300, 20, 40, frame=0),
-              row("car", 0, 0, 100, 50, frame=1)]
-    preds = [row("car", 0, 0, 100, 50, frame=0), row("truck", 500, 500, 80, 40, frame=1)]
-    d = detector_accuracy(labels, preds, altitude={0: 15.0, 1: 25.0})
-    o = d["iou50"]["overall"]
-    assert (o["labels"], o["yolo_boxes"], o["matched"]) == (3, 2, 1)
-    assert o["precision"] == 0.5 and o["recall"] == pytest.approx(0.333, abs=1e-3)
-    assert d["iou50"]["by_type"]["car"]["recall"] == 0.5 and d["iou50"]["by_type"]["person"]["recall"] == 0.0
-    assert d["iou50"]["by_type"]["truck"]["precision"] == 0.0
-    assert d["iou50"]["by_height"]["10-20 m"]["recall"] == 0.5 and d["iou50"]["by_height"]["over 20 m"]["recall"] == 0.0
-    assert d["frames_by_band"] == {"10-20 m": 1, "over 20 m": 1}
 
 
 # -- 2. object matching ---------------------------------------------------------------------

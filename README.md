@@ -7,7 +7,7 @@ alerts using plain, predictable rules. An **AI agent** (Google Gemini, free tier
 questions about the flight and reviews serious alerts.
 
 > **Status: being rebuilt on real drone data (BUILD_SPEC_V2).**
-> Phases 0–5 are done. The earlier version, which ran on a *simulated* night at a
+> Phases 0–6 are done. The earlier version, which ran on a *simulated* night at a
 > property, has been removed from the working files. It is still preserved in git
 > history at commit `bcc1cd3` ("chore: snapshot before switching to AU-AIR real data").
 > Most of the pipeline, the agents and the dashboard are being rewritten in Phases 1–7,
@@ -36,8 +36,8 @@ Surveillance", ICRA 2020. Licence: Creative Commons Attribution-NonCommercial-Sh
 | 3 | Stage A: full run using the dataset's labelled boxes | done |
 | 4 | Stage B: the same pipeline with YOLO-nano on the raw frames (on the laptop GPU) | done |
 | 5 | Compare Stage B with Stage A | done |
-| 6 | Tests rewritten against small AU-AIR samples | next |
-| 7 | Dashboard (Data log + Chatbot) and agents | |
+| 6 | Tests rewritten against small AU-AIR samples | done |
+| 7 | Dashboard (Data log + Chatbot) and agents | next |
 | 8 | Full README and build log | |
 
 ## What you can run right now
@@ -65,8 +65,9 @@ Without an NVIDIA card, skip it: YOLO then runs on the processor, more slowly.
 images, and PyTorch + Ultralytics to run YOLO. The online dashboard only needs the
 lighter `requirements.txt`.)
 
-Run all the automatic tests. They use a 2 MB sample of 100 real frames in
-`tests/fixtures/auair_mini/`, never the 2.3 GB dataset, and make no AI calls:
+Run all the automatic tests (159, a few seconds). They use a 2 MB sample of 100 real frames in
+`tests/fixtures/auair_mini/` and hand-built inputs, never the 2.3 GB dataset (a test fails
+if it tries to open it), no GPU and no AI calls:
 
 ```powershell
 pytest

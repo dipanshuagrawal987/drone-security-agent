@@ -897,3 +897,45 @@ There are 143 tests and all pass, including the 9 new comparison tests.
 ### AI usage
 
 All Phase 5 code, tests and this entry were written by Claude Code. The per-visit matching and the second match rule came from Claude Code checking the first results against how IDs are formed and against the loose labels found in Phase 4.
+
+## V2 Phase 6: tests against AU-AIR (10 December 2026)
+
+Phase 5 was committed and pushed as `c75c023`.
+
+Most of BUILD_SPEC_V2 §8 was already written alongside Phases 1–5. This phase checked the spec's list item by item and filled the gaps.
+
+| Spec test | State |
+|---|---|
+| `test_auair_source.py` | present (12): the key typos, mm→m, rad→deg, time = start + ms, duplicates dropped, `with_annotations=False` |
+| `test_class_mapping.py` | present (25) |
+| `test_grouping.py` | present (10), including the fixture: a car keeps one ID; no ID appears twice in one frame |
+| `test_motion.py` | present (22): one APPROACHING, ±1 m jitter, a 70 s person giving STOPPED + LOITER, gap → LEFT_VIEW + APPEARED, compass, speed |
+| `test_rules.py` | present (14): all six rules, plus EDGE_BACKUP and the cooldown |
+| `test_pipeline_stage_a.py` | **renamed** from `test_pipeline.py`. **Added:** the committed demo runs in `data/runs/` stay byte-for-byte untouched (7 tests) |
+| `test_detector_eval.py` | **new** (12). IoU by hand (4 cases), the inclusive 0.5 threshold, height bands, no division by zero, and precision/recall over several frames by hand. The matching tests moved here from `test_compare.py` |
+| `test_compare.py` | present (5): A-vs-B object matching per visit, colour stability, and the whole comparison on the fixture |
+| `test_calibration.py` | present (8): a known pitch of 25/40/60/80° is recovered within 5° |
+| `test_camera`, `test_georef`, `test_colour`, `test_formatting` | kept and updated |
+| Stage B | the detector is mocked (`test_yolo_detector.py`, 3, plus the half-size fake in `test_compare.py`); no GPU or weights in tests |
+| `test_agent_tools.py`, `test_agent_fallback.py` | **moved to Phase 7** (see the deviation) |
+
+Also added:
+- **`tests/conftest.py` guard:** any test that tries to open the real `auair2019data.zip` or `auair2019annotations.zip` fails at once (`test_test_guard.py` proves it). "No test touches the 2.3 GB zip" is therefore enforced, not just intended.
+- **`test_coverage.py` (4):**
+  - hovering frames merge into one footprint
+  - moving 5 m, turning 30° or climbing 5 m starts a new interval with no hole
+  - a 5 s frame gap is a real gap
+  - `was_watched` and `watched_seconds` by place and time
+- **`test_uploader.py` (2):**
+  - an outage queues rows and sends them in one late batch, in order, with the right waiting times and nothing lost
+  - on the fixture, a 40-frame outage gives exactly the same sightings and events as no outage
+
+**Result:** 159 tests pass, none are skipped or expected to fail, and the suite takes about 5 seconds.
+
+### Deviation (V2-6-1)
+
+**The agent tests are moved to Phase 7.** `test_agent_tools.py` and `test_agent_fallback.py` test the agents' tools and the offline answers to the suggested questions, and the agents are rewritten in Phase 7 (they still use the removed zones). The tests will be written with them, against the fixture database, with `llm.py` mocked.
+
+### AI usage
+
+All Phase 6 tests and this entry were written by Claude Code.

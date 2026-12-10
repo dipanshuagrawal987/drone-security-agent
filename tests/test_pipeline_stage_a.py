@@ -1,7 +1,8 @@
-"""Whole run on the 100-frame AU-AIR fixture: database, track, thumbnails, frame lookup.
+"""Full Stage A run on the 100-frame AU-AIR fixture: database, track, thumbnails, frame lookup.
 
 Uses tests/fixtures/auair_mini (2 MB of real frames), never the 2.3 GB zip.
-Everything is written to a temporary folder.
+Everything is written to a temporary folder; the committed demo runs in
+data/runs/ must be left exactly as they were.
 """
 import json
 from pathlib import Path
@@ -13,22 +14,33 @@ from src.cloud.db import CloudDB
 from src.cloud.derived import get_derived
 from src.cloud.frame_index import FrameIndex, object_matches, where_text
 from src.cloud.pipeline import run_session
+from src.config import RUNS_DIR
 from src.edge.auair_source import AuairDataset
 
 FIX = Path(__file__).parent / "fixtures" / "auair_mini"
 SESSION = "20190829091111"
 
 
+def _snapshot(folder: Path) -> dict:
+    return {str(p): (p.stat().st_size, p.stat().st_mtime_ns) for p in folder.rglob("*") if p.is_file()}
+
+
 @pytest.fixture(scope="module")
 def run(settings, tmp_path_factory):
+    before = _snapshot(RUNS_DIR)
     out = tmp_path_factory.mktemp("runs")
     ds = AuairDataset(annotations=FIX / "annotations.json", images=FIX / "images")
     db, report = run_session(SESSION, "A", settings, ds, out_base=out)
-    return db, report, out / SESSION / "A_annotated"
+    return db, report, out / SESSION / "A_annotated", before
+
+
+def test_demo_run_folders_untouched(run):
+    *_, before = run
+    assert _snapshot(RUNS_DIR) == before
 
 
 def test_run_writes_all_files(run):
-    db, report, folder = run
+    db, report, folder, _ = run
     for name in ("cloud.db", "track.json", "report.json", "thumbs/index.json"):
         assert (folder / name).exists(), name
     assert report["frames_processed"] == 100
@@ -39,21 +51,21 @@ def test_run_writes_all_files(run):
 
 
 def test_database_matches_report(run):
-    db, report, _ = run
+    db, report, _, _ = run
     assert db.query("SELECT COUNT(*) FROM sightings")[0][0] == report["sightings"]
     assert len(db.alerts()) == report["alerts"]
     assert db.get_meta("stage") == "A" and db.get_meta("reference_point")["lat"] == pytest.approx(56.2062, abs=1e-3)
 
 
 def test_events_recomputed_from_database_match_the_run(run):
-    db, report, _ = run
+    db, report, _, _ = run
     reopened = CloudDB(db.path)
     d = get_derived(reopened)
     assert len(d.events) == report["events"]
 
 
 def test_coverage_has_footprints_and_answers_watched(run):
-    db, _, _ = run
+    db, _, _, _ = run
     cov = db.coverage()
     assert cov and all(c.footprint_wkt.startswith("POLYGON") or c.footprint_wkt.startswith("MULTIPOLYGON")
                        for c in cov)
@@ -64,7 +76,7 @@ def test_coverage_has_footprints_and_answers_watched(run):
 
 
 def test_frame_lookup(run):
-    db, _, _ = run
+    db, _, _, _ = run
     fi = FrameIndex(db)
     recs = fi.frames_by_object("car", limit=3)
     assert recs and all(any(o["object_id"].startswith("car-") for o in r.objects) for r in recs)
