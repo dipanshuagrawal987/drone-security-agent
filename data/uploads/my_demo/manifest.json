@@ -1,0 +1,63 @@
+{
+  "name": "my_demo",
+  "created": "2026-12-11T02:56:56",
+  "input": {
+    "frames_folder": "test_inputs\\gate_demo\\frames",
+    "telemetry_file": "telemetry.csv",
+    "frame_count": 176,
+    "duration_s": 60.0,
+    "start": "2019-08-29T09:20:05.600000",
+    "end": "2019-08-29T09:21:05.600000",
+    "frame_rate": 2.92,
+    "altitude_m": [
+      20.4,
+      22.0
+    ],
+    "interpolated_rows": 0
+  },
+  "camera": {
+    "pitch_deg": 80.0,
+    "pitch_source": "calibrated for AU-AIR session 20190829091111 (config/auair_sessions.yaml)",
+    "hfov_deg": 80.0,
+    "image_size": [
+      1920,
+      1080
+    ],
+    "au_air_session": "20190829091111"
+  },
+  "detector": {
+    "name": "yolo",
+    "model": "yolo26n.pt",
+    "settings": {
+      "min_confidence": 0.3,
+      "nms_iou": 0.5,
+      "imgsz": 640
+    },
+    "device": "GPU: NVIDIA GeForce RTX 3050 Laptop GPU"
+  },
+  "edge": {
+    "frames_per_s": 44.1,
+    "detections": 42,
+    "detections_by_type": {
+      "car": 41,
+      "person": 1
+    },
+    "colour_unknown": 14,
+    "edge_alarms": 0,
+    "seconds": 4.0
+  },
+  "thumbnails": 31,
+  "gemini": {
+    "status": "13 described",
+    "calls": 8,
+    "models": [
+      "gemini-3.5-flash-lite"
+    ],
+    "keyframes": 8,
+    "described": 13,
+    "pending": 0,
+    "problem": null,
+    "updated": "2026-12-11T02:56:56"
+  },
+  "app_version": "f8b25df"
+}
