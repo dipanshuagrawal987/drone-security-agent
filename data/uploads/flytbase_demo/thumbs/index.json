@@ -1,0 +1,219 @@
+{
+"1": {
+"file": "f00001.jpg",
+"time": "2019-08-29T09:20:05.800000",
+"reasons": [
+"1 detection(s): car"
+]
+},
+"14": {
+"file": "f00014.jpg",
+"time": "2019-08-29T09:20:08.400000",
+"reasons": [
+"1 detection(s): car"
+]
+},
+"44": {
+"file": "f00044.jpg",
+"time": "2019-08-29T09:20:14.400000",
+"reasons": [
+"1 detection(s): car"
+]
+},
+"52": {
+"file": "f00052.jpg",
+"time": "2019-08-29T09:20:16",
+"reasons": [
+"1 detection(s): car"
+]
+},
+"53": {
+"file": "f00053.jpg",
+"time": "2019-08-29T09:20:16.200000",
+"reasons": [
+"1 detection(s): car"
+]
+},
+"54": {
+"file": "f00054.jpg",
+"time": "2019-08-29T09:20:16.400000",
+"reasons": [
+"1 detection(s): car"
+]
+},
+"55": {
+"file": "f00055.jpg",
+"time": "2019-08-29T09:20:16.600000",
+"reasons": [
+"1 detection(s): car"
+]
+},
+"56": {
+"file": "f00056.jpg",
+"time": "2019-08-29T09:20:16.800000",
+"reasons": [
+"1 detection(s): car"
+]
+},
+"59": {
+"file": "f00059.jpg",
+"time": "2019-08-29T09:20:17.400000",
+"reasons": [
+"1 detection(s): car"
+]
+},
+"65": {
+"file": "f00065.jpg",
+"time": "2019-08-29T09:20:18.600000",
+"reasons": [
+"1 detection(s): car"
+]
+},
+"66": {
+"file": "f00066.jpg",
+"time": "2019-08-29T09:20:18.800000",
+"reasons": [
+"1 detection(s): car"
+]
+},
+"67": {
+"file": "f00067.jpg",
+"time": "2019-08-29T09:20:19",
+"reasons": [
+"1 detection(s): car"
+]
+},
+"68": {
+"file": "f00068.jpg",
+"time": "2019-08-29T09:20:19.200000",
+"reasons": [
+"2 detection(s): car"
+]
+},
+"69": {
+"file": "f00069.jpg",
+"time": "2019-08-29T09:20:19.400000",
+"reasons": [
+"1 detection(s): car"
+]
+},
+"70": {
+"file": "f00070.jpg",
+"time": "2019-08-29T09:20:19.600000",
+"reasons": [
+"1 detection(s): car"
+]
+},
+"71": {
+"file": "f00071.jpg",
+"time": "2019-08-29T09:20:19.800000",
+"reasons": [
+"1 detection(s): car"
+]
+},
+"72": {
+"file": "f00072.jpg",
+"time": "2019-08-29T09:20:20",
+"reasons": [
+"3 detection(s): car"
+]
+},
+"73": {
+"file": "f00073.jpg",
+"time": "2019-08-29T09:20:20.200000",
+"reasons": [
+"3 detection(s): car"
+]
+},
+"74": {
+"file": "f00074.jpg",
+"time": "2019-08-29T09:20:20.400000",
+"reasons": [
+"2 detection(s): car"
+]
+},
+"75": {
+"file": "f00075.jpg",
+"time": "2019-08-29T09:20:20.600000",
+"reasons": [
+"2 detection(s): car"
+]
+},
+"76": {
+"file": "f00076.jpg",
+"time": "2019-08-29T09:20:20.800000",
+"reasons": [
+"3 detection(s): car, person"
+]
+},
+"77": {
+"file": "f00077.jpg",
+"time": "2019-08-29T09:20:21",
+"reasons": [
+"3 detection(s): car"
+]
+},
+"78": {
+"file": "f00078.jpg",
+"time": "2019-08-29T09:20:21.200000",
+"reasons": [
+"1 detection(s): car"
+]
+},
+"79": {
+"file": "f00079.jpg",
+"time": "2019-08-29T09:20:21.400000",
+"reasons": [
+"1 detection(s): car"
+]
+},
+"80": {
+"file": "f00080.jpg",
+"time": "2019-08-29T09:20:21.600000",
+"reasons": [
+"1 detection(s): car"
+]
+},
+"81": {
+"file": "f00081.jpg",
+"time": "2019-08-29T09:20:21.800000",
+"reasons": [
+"1 detection(s): car"
+]
+},
+"82": {
+"file": "f00082.jpg",
+"time": "2019-08-29T09:20:22",
+"reasons": [
+"1 detection(s): car"
+]
+},
+"83": {
+"file": "f00083.jpg",
+"time": "2019-08-29T09:20:22.200000",
+"reasons": [
+"1 detection(s): car"
+]
+},
+"88": {
+"file": "f00088.jpg",
+"time": "2019-08-29T09:20:23.200000",
+"reasons": [
+"1 detection(s): car"
+]
+},
+"95": {
+"file": "f00095.jpg",
+"time": "2019-08-29T09:20:24.600000",
+"reasons": [
+"1 detection(s): car"
+]
+},
+"158": {
+"file": "f00158.jpg",
+"time": "2019-08-29T09:20:37.200000",
+"reasons": [
+"1 detection(s): car"
+]
+}
+}
