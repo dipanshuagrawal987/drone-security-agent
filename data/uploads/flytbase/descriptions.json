@@ -1,0 +1,240 @@
+{
+ "status": "13 described",
+ "calls": 8,
+ "models": [
+  "gemini-3.5-flash-lite"
+ ],
+ "keyframes": [
+  {
+   "frame_no": 1,
+   "time": "2019-08-29T09:20:05.800000",
+   "file": "k00001.jpg",
+   "numbers": {
+    "1": {
+     "row_id": "20190829091111-1-0",
+     "type": "car",
+     "colour": "unknown",
+     "confidence": 0.31
+    }
+   }
+  },
+  {
+   "frame_no": 14,
+   "time": "2019-08-29T09:20:08.400000",
+   "file": "k00014.jpg",
+   "numbers": {
+    "1": {
+     "row_id": "20190829091111-14-0",
+     "type": "car",
+     "colour": "unknown",
+     "confidence": 0.41
+    }
+   }
+  },
+  {
+   "frame_no": 44,
+   "time": "2019-08-29T09:20:14.400000",
+   "file": "k00044.jpg",
+   "numbers": {
+    "1": {
+     "row_id": "20190829091111-44-0",
+     "type": "car",
+     "colour": "unknown",
+     "confidence": 0.32
+    }
+   }
+  },
+  {
+   "frame_no": 68,
+   "time": "2019-08-29T09:20:19.200000",
+   "file": "k00068.jpg",
+   "numbers": {
+    "1": {
+     "row_id": "20190829091111-68-1",
+     "type": "car",
+     "colour": "unknown",
+     "confidence": 0.34
+    },
+    "2": {
+     "row_id": "20190829091111-68-0",
+     "type": "car",
+     "colour": "white",
+     "confidence": 0.42
+    }
+   }
+  },
+  {
+   "frame_no": 72,
+   "time": "2019-08-29T09:20:20",
+   "file": "k00072.jpg",
+   "numbers": {
+    "1": {
+     "row_id": "20190829091111-72-1",
+     "type": "car",
+     "colour": "grey",
+     "confidence": 0.5
+    },
+    "2": {
+     "row_id": "20190829091111-72-2",
+     "type": "car",
+     "colour": "white",
+     "confidence": 0.4
+    },
+    "3": {
+     "row_id": "20190829091111-72-0",
+     "type": "car",
+     "colour": "grey",
+     "confidence": 0.52
+    }
+   }
+  },
+  {
+   "frame_no": 76,
+   "time": "2019-08-29T09:20:20.800000",
+   "file": "k00076.jpg",
+   "numbers": {
+    "1": {
+     "row_id": "20190829091111-76-1",
+     "type": "car",
+     "colour": "grey",
+     "confidence": 0.63
+    },
+    "2": {
+     "row_id": "20190829091111-76-0",
+     "type": "person",
+     "colour": "light",
+     "confidence": 0.77
+    },
+    "3": {
+     "row_id": "20190829091111-76-2",
+     "type": "car",
+     "colour": "white",
+     "confidence": 0.31
+    }
+   }
+  },
+  {
+   "frame_no": 95,
+   "time": "2019-08-29T09:20:24.600000",
+   "file": "k00095.jpg",
+   "numbers": {
+    "1": {
+     "row_id": "20190829091111-95-0",
+     "type": "car",
+     "colour": "unknown",
+     "confidence": 0.3
+    }
+   }
+  },
+  {
+   "frame_no": 158,
+   "time": "2019-08-29T09:20:37.200000",
+   "file": "k00158.jpg",
+   "numbers": {
+    "1": {
+     "row_id": "20190829091111-158-0",
+     "type": "car",
+     "colour": "grey",
+     "confidence": 0.33
+    }
+   }
+  }
+ ],
+ "described": 13,
+ "pending": 0,
+ "problem": null,
+ "updated": "2026-12-11T16:44:21",
+ "descriptions": [
+  {
+   "row_id": "20190829091111-1-0",
+   "frame_no": 1,
+   "time": "2019-08-29T09:20:05.800000",
+   "text": "A white car parked in a parking lot.",
+   "model": "gemini-3.5-flash-lite"
+  },
+  {
+   "row_id": "20190829091111-14-0",
+   "frame_no": 14,
+   "time": "2019-08-29T09:20:08.400000",
+   "text": "A white car parked in a parking space.",
+   "model": "gemini-3.5-flash-lite"
+  },
+  {
+   "row_id": "20190829091111-44-0",
+   "frame_no": 44,
+   "time": "2019-08-29T09:20:14.400000",
+   "text": "A black car parked in a parking space.",
+   "model": "gemini-3.5-flash-lite"
+  },
+  {
+   "row_id": "20190829091111-68-1",
+   "frame_no": 68,
+   "time": "2019-08-29T09:20:19.200000",
+   "text": "unclear",
+   "model": "gemini-3.5-flash-lite"
+  },
+  {
+   "row_id": "20190829091111-68-0",
+   "frame_no": 68,
+   "time": "2019-08-29T09:20:19.200000",
+   "text": "A white car parked in a parking lot.",
+   "model": "gemini-3.5-flash-lite"
+  },
+  {
+   "row_id": "20190829091111-72-1",
+   "frame_no": 72,
+   "time": "2019-08-29T09:20:20",
+   "text": "A silver car parked on the side of the road.",
+   "model": "gemini-3.5-flash-lite"
+  },
+  {
+   "row_id": "20190829091111-72-2",
+   "frame_no": 72,
+   "time": "2019-08-29T09:20:20",
+   "text": "A white car parked in a parking bay.",
+   "model": "gemini-3.5-flash-lite"
+  },
+  {
+   "row_id": "20190829091111-72-0",
+   "frame_no": 72,
+   "time": "2019-08-29T09:20:20",
+   "text": "A white car parked in a parking bay.",
+   "model": "gemini-3.5-flash-lite"
+  },
+  {
+   "row_id": "20190829091111-76-1",
+   "frame_no": 76,
+   "time": "2019-08-29T09:20:20.800000",
+   "text": "A black car parked.",
+   "model": "gemini-3.5-flash-lite"
+  },
+  {
+   "row_id": "20190829091111-76-0",
+   "frame_no": 76,
+   "time": "2019-08-29T09:20:20.800000",
+   "text": "A white car parked.",
+   "model": "gemini-3.5-flash-lite"
+  },
+  {
+   "row_id": "20190829091111-76-2",
+   "frame_no": 76,
+   "time": "2019-08-29T09:20:20.800000",
+   "text": "A white car parked.",
+   "model": "gemini-3.5-flash-lite"
+  },
+  {
+   "row_id": "20190829091111-95-0",
+   "frame_no": 95,
+   "time": "2019-08-29T09:20:24.600000",
+   "text": "A black car is parked.",
+   "model": "gemini-3.5-flash-lite"
+  },
+  {
+   "row_id": "20190829091111-158-0",
+   "frame_no": 158,
+   "time": "2019-08-29T09:20:37.200000",
+   "text": "A black car parked in a parking space.",
+   "model": "gemini-3.5-flash-lite"
+  }
+ ]
+}
